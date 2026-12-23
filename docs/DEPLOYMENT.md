@@ -15,7 +15,7 @@ GitHub Actions runs lint, type checks, tests and a build on every push.
 
 ## 2. Create the database
 
-Create a Supabase project in Mumbai (or use any Postgres). Copy the transaction pooler address (port 6543) and the direct or session address (port 5432). Put them in `.env.local` as `DATABASE_URL` and `DATABASE_URL_DIRECT`, then run:
+Create a Supabase project in Mumbai (or use any Postgres). Copy the transaction pooler address (port 6543) and the direct or session address (port 5432). Add `?sslmode=require` to the end of each, because the connection isn't encrypted without it. Put them in `.env.local` as `DATABASE_URL` and `DATABASE_URL_DIRECT`, then run:
 
 ```bash
 node --env-file=.env.local --import tsx scripts/migrate.ts
