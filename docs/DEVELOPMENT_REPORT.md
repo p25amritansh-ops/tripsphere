@@ -4,7 +4,7 @@
 
 ## Result
 
-The MVP works on a local machine and as a production build. It has not been deployed or pushed anywhere.
+The MVP works on a local machine and as a production build. It is live at https://tripsphere-henna.vercel.app, on Vercel and Supabase in Mumbai.
 
 ## Completed
 
@@ -36,6 +36,9 @@ Restaurant and sight ratings, ticketed events, price trends, push or SMS message
 | Automated tests | 88 passed, 0 failed. Planner, budget, transport, text parsing, alerts feed, encryption, reminders, account isolation, blocked cross-site writes, sharing, account deletion |
 | Production build | Pass, with no secrets set |
 | Production server on the `postgres` driver | 27 of 27 pass: health, 12 pages, sign-up, planning, saving, booking, reminders, scheduled route, deletion, sign-in limit. The database was a local Postgres-compatible server (PGlite), not Supabase |
+| Live site | 13 page addresses, health, planning for Goa and Rishikesh, weather, city search, assistant and signed-out access all answer as expected. Registering an account on the live site was not tested |
+| Production build against Supabase | 27 of 27 pass, run from a local machine |
+| GitHub checks | Lint, type check, tests and build pass |
 | Browser, desktop | Planning, drag, add, remove, rebuild a day, autosave, share, bookings, reminders, travel and stay search, saved places, preferences, password reset, assistant changing a day |
 | Printed PDF | All days print, checked in Chrome on a 3-day trip |
 | Accessibility scan (axe, WCAG 2.1 AA) | No issues left on 9 pages and the 4 itinerary tabs. A scan can't replace testing with a screen reader |
@@ -44,7 +47,7 @@ Restaurant and sight ratings, ticketed events, price trends, push or SMS message
 
 ## Not checked
 
-Safari and Firefox, a real phone, screen readers, load, Supabase, Vercel, and the GitHub workflows. IRCTC, redBus, IndiGo, Air India, Uber and Booking.com did not give a normal answer to an automated link check, so open those links by hand.
+Safari and Firefox, a real phone, screen readers, load, and the scheduled reminders workflow. IRCTC, redBus, IndiGo, Air India, Uber and Booking.com did not give a normal answer to an automated link check, so open those links by hand.
 
 ## Problems found and fixed in testing
 
