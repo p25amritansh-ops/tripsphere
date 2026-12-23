@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Rebrand here. Yellow and black come from Indian station name boards, blue from passenger coaches. */
+@theme {
+  --color-board: #ffcb0f;
+  --color-board-deep: #e8b200;
+  --color-ink: #14161c;
+  --color-coach: #1d3f94;
+  --color-coach-deep: #122a68;
+  --color-night: #0c1736;
+  --color-mist: #eef2f8;
+  --color-line: #cfd7e6;
+  --color-soft: #4c5567;
+  --color-go: #0b7a48;
+  --color-wait: #a35c00;
+  --color-stop: #bb2a1c;
+  --font-sans: var(--font-anek), var(--font-anek-deva), system-ui, sans-serif;
+  --font-deva: var(--font-anek-deva), var(--font-anek), sans-serif;
+  --ease-rail: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@layer base {
+  html { color-scheme: light; scroll-padding-top: 5.5rem; }
+  body { @apply bg-white text-ink antialiased; font-size: 1.0625rem; line-height: 1.55; }
+  h1, h2, h3 { font-stretch: 88%; line-height: 1.08; font-weight: 700; text-wrap: balance; }
+  h1 { letter-spacing: -0.02em; } h2 { letter-spacing: -0.012em; }
+  button, summary, [role="button"], label:has(input[type="checkbox"]), label:has(input[type="radio"]) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-coach); outline-offset: 2px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: var(--color-board); }
+  ::selection { background: var(--color-board); color: var(--color-ink); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2 font-semibold transition-[background,transform,color] duration-200 active:translate-y-px disabled:opacity-60; }
+  .btn-go { @apply bg-board text-ink hover:bg-board-deep; }
+  .btn-coach { @apply bg-coach text-white hover:bg-coach-deep; }
+  .btn-line { @apply border border-line bg-white text-ink hover:border-ink; }
+  .btn-text { @apply inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 text-[0.95rem] font-medium text-coach hover:bg-mist disabled:opacity-60; }
+  .field { @apply min-h-11 w-full rounded-lg border border-[#8b95a9] bg-white px-3 py-2 text-ink placeholder:text-[#667085] focus:border-coach; }
+  .label { @apply mb-1 block text-[0.95rem] font-medium; }
+  .chip { @apply inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-white px-4 text-[0.95rem] font-medium transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-coach; }
+  .small { @apply text-[0.9rem] leading-snug text-soft; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Station name board */
+  .station { @apply relative bg-board text-center text-ink; border: 3px solid var(--color-ink); outline: 7px solid var(--color-board); border-radius: 3px; margin: 7px; box-shadow: 0 0 0 7px var(--color-board), 0 22px 40px -18px rgb(12 23 54 / 0.55); }
+
+  /* Rails: sleepers with two running lines */
+  .rails { height: 26px; background: linear-gradient(currentColor, currentColor) 0 5px / 24px 3px repeat-x, linear-gradient(currentColor, currentColor) 0 18px / 24px 3px repeat-x, repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 24px); }
+
+  /* Pressed ribs on a coach side */
+  .coach-side { background: repeating-linear-gradient(180deg, transparent 0 26px, rgb(0 0 0 / 0.13) 26px 28px, rgb(255 255 255 / 0.05) 28px 30px) var(--color-coach); }
+
+  /* Ticket edge */
+  .perforated { -webkit-mask: radial-gradient(circle 6px at 50% 0, transparent 98%, #000) 0 0 / 22px 100% repeat-x; mask: radial-gradient(circle 6px at 50% 0, transparent 98%, #000) 0 0 / 22px 100% repeat-x; }
+}
+
+@keyframes flap { from { transform: rotateX(-88deg); } to { transform: rotateX(0); } }
+.flap { display: inline-block; transform-origin: 50% 0; animation: flap 0.32s var(--ease-rail) both; }
+@keyframes lamp { 50% { opacity: 0.45; } }
+.lamp-live { animation: lamp 1.8s ease-in-out infinite; }
+@keyframes passing { to { background-position-x: -24px; } }
+.rails-moving { animation: passing 0.35s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.maplibregl-ctrl-attrib { font-size: 11px; }
+
+@media print {
+  .no-print, header, footer, nav { display: none !important; }
+  .print-all > * { display: block !important; }
+  body { font-size: 11pt; }
+  .day-card { break-inside: avoid-page; }
+}
+
+.no-spin { appearance: textfield; }
+.no-spin::-webkit-inner-spin-button, .no-spin::-webkit-outer-spin-button { appearance: none; margin: 0; }
