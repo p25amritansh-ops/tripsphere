@@ -72,8 +72,7 @@
 
 @media print {
   .no-print, header, footer, nav { display: none !important; }
-  .print-all > * { display: block !important; }
-  body { font-size: 11pt; }
+  body { font-size: 11pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .day-card { break-inside: avoid-page; }
 }
 

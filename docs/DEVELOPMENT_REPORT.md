@@ -37,15 +37,18 @@ Restaurant and sight ratings, ticketed events, price trends, push or SMS message
 | Production build | Pass, with no secrets set |
 | Production server on the `postgres` driver | 27 of 27 pass: health, 12 pages, sign-up, planning, saving, booking, reminders, scheduled route, deletion, sign-in limit. The database was a local Postgres-compatible server (PGlite), not Supabase |
 | Browser, desktop | Planning, drag, add, remove, rebuild a day, autosave, share, bookings, reminders, travel and stay search, saved places, preferences, password reset, assistant changing a day |
+| Printed PDF | All days print, checked in Chrome on a 3-day trip |
+| Accessibility scan (axe, WCAG 2.1 AA) | No issues left on 9 pages and the 4 itinerary tabs. A scan can't replace testing with a screen reader |
+| Tablet width | No sideways scrolling on 9 pages |
 | Browser, phone width | No sideways scrolling on 9 pages after a fix to the home page |
 
 ## Not checked
 
-Safari and Firefox, a real phone, screen readers, the printed PDF, load, Supabase, Vercel, and the GitHub workflows. IRCTC, redBus, IndiGo, Air India, Uber and Booking.com did not give a normal answer to an automated link check, so open those links by hand.
+Safari and Firefox, a real phone, screen readers, load, Supabase, Vercel, and the GitHub workflows. IRCTC, redBus, IndiGo, Air India, Uber and Booking.com did not give a normal answer to an automated link check, so open those links by hand.
 
 ## Problems found and fixed in testing
 
-Saving a trip with a hotel was rejected. Dragging a stop moved it only one place. Old city names such as Pondicherry weren't found. The build failed without a secret. Animated buttons made the phone home page too wide. The assistant misread "second day".
+Saving a trip with a hotel was rejected. Dragging a stop moved it only one place. Old city names such as Pondicherry weren't found. The build failed without a secret. Animated buttons made the phone home page too wide. The assistant misread "second day". The printed PDF held only one day. The home page scroll section broke for people who use reduced motion.
 
 ## Next steps
 

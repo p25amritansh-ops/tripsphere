@@ -16,7 +16,7 @@ interface News { title: string; url: string; source: string; date: string }
 export function LivePanel({ slug, name }: { slug: string; name: string }) {
   const { data, error, loading, reload } = useApi<{ weather: { days: WeatherDay[]; fetchedAt: string } | null; alerts: News[] | null }>(`/api/live/${slug}`), press = useApi<{ news: News[] | null }>(`/api/live/${slug}?part=news`), news = press.data?.news;
   if (error) return <Notice kind="error">{error.message} <button className="underline" onClick={reload}>Try again</button></Notice>;
-  if (loading || !data) return <div className="space-y-4" aria-label="Loading weather and alerts"><Skeleton className="h-44" /><Skeleton className="h-32" /><Skeleton className="h-32" /></div>;
+  if (loading || !data) return <div className="space-y-4" role="status" aria-label="Loading weather and alerts"><Skeleton className="h-44" /><Skeleton className="h-32" /><Skeleton className="h-32" /></div>;
   const wet = data.weather?.days.filter((d) => d.rain >= 50) ?? [], hot = data.weather?.days.filter((d) => d.max >= 42) ?? [];
   const list = (items: News[]) => <ul className="mt-2 space-y-3">{items.map((n) => <li key={n.url}><a href={n.url} target="_blank" rel="noopener noreferrer" className="font-medium underline-offset-4 hover:underline">{n.title}</a><p className="small">{n.source}, {stamp(n.date)}</p></li>)}</ul>;
   return (

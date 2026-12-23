@@ -38,18 +38,18 @@ export function Itinerary({ plan, onChange, places, onRebuild, readOnly }: { pla
   const w = plan.weather[index], travel = today.items.reduce((a, x) => a + (x.travel?.mins ?? 0), 0);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
+    <div className="grid gap-6 print:block lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
       <div className="min-w-0">
         <div role="tablist" aria-label="Days" className="no-print -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
           {plan.days.map((d, i) => <button key={d.date} role="tab" id={`tab-${i}`} aria-controls="day-panel" aria-selected={i === index} onClick={() => { setAt(i); setSelected(null); setLine(null); }} className={clsx("relative min-h-11 shrink-0 rounded-lg px-4 py-1.5 text-left font-semibold", i === index ? "text-ink" : "bg-mist text-soft hover:text-ink")}>{i === index && <motion.span layoutId="day" className="absolute inset-0 rounded-lg border-2 border-ink bg-board" transition={{ duration: 0.35, ease: [0.22, 0.8, 0.24, 1] }} />}<span className="relative block leading-tight">Day {i + 1}<span className="block text-[0.85rem] font-medium">{day(d.date)}</span></span></button>)}
         </div>
-        <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+        <div className="no-print mb-3 flex flex-wrap items-center gap-x-5 gap-y-1">
           <h3 className="text-2xl">{day(today.date, { weekday: "long", day: "numeric", month: "long" })}</h3>
           {w && <p className="num flex items-center gap-1.5 text-soft">{w.rain >= 5 ? <CloudRain aria-hidden className="size-4" /> : <Sun aria-hidden className="size-4" />}{w.min}–{w.max}°C{w.rain >= 1 && `, ${w.rain} mm rain`}{w.kind === "estimate" && " (3-year average)"}</p>}
           <p className="num text-soft">{hm(travel)} of travel</p>
         </div>
         {error && <div className="mb-3"><Notice kind="error">{error}</Notice></div>}
-        <div id="day-panel" role="tabpanel" aria-labelledby={`tab-${index}`} aria-busy={busy} className={clsx("transition-opacity", busy && "opacity-50")}>
+        <div id="day-panel" role="tabpanel" aria-labelledby={`tab-${index}`} aria-busy={busy} className={clsx("no-print transition-opacity", busy && "opacity-50")}>
           <Reorder.Group axis="y" values={today.items.map((x) => x.id)} onReorder={(ids: string[]) => !readOnly && setItems(ids.map((id) => today.items.find((x) => x.id === id)!))} as="ol" className="relative">
             <AnimatePresence initial={false} mode="popLayout">
               {today.items.map((x, i) => <Stop key={x.id} item={x} first={!i} last={i === today.items.length - 1} number={located.indexOf(x) + 1} selected={selected === x.id} readOnly={readOnly} onSelect={() => setSelected(selected === x.id ? null : x.id)} onUp={i ? () => move(i, -1) : undefined} onDown={i < today.items.length - 1 ? () => move(i, 1) : undefined} onRemove={() => setItems(today.items.filter((y) => y.id !== x.id))} onPatch={(p) => patch(x.id, p)} place={places.find((p) => p.id === x.placeId)} />)}
@@ -71,7 +71,7 @@ export function Itinerary({ plan, onChange, places, onRebuild, readOnly }: { pla
             )}
           </div>
         )}
-        <div className="print-all hidden">{plan.days.map((d, i) => <div key={d.date} className="day-card mt-4"><h3 className="text-xl">Day {i + 1}, {day(d.date)}</h3><ul>{d.items.map((x) => <li key={x.id}>{clock(x.start)} {x.title} ({hm(x.mins)}){x.travel && `, ${x.travel.km} km away`}</li>)}</ul></div>)}</div>
+        <div className="hidden print:block">{plan.days.map((d, i) => <div key={d.date} className="day-card mt-4"><h3 className="text-xl">Day {i + 1}, {day(d.date)}</h3><ul>{d.items.map((x) => <li key={x.id} className="flex gap-4 border-b border-line py-1.5"><span className="num w-44 shrink-0 font-semibold">{clock(x.start)} to {clock(x.start + x.mins)}</span><span>{x.title}{x.travel && <span className="small">, {x.travel.km} km, about {hm(x.travel.mins)} from the last stop</span>}{(x.warn || x.note) && <span className="small block">{x.warn || x.note}</span>}</span></li>)}</ul></div>)}</div>
       </div>
       <div className="no-print lg:sticky lg:top-24 lg:self-start"><TripMap className="h-80 lg:h-[calc(100dvh-9rem)]" pins={pins} line={line} selected={selected} onSelect={setSelected} /><p className="small mt-2">Stops are numbered in visiting order. Road line: OSRM and OpenStreetMap.</p></div>
     </div>

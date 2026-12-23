@@ -11,7 +11,7 @@ import { Notice, Skeleton } from "./ui";
 
 const Num = ({ name, label, value, min, max }: { name: string; label: string; value: number; min: number; max: number }) => <label className="block"><span className="label">{label}</span><input name={name} type="number" inputMode="numeric" className="field" defaultValue={value} min={min} max={max} required /></label>;
 const Go = ({ busy, children }: { busy: boolean; children: string }) => <button className="btn btn-go self-end" disabled={busy}>{busy && <LoaderCircle aria-hidden className="size-4 animate-spin" />}{children}</button>;
-const Loading = () => <div aria-label="Loading" className="grid gap-4 md:grid-cols-3">{[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} className="h-52" />)}</div>;
+const Loading = () => <div role="status" aria-label="Loading" className="grid gap-4 md:grid-cols-3">{[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} className="h-52" />)}</div>;
 
 export function TravelSearch({ to }: { to: PlaceValue | null }) {
   const [from, setFrom] = useState<PlaceValue | null>(null), [dest, setDest] = useState(to), [busy, setBusy] = useState(false), [error, setError] = useState(""), [tried, setTried] = useState(false), [people, setPeople] = useState(2);

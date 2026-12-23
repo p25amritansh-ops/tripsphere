@@ -1,8 +1,8 @@
 "use client";
 import { ArrowRight } from "lucide-react";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { recent } from "@/lib/client";
 import { clsx } from "@/lib/clsx";
 import { MONTHS } from "@/lib/format";
@@ -12,9 +12,13 @@ import { Board, Photo } from "./ui";
 
 export interface Stop { slug: string; name: string; hindi?: string; local?: string; state: string; tagline: string; elevation?: number; image?: P; bestMonths: number[]; monsoon: number[]; idealDays: [number, number]; top: string[] }
 
+const REDUCED = "(prefers-reduced-motion: reduce)";
+// Motion's useReducedMotion differs between server and first client render, and React then keeps the server's classes.
+const useStill = () => useSyncExternalStore((f) => { const m = matchMedia(REDUCED); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, () => matchMedia(REDUCED).matches, () => false);
+
 /** A coach window. The view slides past and the train pulls in at the next station. */
 export function CoachWindow({ stops }: { stops: Stop[] }) {
-  const [i, setI] = useState(0), [paused, setPaused] = useState(false), still = useReducedMotion(), s = stops[i];
+  const [i, setI] = useState(0), [paused, setPaused] = useState(false), still = useStill(), s = stops[i];
   useEffect(() => { if (paused || still) return; const t = setInterval(() => document.visibilityState === "visible" && setI((x) => (x + 1) % stops.length), 5200); return () => clearInterval(t); }, [paused, still, stops.length]);
   return (
     <div className="relative" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
@@ -39,7 +43,7 @@ export function CoachWindow({ stops }: { stops: Stop[] }) {
 
 /** Scroll runs the line: stations slide in from the right while the train holds its place. */
 export function TheLine({ stops }: { stops: Stop[] }) {
-  const section = useRef<HTMLElement>(null), track = useRef<HTMLDivElement>(null), [shift, setShift] = useState(0), [near, setNear] = useState(0), still = useReducedMotion();
+  const section = useRef<HTMLElement>(null), track = useRef<HTMLDivElement>(null), [shift, setShift] = useState(0), [near, setNear] = useState(0), still = useStill();
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] }), smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.0005 }), x = useTransform(smooth, [0, 1], [0, -shift]), rail = useTransform(x, (v) => `${v}px 0`);
   useEffect(() => { const fit = () => track.current && setShift(Math.max(0, track.current.scrollWidth - innerWidth)); fit(); addEventListener("resize", fit); return () => removeEventListener("resize", fit); }, []);
   useMotionValueEvent(smooth, "change", (v) => setNear(Math.round(v * (stops.length - 1))));
