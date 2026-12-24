@@ -1,5 +1,5 @@
 import { inr } from "./format";
-import { km as gc } from "./geo";
+import { km as gc, noRail, noRoad } from "./geo";
 import type { Inputs, Point, Style, TransportOption } from "./types";
 
 /**
@@ -48,7 +48,7 @@ export function estimateOptions(from: Point, to: Point & { stationNote?: string 
   const push = (o: Omit<TransportOption, "kind" | "source">) => out.push({ kind: "estimate", source, ...o });
   const five = (n: number) => Math.round(n / 5) * 5;
 
-  if (road.km > 60) for (const [cls, name] of [["SL", "Sleeper class"], ["3A", "AC 3 Tier"], ["2A", "AC 2 Tier"], ["1A", "AC First Class"]]) {
+  if (road.km > 60 && !noRail(from) && !noRail(to)) for (const [cls, name] of [["SL", "Sleeper class"], ["3A", "AC 3 Tier"], ["2A", "AC 2 Tier"], ["1A", "AC First Class"]]) {
     const [base, per] = RATES.rail[cls], fare = base + per * road.km;
     push({
       id: `train-${cls}`, mode: "train", title: `Train, ${name}`, unit: "person", low: five(fare * 0.88), high: five(fare * 1.15), km: Math.round(road.km),
@@ -65,6 +65,7 @@ export function estimateOptions(from: Point, to: Point & { stationNote?: string 
       detail: `${from.iata} to ${to.iata}. The time includes about 3 hours for airports. Many routes need a connection.`, links: flightLinks(from.iata, to.iata, date),
     });
   }
+  if (noRoad(from, to, date)) return out;
   if (road.km <= 1100) push({
     id: "bus", mode: "bus", title: "Intercity bus", unit: "person", low: five(road.km * RATES.bus.low), high: five(road.km * RATES.bus.high), km: Math.round(road.km),
     mins: Math.round((road.km / 45) * 60 + 30), detail: "From non-AC seats to AC sleepers. Check that a direct service runs.", links: LINKS.bus,

@@ -1,5 +1,5 @@
 import type { LatLon } from "./geo";
-import { km } from "./geo";
+import { km, sameTown } from "./geo";
 import { tagsIn, num, NUMBER } from "./nlu";
 import { addDays } from "./format";
 import { addSight, buildItinerary, changeFood, retime, type Draft } from "./planner";
@@ -37,7 +37,7 @@ const LATEST_SIGHT = 21 * 60;
 /** Keeps the stay, stops and typed costs that still make sense when a trip's details change. `fresh` is the plan built from the new details. */
 export function carryOver(old: Plan, fresh: Plan, dest: Where, centre: LatLon): Plan {
   const a = old.inputs, b = fresh.inputs, last = b.days - 1;
-  if (old.destination.slug !== fresh.destination.slug) return fresh;
+  if (!sameTown(old.destination, fresh.destination)) return fresh;
   let hotel = last ? old.hotel ?? fresh.hotel : null;
   if (hotel?.priceKind === "live") hotel = { ...hotel, pricePerNight: undefined, priceSource: undefined, priceKind: undefined, fetchedAt: undefined }; // that price was for the old dates and people
   const base: LatLon = { lat: (hotel ?? centre).lat, lon: (hotel ?? centre).lon }, notes: string[] = [], ctx = { dest, base, inputs: b, weather: fresh.weather };

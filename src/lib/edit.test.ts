@@ -88,5 +88,5 @@ describe("editing the trip's details", () => {
     expect(sights(p, 1)).toEqual(sights(old, 1)); expect(p.notes[0]).toMatch(/Day 1 was planned again/);
   });
   it("drops a live price that was for other dates", () => expect(carryOver({ ...old, hotel: { ...stay, pricePerNight: 5000, priceKind: "live" } }, full(), d, d).hotel!.pricePerNight).toBeUndefined());
-  it("starts again for a new destination", () => { const fresh = { ...full(), destination: { ...old.destination, slug: "goa" } }; expect(carryOver(old, fresh, d, d)).toBe(fresh); });
+  it("starts again for a new destination", () => { const fresh = { ...full(), destination: { ...old.destination, slug: "goa", lat: 15.4, lon: 73.9 } }; expect(carryOver(old, fresh, d, d)).toBe(fresh); });
 });

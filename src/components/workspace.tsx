@@ -5,6 +5,7 @@ import { budget, SPEND } from "@/lib/budget";
 import { call, openPlan, useApi } from "@/lib/client";
 import { clsx } from "@/lib/clsx";
 import { addDays, clock, day, inr } from "@/lib/format";
+import { sameTown } from "@/lib/geo";
 import { retime } from "@/lib/planner";
 import { nightlyOf } from "@/lib/hotels";
 import { recommend } from "@/lib/transport";
@@ -54,7 +55,7 @@ export function Workspace({ plan, onChange, readOnly, actions, bookings, title }
         </div>
       </section>
       {editing && <EditTrip plan={plan} hasBookings={!!bookings} onClose={() => setEditing(false)} onDone={(p) => { setEditing(false); setEdited({ before: plan, after: JSON.stringify(p) }); onChange(p); scrollTo({ top: 0 }); }} />}
-      {undo && <div className="wrap no-print pt-4"><Notice>{undo.destination.slug === plan.destination.slug ? "Trip updated. Your stay and the stops that still fit are kept." : `This is a new itinerary for ${plan.destination.name}.`} <button type="button" className="btn-text" onClick={() => { setEdited(null); onChange(undo); }}>Undo</button></Notice></div>}
+      {undo && <div className="wrap no-print pt-4"><Notice>{sameTown(undo.destination, plan.destination) ? "Trip updated. Your stay and the stops that still fit are kept." : `This is a new itinerary for ${plan.destination.name}.`} <button type="button" className="btn-text" onClick={() => { setEdited(null); onChange(undo); }}>Undo</button></Notice></div>}
       <dl className="wrap grid grid-cols-2 gap-x-6 gap-y-4 border-b border-line py-5 md:grid-cols-4">
         {[["Estimated cost", `${inr(b.perPerson)} each`], ["Getting there", chosen?.title ?? "Local travel", leaveBy], ["Base", plan.hotel?.name ?? (nights ? "Not chosen" : "Day trip")], ["Style", STYLE_NAME[i.style]]].map(([k, v, more]) => <div key={k} className="min-w-0"><dt className="small">{k}</dt><dd className="num truncate text-lg font-semibold" title={v}>{v}</dd>{more && <dd className="small num">{more}</dd>}</div>)}
       </dl>

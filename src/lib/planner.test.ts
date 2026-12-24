@@ -108,6 +108,14 @@ describe("transport and budget", () => {
   it("skips flights when a city has no airport code", () => {
     expect(estimateOptions({ ...inputs.origin, iata: undefined }, to, inputs.start, [{ km: 791, mins: 608, measured: true }], 3).some((o) => o.mode === "flight")).toBe(false);
   });
+  it("never sends a train or a road trip where none can go", () => {
+    const modes = (from: object, slug: string, date = inputs.start) => { const p = dest(slug); return new Set(estimateOptions({ ...inputs.origin, ...from }, { name: p.name, lat: p.lat, lon: p.lon, iata: p.iata }, date, [{ km: 900, mins: 900, measured: true }], 3).map((o) => o.mode)); };
+    expect(modes({}, "andaman")).toEqual(new Set(["flight"])); expect(modes({}, "lakshadweep")).toEqual(new Set(["flight"]));
+    expect(modes({ lat: 11.67, lon: 92.74, iata: "IXZ" }, "goa")).toEqual(new Set(["flight"]));
+    expect(modes({}, "leh", "2027-02-10")).toEqual(new Set(["flight"]));
+    const summer = modes({}, "leh", "2027-07-10"); expect(summer.has("train")).toBe(false); expect(summer.has("bus")).toBe(true);
+    for (const c of CURATED.filter((x) => !["andaman", "lakshadweep", "leh"].includes(x.slug))) expect(modes({ lat: 21.146, lon: 79.088 }, c.slug).has("train"), c.slug).toBe(true);
+  });
   it("prices vehicles per vehicle and seats per person", () => {
     const seat = options.find((o) => o.id === "bus")!, car = options.find((o) => o.id === "car")!;
     expect(groupCost(seat, 2, "low")).toBe(seat.low * 2);

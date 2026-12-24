@@ -1,7 +1,7 @@
 import snapshot from "@/data/snapshot.json";
 import { CURATED, ORIGINS } from "@/data/curated";
 import { GREETINGS, dish, note, stateInfo } from "@/data/states";
-import { km } from "@/lib/geo";
+import { km, type LatLon } from "@/lib/geo";
 import type { Destination, Listing, Place, Point, Slot, Tag } from "@/lib/types";
 import { cached, getJson } from "./cache";
 import { HttpError } from "./http";
@@ -22,16 +22,19 @@ export const slugify = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f
 export const ALIAS: Record<string, string> = { vizag: "visakhapatnam", vishakhapatnam: "visakhapatnam", "new-delhi": "delhi", bombay: "mumbai", srinagar: "kashmir", gulmarg: "kashmir", pahalgam: "kashmir", kochi: "kerala", cochin: "kerala", panaji: "goa", panjim: "goa", kashi: "varanasi", banaras: "varanasi", benares: "varanasi", simla: "shimla", dharamsala: "dharamshala", "mcleod-ganj": "dharamshala", mcleodganj: "dharamshala", "spiti-valley": "spiti", kaza: "spiti", haridwar: "rishikesh", dehradun: "mussoorie", badrinath: "auli", joshimath: "auli", corbett: "jim-corbett", ramnagar: "jim-corbett", ladakh: "leh", "leh-ladakh": "leh", jammu: "katra", "vaishno-devi": "katra", vrindavan: "mathura", allahabad: "prayagraj", ajmer: "pushkar", "sawai-madhopur": "ranthambore", ranthambhore: "ranthambore", "rann-of-kutch": "kutch", bhuj: "kutch", somnath: "gir", veraval: "gir", vadodara: "statue-of-unity", kevadia: "statue-of-unity", indore: "ujjain", omkareshwar: "ujjain", jhansi: "orchha", bhedaghat: "jabalpur", sanchi: "bhopal", bastar: "jagdalpur", panchgani: "mahabaleshwar", khandala: "lonavala", ajanta: "aurangabad", ellora: "aurangabad", "chhatrapati-sambhajinagar": "aurangabad", trimbakeshwar: "nashik", ratnagiri: "ganpatipule", ramtek: "nagpur", madikeri: "coorg", kodagu: "coorg", mysore: "mysuru", murudeshwar: "gokarna", chikkamagaluru: "chikmagalur", bangalore: "bengaluru", pattadakal: "badami", aihole: "badami", hosapete: "hampi", hospet: "hampi", udagamandalam: "ooty", coonoor: "ooty", mamallapuram: "mahabalipuram", kanchipuram: "mahabalipuram", tanjore: "thanjavur", kumbakonam: "thanjavur", pondicherry: "puducherry", auroville: "puducherry", alleppey: "alappuzha", kumarakom: "alappuzha", kalpetta: "wayanad", kovalam: "thiruvananthapuram", varkala: "thiruvananthapuram", trivandrum: "thiruvananthapuram", secunderabad: "hyderabad", tirumala: "tirupati", bhubaneswar: "puri", konark: "puri", calcutta: "kolkata", madras: "chennai", mandarmani: "digha", cherrapunji: "shillong", cherrapunjee: "shillong", sohra: "shillong", loktak: "imphal", gaya: "bodh-gaya", rajgir: "bodh-gaya", nalanda: "bodh-gaya", "port-blair": "andaman", havelock: "andaman", "andaman-islands": "andaman", agatti: "lakshadweep", kavaratti: "lakshadweep" };
 export const curatedSlug = (s: string) => { const k = slugify(s); return bySlug.has(k) ? k : ALIAS[k]; };
 
+/** Many Indian towns share a name, so a town outside our own list carries its position in its short name, such as bilaspur_31.33_76.76. */
+const townSlug = (name: string, at: LatLon) => { const own = curatedSlug(name); return own && km(bySlug.get(own)!, at) < 150 ? own : `${slugify(name)}_${at.lat.toFixed(2)}_${at.lon.toFixed(2)}`; };
+
 export interface Match extends Point { slug: string; state: string }
 // The geocoder only knows current official names.
 const RENAMED: Record<string, string> = { pondicherry: "Puducherry", mysore: "Mysuru", bangalore: "Bengaluru", calcutta: "Kolkata", madras: "Chennai", trivandrum: "Thiruvananthapuram", calicut: "Kozhikode", allahabad: "Prayagraj", baroda: "Vadodara", gurgaon: "Gurugram", mangalore: "Mangaluru", coorg: "Madikeri", simla: "Shimla", tanjore: "Thanjavur", trichy: "Tiruchirappalli", alleppey: "Alappuzha", poona: "Pune" };
-export async function searchPlaces(input: string): Promise<Match[]> {
+export async function searchPlaces(input: string, count = 10): Promise<Match[]> {
   const typed = input.trim().toLowerCase(), old = typed.length > 3 && Object.keys(RENAMED).find((k) => k.startsWith(typed)), q = old ? RENAMED[old] : input.trim();
-  const { value } = await cached(`geocode:${q.toLowerCase()}`, 60 * 24 * 30, async () => {
-    const r = await getJson(`https://geocoding-api.open-meteo.com/v1/search?${new URLSearchParams({ name: q, count: "10", countryCode: "IN", language: "en" })}`);
-    return ((r.results ?? []) as any[]).filter((g) => /^PPL/.test(g.feature_code)).sort((a, b) => (b.population ?? 0) - (a.population ?? 0)).slice(0, 6).map((g): Match => {
+  const { value } = await cached(`geocode:v2:${count}:${q.toLowerCase()}`, 60 * 24 * 30, async () => {
+    const r = await getJson(`https://geocoding-api.open-meteo.com/v1/search?${new URLSearchParams({ name: q, count: String(count), countryCode: "IN", language: "en" })}`);
+    return ((r.results ?? []) as any[]).filter((g) => /^PPL/.test(g.feature_code)).sort((a, b) => (b.population ?? 0) - (a.population ?? 0)).map((g): Match => {
       const known = ORIGINS.find((o) => km({ lat: g.latitude, lon: g.longitude }, o) < 25);
-      return { name: g.name, state: g.admin1 ?? "India", lat: g.latitude, lon: g.longitude, slug: slugify(g.name), iata: known?.iata, station: known?.station };
+      return { name: g.name, state: g.admin1 ?? "India", lat: g.latitude, lon: g.longitude, slug: townSlug(g.name, { lat: g.latitude, lon: g.longitude }), iata: known?.iata, station: known?.station };
     });
   });
   return value;
@@ -89,17 +92,17 @@ async function osmListings(m: { lat: number; lon: number }) {
 
 /** Curated destinations come from the bundled snapshot. Any other Indian town is assembled live and cached for a week. */
 export async function getDestination(nameOrSlug: string): Promise<Destination | null> {
-  const slug = curatedSlug(nameOrSlug);
+  const [, name = nameOrSlug, lat, lon] = nameOrSlug.match(/^(.+)_(\d+\.\d\d)_(\d+\.\d\d)$/) ?? [], slug = lat ? undefined : curatedSlug(name);
   if (slug) return bySlug.get(slug)!;
-  const q = nameOrSlug.replaceAll("-", " ").trim();
+  const q = name.replaceAll("-", " ").trim();
   if (q.length < 2 || q.length > 60) return null;
-  const [m] = await searchPlaces(q);
+  const at = { lat: +lat, lon: +lon }, [m] = lat ? (await searchPlaces(q, 100)).filter((x) => km(x, at) < 5).sort((a, b) => km(a, at) - km(b, at)) : await searchPlaces(q);
   if (!m) return null;
-  const key = `${m.slug}:${m.lat.toFixed(2)}`;
+  if (bySlug.has(m.slug)) return bySlug.get(m.slug)!;
   // Listings are cached apart from the guide, so a busy map server is asked again next time instead of leaving a town with no stays.
   const [guide, listings] = await Promise.all([
-    cached(`dest:v2:${key}`, 60 * 24 * 7, () => discover(m)).catch(() => { throw new HttpError(503, `We couldn't load information about ${m.name} just now. Try again in a minute.`); }),
-    cached(`osm:v1:${key}`, 60 * 24 * 7, () => osmListings(m)).then((r) => r.value, () => ({ restaurants: [], hotels: [] })),
+    cached(`dest:v2:${m.slug}`, 60 * 24 * 7, () => discover(m)).catch(() => { throw new HttpError(503, `We couldn't load information about ${m.name} just now. Try again in a minute.`); }),
+    cached(`osm:v1:${m.slug}`, 60 * 24 * 7, () => osmListings(m)).then((r) => r.value, () => ({ restaurants: [], hotels: [] })),
   ]);
   return { ...guide.value, ...listings };
 }

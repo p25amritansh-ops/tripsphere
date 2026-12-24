@@ -79,3 +79,20 @@ describe("accounts and trips", () => {
     expect((await GET(req("/x", "GET", undefined, { authorization: "Bearer test-only" }))).status).toBe(200);
   });
 });
+
+describe("towns that share a name", () => {
+  it("opens the town that was picked, not the biggest one", async () => {
+    const town = (name: string, admin1: string, latitude: number, longitude: number, population: number) => ({ name, admin1, latitude, longitude, population, feature_code: "PPL" });
+    const all = [town("Bil\u0101spur", "Chhattisgarh", 22.08, 82.155, 330_000), town("Bilaspur", "Himachal Pradesh", 31.33, 76.757, 13_000), town("Aurangabad", "Bihar", 24.752, 84.374, 100_000), town("Srinagar", "Jammu and Kashmir", 34.09, 74.81, 1_000_000)];
+    vi.stubGlobal("fetch", async (u: string | URL) => { const url = new URL(String(u)), q = url.searchParams.get("name")?.toLowerCase(); return Response.json(q ? { results: all.filter((x) => x.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() === q) } : { query: { pages: [] }, elements: [] }); });
+    try {
+      const { searchPlaces } = await import("./destinations"), find = async (q: string, state: string) => (await searchPlaces(q)).find((x) => x.state === state)!.slug;
+      const slugs = (await searchPlaces("bilaspur")).map((x) => x.slug); expect(new Set(slugs).size).toBe(2);
+      expect(await getDestination(await find("bilaspur", "Himachal Pradesh"))).toMatchObject({ state: "Himachal Pradesh", lat: 31.33 });
+      expect((await getDestination("bilaspur"))!.state).toBe("Chhattisgarh"); // links and trips saved before towns had their own names
+      expect((await getDestination(await find("aurangabad", "Bihar")))!.state).toBe("Bihar");
+      expect(await find("srinagar", "Jammu and Kashmir")).toBe("kashmir");
+      expect(await getDestination("bilaspur_10.00_77.00")).toBeNull();
+    } finally { vi.unstubAllGlobals(); }
+  });
+});

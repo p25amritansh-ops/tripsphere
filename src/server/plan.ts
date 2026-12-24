@@ -1,12 +1,14 @@
 import { addDays, todayIST } from "@/lib/format";
 import { styleForBudget } from "@/lib/budget";
+import { km, noRail, noRoad } from "@/lib/geo";
 import { nightlyOf, scoreHotel } from "@/lib/hotels";
 import { SPEND } from "@/lib/budget";
+import { ORIGINS } from "@/data/curated";
 import { carryOver } from "@/lib/edit";
 import { buildItinerary } from "@/lib/planner";
 import { estimateOptions, recommend } from "@/lib/transport";
 import type { Destination, Inputs, Plan, Point, TransportOption } from "@/lib/types";
-import { getDestination } from "./destinations";
+import { destinations, getDestination } from "./destinations";
 import { HttpError } from "./http";
 import { searchFlights } from "./providers/flights";
 import { hotelsFor } from "./providers/hotels";
@@ -15,14 +17,22 @@ import { weatherFor } from "./providers/weather";
 import { vandeBharat } from "./vande-bharat";
 
 export async function transportFor(origin: Point, dest: Destination, date: string, days: number, adults: number, children: number): Promise<{ options: TransportOption[]; notes: string[] }> {
-  const notes: string[] = [];
-  const to = { name: dest.name, lat: dest.lat, lon: dest.lon, iata: dest.iata, station: dest.station?.code, stationNote: dest.stationNote };
+  const notes: string[] = [], cut = noRoad(origin, dest, date), bare = noRail(dest) ?? noRail(origin);
+  // When only a flight gets there, a town without an airport uses the nearest one.
+  const fly = <T extends Point>(p: T): T => {
+    if (!cut || p.iata) return p;
+    const a = [...ORIGINS, ...destinations.filter(noRail)].filter((x) => x.iata).sort((x, y) => km(x, p) - km(y, p))[0];
+    notes.push(`${p.name} has no airport in our list, so the flight uses ${a.name} (${a.iata}). Travel between them isn't included.`);
+    return { ...p, iata: a.iata };
+  };
+  const from = fly(origin), to = fly({ name: dest.name, lat: dest.lat, lon: dest.lon, iata: dest.iata, station: dest.station?.code, stationNote: dest.stationNote });
   const [road, flights] = await Promise.all([
     roads(origin, to),
-    origin.iata && dest.iata ? searchFlights(origin.iata, dest.iata, date, adults, children).catch(() => { notes.push("Flight fares could not be loaded just now, so a planning estimate is shown."); return []; }) : [],
+    from.iata && to.iata ? searchFlights(from.iata, to.iata, date, adults, children).catch(() => { notes.push("Flight fares could not be loaded just now, so a planning estimate is shown."); return []; }) : [],
   ]);
-  const base = estimateOptions(origin, to, date, road, days);
-  const fast = base.length ? vandeBharat(origin, to, date) : { options: [] };
+  const base = estimateOptions(from, to, date, road, days);
+  if (base.length && bare) notes.push(cut === "Ladakh" ? "Ladakh has no railway, and its mountain roads are often closed from November to April, so only flights are shown." : cut ? `${cut} can only be reached by air or sea, so no trains or road trips are shown.` : `${bare} has no railway, so no trains are shown.`);
+  const fast = base.some((o) => o.mode === "train") ? vandeBharat(origin, to, date) : { options: [] };
   if (fast.note) notes.push(fast.note);
   if (!fast.options.length && !fast.note) for (const o of base) if (o.mode === "train") o.detail += " We found no direct Vande Bharat on this route.";
   return { options: [...flights, ...fast.options, ...(flights.some((f) => f.kind === "live") ? base.filter((o) => o.id !== "flight-est") : base)], notes };

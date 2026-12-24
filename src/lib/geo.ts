@@ -6,6 +6,16 @@ export function km(a: LatLon, b: LatLon) {
   return 12742 * Math.asin(Math.sqrt(h));
 }
 
+/** True for one town, even when a trip saved earlier holds its older short name. */
+export const sameTown = (a: LatLon & { slug: string }, b: LatLon & { slug: string }) => a.slug === b.slug || km(a, b) < 1;
+
+/** The island group a place is on, or null for the mainland. No road or railway crosses the sea. */
+export const islands = (p: LatLon) => (p.lon > 92 && p.lat < 14.5 ? "The Andaman and Nicobar Islands" : p.lon < 74.5 && p.lat < 12.6 ? "Lakshadweep" : null);
+/** The region of a place that no railway reaches, or null. */
+export const noRail = (p: LatLon) => islands(p) ?? (p.lat > 33.2 && p.lon > 76 ? "Ladakh" : null);
+/** The region that can't be reached by road from the other place on that date, or null. Ladakh's mountain passes are often shut from November to April. */
+export const noRoad = (a: LatLon, b: LatLon, date: string) => (islands(a) !== islands(b) ? islands(b) ?? islands(a) : noRail(a) !== noRail(b) && [11, 12, 1, 2, 3, 4].includes(+date.slice(5, 7)) ? "Ladakh" : null);
+
 interface Stop extends LatLon { detour?: number }
 /** Estimated local trip: straight line stretched to road length, at Indian city, highway or hill speeds. */
 export function localTrip(a: Stop, b: Stop) {
