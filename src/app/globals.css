@@ -15,7 +15,7 @@
   --color-wait: #a35c00;
   --color-stop: #bb2a1c;
   --font-sans: var(--font-anek), var(--font-anek-deva), system-ui, sans-serif;
-  --font-deva: var(--font-anek-deva), var(--font-anek), sans-serif;
+  --font-deva: var(--font-anek-deva), var(--font-anek), var(--font-te), var(--font-ta), var(--font-kn), var(--font-ml), var(--font-bn), var(--font-gu), var(--font-pa), var(--font-or), var(--font-ur), var(--font-bo), sans-serif;
   --ease-rail: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 

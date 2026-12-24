@@ -1,3 +1,4 @@
+import { nightlyOf } from "./hotels";
 import { groupCost } from "./transport";
 import type { Plan, Style } from "./types";
 
@@ -18,11 +19,11 @@ export function budget(plan: Pick<Plan, "inputs" | "days" | "transport" | "trans
   const kms = plan.days.reduce((a, d) => a + d.items.reduce((b, x) => b + (x.travel?.km ?? 0), 0), 0);
   const paid = plan.days.reduce((a, d) => a + d.items.filter((x) => x.paid).length, 0);
   const sameStyle = style === plan.inputs.style;
-  const rate = sameStyle && plan.hotel?.pricePerNight ? plan.hotel.pricePerNight : s.room;
+  const room = plan.hotel && nightlyOf(plan.hotel), rate = room?.rate ?? s.room; // the chosen stay sets the rate at every spending level
 
   const base: [string, string, number, string][] = [
     ["travel", "Return travel", option ? groupCost(option, people) * 2 : 0, option ? `${option.title}, both ways, middle of the ${option.kind === "live" ? "fare" : "estimated"} range` : "No long-distance travel needed"],
-    ["stay", "Hotel", rate * rooms * nights, `${nights} night${nights === 1 ? "" : "s"} × ${rooms} room${rooms === 1 ? "" : "s"} at ₹${Math.round(rate).toLocaleString("en-IN")}${sameStyle && plan.hotel?.pricePerNight ? ` (${plan.hotel.priceSource})` : " (assumed)"}`],
+    ["stay", "Hotel", rate * rooms * nights, `${nights} night${nights === 1 ? "" : "s"} × ${rooms} room${rooms === 1 ? "" : "s"} at ₹${Math.round(rate).toLocaleString("en-IN")}${plan.hotel ? ` for ${plan.hotel.name}` : ""} (${room?.basis ?? `our guess for a ${style === "budget" ? "budget-friendly" : style} stay`})`],
     ["food", "Food", s.food * eaters * days, `₹${s.food.toLocaleString("en-IN")} per adult per day, children at 60%`],
     ["local", "Local transport", Math.max(kms * s.perKm, s.minLocal * days) * vehicles, `${Math.round(kms)} km in your itinerary at about ₹${s.perKm} per km`],
     ["entry", "Entry tickets", paid * s.entry * people, `${paid} ticketed sight${paid === 1 ? "" : "s"} at about ₹${s.entry} each for Indian visitors`],

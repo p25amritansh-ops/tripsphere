@@ -23,6 +23,8 @@ The app never asks for card numbers, identity documents, or IRCTC or hotel passw
 - The content security policy allows inline scripts, which Next.js needs without per-request nonces.
 - Email addresses aren't verified at sign-up. Turn this on in `src/server/auth.ts` once email works.
 - No two-factor sign-in.
+- Share links made without an account can't be withdrawn. They use an 18-byte random token, hold no name or email, and expire after 90 days.
+- If the database does not answer within 4 seconds, request limits are skipped so planning still works. Sign-in has its own limiter.
 - Rate limits use the `x-forwarded-for` address. Vercel sets it reliably. Another host must overwrite it at its proxy.
 - `npm audit` reports 4 moderate issues in `drizzle-kit`'s bundled esbuild. It is a development tool and isn't deployed.
 - No outside security review has been done.

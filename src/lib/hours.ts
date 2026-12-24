@@ -10,7 +10,7 @@ export function openOn(hours: string | undefined, dow: number): [number, number]
   if (hours.trim() === "24/7") return [[0, 1440]];
   let result: [number, number][] | null = null;
   let matchedAny = false;
-  for (const raw of hours.replace(/sunrise/g, "06:00").replace(/sunset/g, "18:00").split(";")) {
+  for (const raw of hours.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)[a-z]+\b/g, "$1").replace(/sunrise/g, "06:00").replace(/sunset/g, "18:00").split(";")) {
     const rule = raw.trim();
     if (!rule || /^PH\b/.test(rule)) continue;
     const m = rule.match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?,?\s*)*)(off|closed|(?:\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2},?\s*)+)$/);

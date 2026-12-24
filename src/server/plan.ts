@@ -1,6 +1,6 @@
 import { addDays, todayIST } from "@/lib/format";
 import { styleForBudget } from "@/lib/budget";
-import { scoreHotel } from "@/lib/hotels";
+import { nightlyOf, scoreHotel } from "@/lib/hotels";
 import { SPEND } from "@/lib/budget";
 import { buildItinerary } from "@/lib/planner";
 import { estimateOptions, recommend } from "@/lib/transport";
@@ -11,6 +11,7 @@ import { searchFlights } from "./providers/flights";
 import { hotelsFor } from "./providers/hotels";
 import { roads } from "./providers/road";
 import { weatherFor } from "./providers/weather";
+import { vandeBharat } from "./vande-bharat";
 
 export async function transportFor(origin: Point, dest: Destination, date: string, days: number, adults: number, children: number): Promise<{ options: TransportOption[]; notes: string[] }> {
   const notes: string[] = [];
@@ -20,7 +21,10 @@ export async function transportFor(origin: Point, dest: Destination, date: strin
     origin.iata && dest.iata ? searchFlights(origin.iata, dest.iata, date, adults, children).catch(() => { notes.push("Flight fares could not be loaded just now, so a planning estimate is shown."); return []; }) : [],
   ]);
   const base = estimateOptions(origin, to, date, road, days);
-  return { options: [...flights, ...(flights.some((f) => f.kind === "live") ? base.filter((o) => o.id !== "flight-est") : base)], notes };
+  const fast = base.length ? vandeBharat(origin, to, date) : { options: [] };
+  if (fast.note) notes.push(fast.note);
+  if (!fast.options.length && !fast.note) for (const o of base) if (o.mode === "train") o.detail += " We found no direct Vande Bharat on this route.";
+  return { options: [...flights, ...fast.options, ...(flights.some((f) => f.kind === "live") ? base.filter((o) => o.id !== "flight-est") : base)], notes };
 }
 
 export const centreOf = (d: Destination, near = 32) => {
@@ -48,7 +52,9 @@ export async function createPlan(raw: Inputs): Promise<Plan> {
 
   const assemble = (style: Inputs["style"]): Plan => {
     const now = { ...inputs, style }, centre = centreOf(dest);
-    const hotel = nights ? [...stay.hotels].filter((h) => h.priceKind !== "test").sort((a, b) => scoreHotel(b, { centre, nightly: SPEND[style].room }).score - scoreHotel(a, { centre, nightly: SPEND[style].room }).score)[0] ?? null : null;
+    const nightly = SPEND[style].room, open = nights ? stay.hotels.filter((h) => h.priceKind !== "test") : [];
+    const within = inputs.budget ? open.filter((h) => (nightlyOf(h)?.rate ?? 0) <= nightly) : open; // with a stated budget, don't start from a stay that breaks it
+    const hotel = (within.length ? within : open).map((h) => ({ h, s: scoreHotel(h, { centre, nightly }).score })).sort((a, b) => b.s - a.s)[0]?.h ?? null;
     const trip = buildItinerary({ dest, base: hotel ?? centre, inputs: now, weather });
     const best = recommend(transport.options.filter((o) => o.kind !== "test"), now);
     return {
@@ -59,7 +65,7 @@ export async function createPlan(raw: Inputs): Promise<Plan> {
   let plan = assemble(inputs.style);
   if (inputs.budget) {
     // A stated budget wins over the chosen style if the style would overshoot it.
-    const order = ["budget", "balanced", "premium"] as const, fit = styleForBudget(plan, inputs.budget);
+    const order = ["budget", "balanced", "premium"] as const, fit = styleForBudget({ ...plan, hotel: null }, inputs.budget);
     if (order.indexOf(fit) < order.indexOf(inputs.style)) { plan = assemble(fit); plan.notes.unshift(`Your budget is below a ${inputs.style} trip, so this plan uses ${fit === "budget" ? "budget-friendly" : fit} choices.`); }
   }
   if (dest.monsoon.includes(Number(inputs.start.slice(5, 7))) && dest.seasons) plan.notes.push(`Monsoon season: ${dest.seasons.monsoon}`);

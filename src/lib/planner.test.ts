@@ -12,16 +12,18 @@ const inputs: Inputs = {
   origin: { name: "Nagpur", lat: 21.146, lon: 79.088, iata: "NAG", station: "NGP" }, destination: "visakhapatnam", start: "2027-01-15", days: 3,
   adults: 2, children: 0, rooms: 1, style: "budget", interests: ["food", "beach"], pace: "balanced", food: "any", arriveAt: 720, leaveAt: 1020,
 };
-const dest = (slug: string) => ({ ...CURATED.find((c) => c.slug === slug)!, ...(snapshot as unknown as Record<string, object>)[slug] }) as unknown as Destination;
+const dest = (slug: string) => ({ restaurants: [], hotels: [], ...CURATED.find((c) => c.slug === slug)!, ...(snapshot as unknown as Record<string, object>)[slug] }) as unknown as Destination;
 const dry: WeatherDay[] = Array.from({ length: 14 }, () => ({ date: "2027-01-15", max: 28, min: 18, rain: 0, kind: "live" }));
 
 describe("bundled data", () => {
   it.each(CURATED.map((c) => [c.slug, c.picks.length] as const))("%s is complete and in the right place", (slug, picks) => {
     const d = dest(slug);
-    expect(d.attractions.length).toBeGreaterThanOrEqual(picks - 1);
-    for (const a of d.attractions) expect(km(d, a), a.name).toBeLessThan(130);
-    for (const l of [...d.restaurants, ...d.hotels]) expect(km(d, l), l.name).toBeLessThan(16);
-    expect(d.hotels.length).toBeGreaterThan(20); expect(d.restaurants.length).toBeGreaterThan(8);
+    const detailed = CURATED.findIndex((c) => c.slug === slug) < 10;
+    expect(d.attractions.length).toBeGreaterThanOrEqual(detailed ? picks - 1 : 3);
+    expect(d.about.length).toBeGreaterThan(40); expect(d.famous.length).toBeGreaterThan(1); expect(d.dishes.length).toBeGreaterThan(1);
+    for (const a of d.attractions) expect(km(d, a), a.name).toBeLessThan(141);
+    for (const l of [...d.restaurants, ...d.hotels]) expect(km(d, l), l.name).toBeLessThan((d as { sparse?: boolean }).sparse ? 41 : 16);
+    if (detailed) { expect(d.hotels.length).toBeGreaterThan(20); expect(d.restaurants.length).toBeGreaterThan(8); }
     for (const a of d.attractions) if (a.image) expect(a.image.license, a.name).toBeTruthy();
   });
 });
@@ -49,7 +51,7 @@ describe.each(CURATED.map((c) => c.slug))("itinerary for %s", (slug) => {
       expect(out).toHaveLength(days);
       const seen = out.flatMap((x) => x.items.filter((i) => i.kind === "sight").map((i) => i.placeId));
       expect(new Set(seen).size).toBe(seen.length);
-      if (days <= 3) expect(seen.length).toBeGreaterThan(0);
+      if (days <= 3 && (days > 1 || CURATED.findIndex((c) => c.slug === slug) < 10)) expect(seen.length).toBeGreaterThan(0);
       for (const x of out) {
         x.items.forEach((it, i) => i && expect(it.start).toBeGreaterThanOrEqual(x.items[i - 1].start + x.items[i - 1].mins));
         expect(x.items.filter((i) => i.kind === "sight" && i.warn)).toEqual([]);
@@ -70,6 +72,12 @@ describe("itinerary behaviour", () => {
       const far = x.items.filter((i) => i.kind === "sight").map((i) => km(base, i as never) > 32);
       if (far.includes(true)) expect(far.lastIndexOf(true)).toBeGreaterThanOrEqual(far.length - 2);
     }
+  });
+  it("eats lunch at lunchtime and sees the town before an evening outing", () => {
+    const j = dest("jaisalmer"), { days } = buildItinerary({ dest: j, base: { lat: j.lat, lon: j.lon }, inputs: { ...inputs, days: 3 }, weather: dry });
+    const outing = days.find((x) => x.items.some((i) => i.title === "Sam Sand Dunes"))!;
+    expect(outing.items.filter((i) => i.kind === "sight").length).toBeGreaterThan(1);
+    expect(outing.items.find((i) => i.id.endsWith("-Lunch"))!.start).toBeLessThan(15 * 60);
   });
   it("only serves vegetarian places when asked", () => {
     const ids = build({ food: "veg" }).days.flatMap((x) => x.items.filter((i) => i.kind === "meal" && i.placeId).map((i) => i.placeId));

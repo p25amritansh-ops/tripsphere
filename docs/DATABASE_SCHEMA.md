@@ -11,14 +11,14 @@ Defined in `src/server/schema.ts`. Migrations are in `drizzle/`. Deleting a user
 | `booking` | Type, provider, reference, times, last status seen | `reference` is encrypted (AES-256-GCM) |
 | `saved_place` | Saved destinations, sights, restaurants and stays | Key is user and place |
 | `notification` | Reminders with due, read and emailed times | One per trip and reminder key |
-| `api_cache` | Provider answers with fetch and expiry times | Purged a week after expiry |
+| `api_cache` | Provider answers with fetch and expiry times, and plans shared without an account (`share:` keys, 90 days) | Purged a week after expiry |
 | `price_observation` | Live prices seen, without user details | Empty until a live fare or hotel key is used. Meant for a future price trend |
 
 ## Entities from the brief kept outside tables
 
 | Entity | Where it lives |
 | --- | --- |
-| Destinations, attractions, restaurants, hotels | `src/data/` for ten destinations, `api_cache` for the rest |
+| Destinations, attractions, restaurants, hotels | `src/data/` for destinations with a guide, `api_cache` for the rest |
 | Itineraries, itinerary days, activities, budgets, transport options | Inside `trip.plan` |
 | News and events, weather | `api_cache` |
 | Shared trips | `trip.share_token` |

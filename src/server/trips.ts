@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { and, asc, eq, gt, isNull, lte, notInArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { addDays } from "@/lib/format";
@@ -7,7 +8,7 @@ import { siteUrl } from "./auth";
 import { decrypt } from "./crypto";
 import { getDb } from "./db";
 import { emailReady, sendEmail } from "./email";
-import { booking, notification, profile, trip, user } from "./schema";
+import { apiCache, booking, notification, profile, trip, user } from "./schema";
 
 const body = z.object({ title: z.string().trim().min(1).max(100), plan: planSchema });
 export function tripValues(raw: unknown) {
@@ -30,7 +31,17 @@ export async function getTrip(id: string, userId: string) {
 }
 export async function getShared(token: string) {
   const [t] = await (await getDb()).select({ title: trip.title, plan: trip.plan }).from(trip).where(eq(trip.shareToken, token));
-  return t ?? null; // bookings are never part of a shared trip
+  if (t) return t; // bookings are never part of a shared trip
+  const [d] = await (await getDb()).select({ value: apiCache.value }).from(apiCache).where(and(eq(apiCache.key, `share:${token}`), gt(apiCache.expiresAt, new Date())));
+  return (d?.value as { title: string; plan: Plan } | undefined) ?? null;
+}
+const SHARE_DAYS = 90;
+/** Stores a copy of an unsaved plan behind an unguessable link. It holds no name or email, can't be edited, and expires. */
+export async function shareDraft(raw: unknown) {
+  const { title, plan } = tripValues(raw), token = randomBytes(18).toString("base64url"), now = new Date(), expiresAt = new Date(+now + SHARE_DAYS * 864e5);
+  // shortcut: kept in the expiring cache table, move to its own table when people need to manage or withdraw these links
+  await (await getDb()).insert(apiCache).values({ key: `share:${token}`, value: { title, plan }, fetchedAt: now, expiresAt });
+  return { token, days: SHARE_DAYS };
 }
 
 /** Makes stored reminders match the trip. A reminder whose time hasn't changed keeps its read and emailed state. */

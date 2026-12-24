@@ -1,6 +1,9 @@
 // Editorial layer: which places matter, how long they take, what they suit.
 // Facts (coordinates, descriptions, photos, hours) are fetched by scripts/fetch-data.ts, never typed here.
 
+import { PLACES, type Climate } from "./places";
+import { GREETINGS, dish, note, stateInfo, type Greeting } from "./states";
+
 export type Slot = "sunrise" | "morning" | "afternoon" | "evening";
 export type Tag =
   | "beach" | "historical" | "museum" | "religious" | "viewpoint" | "nature"
@@ -28,10 +31,12 @@ export interface Curated {
   gettingAround: string[];
   seasons: { winter: string; summer: string; monsoon: string };
   dishes: { name: string; veg: boolean; note: string }[];
+  famous: { name: string; note: string }[];
+  greeting: Greeting;
   picks: Pick[];
 }
 
-export const CURATED: Curated[] = [
+const DETAILED: Omit<Curated, "greeting" | "famous">[] = [
   {
     slug: "visakhapatnam", name: "Visakhapatnam", hindi: "विशाखपट्टणम", local: "విశాఖపట్నం", state: "Andhra Pradesh",
     query: "Visakhapatnam", wiki: "Visakhapatnam",
@@ -349,6 +354,48 @@ export const CURATED: Curated[] = [
       ["Ranakpur Jain temple", "Ranakpur Jain Temple", ["religious", "historical"], 90, "afternoon"],
     ],
   },
+];
+
+const FAMOUS: Record<string, string[]> = {
+  visakhapatnam: ["Etikoppaka toys: Lacquered wood in natural colours", "Araku coffee: Grown by tribal farmers in the hills", "Eastern Naval Command: A submarine you can walk through"],
+  delhi: ["Chandni Chowk: Silver, spices and wedding shopping", "Mughal and Sultanate monuments: Three World Heritage Sites", "Qawwali at Nizamuddin: Devotional singing on Thursday evenings"],
+  goa: ["Feni: Spirit distilled from cashew apple or coconut", "Carnival: Street parades before Lent", "Beach life: Shacks, music and water sports in season"],
+  manali: ["Kullu shawls: Wool with bright geometric borders", "Snow and paragliding: At Solang Valley", "Kullu Dussehra: Village gods gather for a week in October"],
+  jaipur: ["Block printing: From Sanganer and Bagru", "Blue pottery: Glazed ware in cobalt and turquoise", "Gemstones and lac bangles: Around Johari Bazaar"],
+  mumbai: ["Bollywood: The home of Hindi cinema", "Ganeshotsav: Ten days ending at Chowpatty", "Local trains and dabbawalas: The city's daily clockwork"],
+  kerala: ["Kathakali: Dance drama with elaborate make-up", "Spices: Cardamom, pepper and cloves from the hills", "Ayurveda: Traditional treatments, so choose a licensed centre"],
+  kashmir: ["Pashmina: Fine hand-spun shawls", "Houseboats and shikaras: On Dal Lake", "Pampore saffron: Harvested in late October"],
+  varanasi: ["Banarasi silk: Brocade sarees woven in the old lanes", "Ganga Aarti: Every evening at Dashashwamedh Ghat", "Banarasi paan: Betel leaf with fillings"],
+  udaipur: ["Miniature painting: Fine brushwork sold around the palace", "Lakes: Boat rides past the Lake Palace", "Puppets and Ghoomar: Shows at Bagore ki Haveli"],
+};
+const LETTER: Record<string, Tag> = { b: "beach", h: "historical", u: "museum", r: "religious", v: "viewpoint", n: "nature", a: "adventure", s: "shopping", f: "family", l: "nightlife", o: "romantic", e: "food" };
+const SLOT: Record<string, Slot> = { s: "sunrise", m: "morning", a: "afternoon", e: "evening" };
+const HILLS = ["Shared jeeps and local buses link the towns", "Hire a car for day trips and avoid driving hill roads after dark"], CITY = ["Auto-rickshaws and app cabs cover the city", "Hire a car for the day for sights outside town"];
+/** General advice by climate. A destination's own notes come first. */
+const CLIMATE: Record<Climate, { monsoon: number[]; around: string[]; seasons: Curated["seasons"] }> = {
+  hills: { monsoon: [7, 8, 9], around: HILLS, seasons: { winter: "Cold, with snow on higher ground. Roads can close after heavy falls.", summer: "Pleasant days and cool nights. This is peak season, so book early.", monsoon: "Landslides can block hill roads. Check conditions and keep a spare day." } },
+  high: { monsoon: [], around: ["Hire a car with a local driver, as roads are rough and fuel is scarce", "Shared taxis run between the main towns"], seasons: { winter: "Extremely cold. Many roads and guest houses close.", summer: "The main season. Rest for two days on arrival to adjust to the height.", monsoon: "Mostly dry here, but rain lower down can block the roads in." } },
+  plains: { monsoon: [7, 8, 9], around: CITY, seasons: { winter: "Pleasant days and cool nights. Fog can delay trains in the north.", summer: "Very hot. See outdoor sights early and rest in the afternoon.", monsoon: "Green, with heavy showers. Wildlife parks usually close their main zones." } },
+  desert: { monsoon: [7, 8, 9], around: ["Auto-rickshaws cover the old town", "Hire a car or jeep for the desert and nearby villages"], seasons: { winter: "Warm days and cold nights. This is the best and busiest season.", summer: "Often above 42°C. Travel only if you can stay indoors at midday.", monsoon: "Little rain, but it stays hot and humid." } },
+  west: { monsoon: [6, 7, 8, 9], around: ["Auto-rickshaws and rented scooters cover short distances", "Hire a car for the day for sights further along the coast"], seasons: { winter: "Calm sea and dry days. Weekends and New Year are busiest.", summer: "Hot and humid. Mornings and evenings are best outdoors.", monsoon: "Very heavy rain. Swimming is unsafe and many boats stop." } },
+  east: { monsoon: [6, 7, 8, 9], around: CITY, seasons: { winter: "Dry and mild. This is the best season.", summer: "Hot and very humid. Cyclones are possible in May.", monsoon: "Heavy rain and rough seas. Check cyclone alerts." } },
+  south: { monsoon: [6, 7, 8], around: HILLS, seasons: { winter: "Clear and cool, with cold nights on the hills.", summer: "Milder than the plains, so holidays are busy.", monsoon: "Green and misty. Heavy rain can cause landslides on ghat roads." } },
+  tamil: { monsoon: [10, 11, 12], around: CITY, seasons: { winter: "Warm and mostly dry after December.", summer: "Very hot. See temples early in the morning or after 5 pm.", monsoon: "The main rains come from October to December. Check cyclone alerts." } },
+  northeast: { monsoon: [5, 6, 7, 8, 9], around: ["Shared sumos and taxis link the towns", "Hire a car with a local driver for day trips"], seasons: { winter: "Dry with clear views. Nights are cold on the hills.", summer: "Mild, with showers building up from April.", monsoon: "Very heavy rain, landslides and some closed parks." } },
+  islands: { monsoon: [5, 6, 7, 8, 9], around: ["Ferries link the islands, so book ahead", "Scooters and autos cover each island"], seasons: { winter: "Calm, clear water. This is the best time for snorkelling.", summer: "Hot, with good sea conditions until the rains arrive.", monsoon: "Rough seas cancel ferries and water sports." } },
+};
+const greet = (state: string, hi?: keyof typeof GREETINGS) => GREETINGS[hi ?? stateInfo(state)?.hi ?? "hindi"];
+export const CURATED: Curated[] = [
+  ...DETAILED.map((d) => ({ ...d, famous: FAMOUS[d.slug].map(note), greeting: greet(d.state, d.slug === "varanasi" ? "bhojpuri" : undefined) })),
+  ...PLACES.map(({ slug, name, hindi, local, state, tagline, best, climate, days, iata, station, note: more, query, wiki, hi, eat = [], famous, picks }): Curated => {
+    const c = CLIMATE[climate], own = eat.map(dish);
+    return {
+      slug, name, hindi, local, state, tagline, query: query ?? name, wiki: wiki ?? name, bestMonths: [...best].sort((a, b) => a - b), monsoon: c.monsoon.filter((m) => !best.includes(m)), idealDays: days, iata,
+      station: station && { code: station[0], name: station[1] }, stationNote: more, gettingAround: c.around, seasons: c.seasons, greeting: greet(state, hi), famous: famous.map(note),
+      dishes: [...own, ...stateInfo(state)!.eat.map(dish).filter((d) => !own.some((o) => o.name === d.name))].slice(0, 4),
+      picks: picks.map(([title, tags, mins, slot, label, indoor]) => [title, label ?? title, [...tags].map((t) => LETTER[t]), mins, SLOT[slot], indoor]),
+    };
+  }),
 ];
 
 /** Cities people start from. Codes are only used to search flights and label stations. */

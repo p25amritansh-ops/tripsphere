@@ -1,4 +1,5 @@
 import { clsx } from "@/lib/clsx";
+import type { Greeting } from "@/data/states";
 import type { Photo as P, Provenance } from "@/lib/types";
 
 const LAMP: Record<Provenance, [string, string]> = { live: ["Live", "bg-go"], estimate: ["Estimate", "bg-[#f0920a]"], snapshot: ["Listed", "bg-coach"], test: ["Sandbox", "bg-stop"] };
@@ -7,6 +8,9 @@ export function Lamp({ kind, children, dark }: { kind: Provenance; children?: Re
   const [label, colour] = LAMP[kind];
   return <span className={clsx("inline-flex items-center gap-1.5 text-[0.9rem] font-medium", dark ? "text-white" : "text-ink")}><span aria-hidden className={clsx("size-2.5 shrink-0 rounded-full ring-2 ring-ink/80", colour, kind === "live" && "lamp-live")} />{children ?? label}</span>;
 }
+
+/** A welcome in the local language, followed by how to say it. */
+export const Welcome = ({ greeting: g, name, className }: { greeting: Greeting; name: string; className?: string }) => <p className={className}><span lang={g.lang} dir="auto" className="font-deva font-semibold">{g.text}</span>{g.roman && <span className="text-[0.75em]"> ({g.roman})</span>}<span className="block text-[0.6em] font-medium">Welcome to {name}, in {g.language}</span></p>;
 
 /** An Indian Railways style name board. */
 export function Board({ name, hindi, local, elevation, size = "md", as: Tag = "div", className }: { name: string; hindi?: string; local?: string; elevation?: number; size?: "sm" | "md" | "lg"; as?: "div" | "h1" | "h2" | "h3"; className?: string }) {

@@ -5,9 +5,9 @@
 - Train, bus, cab and road prices are estimates from the rates in `src/lib/transport.ts`, last reviewed December 2026. Review them every few months.
 - Train options don't name actual trains. The app has no timetable.
 - Flight options outside the listed cities depend on the nearest airport known to the app.
-- Ten destinations have checked content. Others depend on what Wikipedia and OpenStreetMap hold, which can be thin for small towns.
-- Opening hours and fees are missing for many sights. The app says so.
-- OpenStreetMap stays have no price or rating, so their score uses distance and listed details.
+- The ten original destinations have hand-checked content. The other guides share season and transport advice by climate, and their food, crafts and welcome lines need a local reader's check. Others depend on what Wikipedia and OpenStreetMap hold, which can be thin for small towns.
+- Opening hours and fees are missing for many sights. The app says so, and plans forts, museums and parks as if they close at 5 pm.
+- OpenStreetMap stays have no price or rating, so the score and the budget use a labelled guess from stars, chain or type until someone types the real rate.
 - Reminders arrive in the app and by email. There are no push, SMS or WhatsApp messages.
 - English only.
 

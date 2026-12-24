@@ -52,6 +52,13 @@ describe("accounts and trips", () => {
     const seen = await getShared(shareToken); expect(seen?.title).toBe("Goa"); expect(JSON.stringify(seen)).not.toContain("1234567890");
     await DELETE(req("/x", "DELETE"), ctx({ id })); expect(await getShared(shareToken)).toBeNull();
   });
+  it("shares an unsaved plan without an account, and stops when the link expires", async () => {
+    cookie = ""; const { POST } = await import("@/app/api/share/route"), { getShared } = await import("./trips"), { getDb } = await import("./db"), { apiCache } = await import("./schema");
+    const r = await (await POST(req("/api/share", "POST", { title: "Goa", plan }), ctx({}))).json();
+    expect((await getShared(r.token))?.plan.destination.name).toBe("Goa"); expect(await getShared("nope")).toBeNull();
+    expect((await POST(req("/api/share", "POST", { title: "Goa", plan: { ...plan, hotel: { ...plan.hotel, url: "javascript:alert(1)" } } }), ctx({}))).status).toBe(400);
+    await (await getDb()).update(apiCache).set({ expiresAt: new Date(0) }); expect(await getShared(r.token)).toBeNull();
+  });
   it("another person cannot change or delete a booking", async () => {
     const { getDb } = await import("./db"), { booking } = await import("./schema"), [b] = await (await getDb()).select().from(booking), { DELETE } = await import("@/app/api/bookings/[id]/route");
     cookie = bob; expect((await DELETE(req("/x", "DELETE"), ctx({ id: b.id }))).status).toBe(404);
@@ -61,6 +68,9 @@ describe("accounts and trips", () => {
     cookie = alice; const { getAuth } = await import("./auth"), { getDb } = await import("./db"), { trip, notification } = await import("./schema");
     expect((await (await getAuth()).handler(req("/api/auth/delete-user", "POST", { password: "correct-horse-battery" }))).status).toBe(200);
     expect(await (await getDb()).select().from(trip)).toHaveLength(0); expect(await (await getDb()).select().from(notification)).toHaveLength(0);
+  });
+  it("gives up on a database that never answers", async () => {
+    const { quick } = await import("./db"); await expect(quick(() => new Promise(() => {}), 30)).rejects.toThrow(/too long/);
   });
   it("runs reminders only with the right secret", async () => {
     const { GET } = await import("@/app/api/cron/reminders/route"); delete process.env.CRON_SECRET;

@@ -1,0 +1,4107 @@
+{
+ "source": "https://en.wikipedia.org/wiki/Vande_Bharat_Express",
+ "fetchedAt": "2026-12-23",
+ "trains": [
+  {
+   "up": "22436",
+   "down": "22435",
+   "url": "https://en.wikipedia.org/wiki/New_Delhi_%E2%80%93_Varanasi_Vande_Bharat_Express",
+   "off": [
+    4
+   ],
+   "km": 759,
+   "mins": 480,
+   "stops": [
+    {
+     "name": "New Delhi",
+     "lat": 28.6428,
+     "lon": 77.2191
+    },
+    {
+     "name": "Kanpur",
+     "lat": 26.4539,
+     "lon": 80.3512
+    },
+    {
+     "name": "Prayagraj Junction",
+     "lat": 25.446,
+     "lon": 81.8289
+    },
+    {
+     "name": "Varanasi Junction",
+     "lat": 25.3269,
+     "lon": 82.9864
+    }
+   ]
+  },
+  {
+   "up": "22439",
+   "down": "22440",
+   "url": "https://en.wikipedia.org/wiki/New_Delhi%E2%80%93Shri_Mata_Vaishno_Devi_Katra_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 655,
+   "mins": 500,
+   "stops": [
+    {
+     "name": "New Delhi",
+     "lat": 28.6428,
+     "lon": 77.2191
+    },
+    {
+     "name": "Ambala Cantt. Jn",
+     "lat": 30.3382,
+     "lon": 76.8287
+    },
+    {
+     "name": "Ludhiana Junction",
+     "lat": 30.912,
+     "lon": 75.848
+    },
+    {
+     "name": "Jalandhar Cantt. Jn",
+     "lat": 31.307,
+     "lon": 75.632
+    },
+    {
+     "name": "Pathankot Cantonment",
+     "lat": 32.2592,
+     "lon": 75.6362
+    },
+    {
+     "name": "Jammu Tawi",
+     "lat": 32.7063,
+     "lon": 74.8802
+    },
+    {
+     "name": "Shri Mata Vaishno Devi Katra",
+     "lat": 32.983,
+     "lon": 74.935
+    }
+   ]
+  },
+  {
+   "up": "20901",
+   "down": "20902",
+   "url": "https://en.wikipedia.org/wiki/Mumbai_Central%E2%80%93Gandhinagar_Capital_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 522,
+   "mins": 375,
+   "stops": [
+    {
+     "name": "Mumbai Central",
+     "lat": 18.9697,
+     "lon": 72.8194
+    },
+    {
+     "name": "Borivali",
+     "lat": 19.2294,
+     "lon": 72.857
+    },
+    {
+     "name": "Vapi",
+     "lat": 20.3734,
+     "lon": 72.9087
+    },
+    {
+     "name": "Valsad",
+     "lat": 20.6082,
+     "lon": 72.9335
+    },
+    {
+     "name": "Navsari",
+     "lat": 20.9482,
+     "lon": 72.9132
+    },
+    {
+     "name": "Surat",
+     "lat": 21.2055,
+     "lon": 72.841
+    },
+    {
+     "name": "Vadodara Junction",
+     "lat": 22.3108,
+     "lon": 73.1809
+    },
+    {
+     "name": "Anand Junction",
+     "lat": 22.561,
+     "lon": 72.966
+    },
+    {
+     "name": "Ahmedabad Junction",
+     "lat": 23.0263,
+     "lon": 72.6019
+    },
+    {
+     "name": "Gandhinagar Capital",
+     "lat": 23.2348,
+     "lon": 72.63
+    }
+   ]
+  },
+  {
+   "up": "22447",
+   "down": "22448",
+   "url": "https://en.wikipedia.org/wiki/New_Delhi%E2%80%93Amb_Andaura_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 437,
+   "mins": 322,
+   "stops": [
+    {
+     "name": "New Delhi",
+     "lat": 28.6428,
+     "lon": 77.2191
+    },
+    {
+     "name": "Ambala Cantt. Jn",
+     "lat": 30.3382,
+     "lon": 76.8287
+    },
+    {
+     "name": "Chandigarh Junction",
+     "lat": 30.7022,
+     "lon": 76.8215
+    },
+    {
+     "name": "Anandpur Sahib",
+     "lat": 31.2299,
+     "lon": 76.5005
+    },
+    {
+     "name": "Nangal Dam",
+     "lat": 31.3708,
+     "lon": 76.3735
+    },
+    {
+     "name": "Una Himachal",
+     "lat": 31.4787,
+     "lon": 76.2751
+    },
+    {
+     "name": "Amb Andaura",
+     "lat": 31.6704,
+     "lon": 76.1104
+    }
+   ]
+  },
+  {
+   "up": "20607",
+   "down": "20608",
+   "url": "https://en.wikipedia.org/wiki/MGR_Chennai_Central%E2%80%93Mysuru_Junction_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 497,
+   "mins": 390,
+   "stops": [
+    {
+     "name": "MGR Chennai Central",
+     "lat": 13.0825,
+     "lon": 80.275
+    },
+    {
+     "name": "Katpadi Junction",
+     "lat": 12.9722,
+     "lon": 79.1383
+    },
+    {
+     "name": "KSR Bengaluru City Jn",
+     "lat": 12.9783,
+     "lon": 77.5694
+    },
+    {
+     "name": "Mysuru Junction",
+     "lat": 12.3163,
+     "lon": 76.6454
+    }
+   ]
+  },
+  {
+   "up": "20825",
+   "down": "20826",
+   "url": "https://en.wikipedia.org/wiki/Bilaspur%E2%80%93Nagpur_Vande_Bharat_Express",
+   "off": [
+    6
+   ],
+   "km": 412,
+   "mins": 330,
+   "stops": [
+    {
+     "name": "Bilaspur Junction",
+     "lat": 22.0572,
+     "lon": 82.1678
+    },
+    {
+     "name": "Raipur Junction",
+     "lat": 21.2564,
+     "lon": 81.6298
+    },
+    {
+     "name": "Durg Junction",
+     "lat": 21.1998,
+     "lon": 81.2917
+    },
+    {
+     "name": "Raj Nandgaon",
+     "lat": 21.1006,
+     "lon": 81.0386
+    },
+    {
+     "name": "Dongargarh",
+     "lat": 21.1854,
+     "lon": 80.7607
+    },
+    {
+     "name": "Gondia Junction",
+     "lat": 21.4615,
+     "lon": 80.1922
+    },
+    {
+     "name": "Nagpur Junction",
+     "lat": 21.1534,
+     "lon": 79.0889
+    }
+   ]
+  },
+  {
+   "up": "22301",
+   "down": "22302",
+   "url": "https://en.wikipedia.org/wiki/Howrah%E2%80%93New_Jalpaiguri_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 561,
+   "mins": 450,
+   "stops": [
+    {
+     "name": "Howrah Junction",
+     "lat": 22.5829,
+     "lon": 88.3428
+    },
+    {
+     "name": "Bolpur Shantiniketan",
+     "lat": 23.6578,
+     "lon": 87.6981
+    },
+    {
+     "name": "Malda Town",
+     "lat": 25.0162,
+     "lon": 88.1302
+    },
+    {
+     "name": "Barsoi Junction",
+     "lat": 25.6509,
+     "lon": 87.9236
+    },
+    {
+     "name": "Kishanganj",
+     "lat": 26.098,
+     "lon": 87.9502
+    },
+    {
+     "name": "New Jalpaiguri Junction",
+     "lat": 26.6825,
+     "lon": 88.4439
+    }
+   ]
+  },
+  {
+   "up": "20833",
+   "down": "20834",
+   "url": "https://en.wikipedia.org/wiki/Visakhapatnam%E2%80%93Secunderabad_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 700.04,
+   "mins": 510,
+   "stops": [
+    {
+     "name": "Visakhapatnam Junction",
+     "lat": 17.7221,
+     "lon": 83.2897
+    },
+    {
+     "name": "Visakhapatnam",
+     "lat": 17.7221,
+     "lon": 83.2897
+    },
+    {
+     "name": "Samalkot Junction",
+     "lat": 17.0453,
+     "lon": 82.1692
+    },
+    {
+     "name": "Rajahmundry",
+     "lat": 16.9845,
+     "lon": 81.7843
+    },
+    {
+     "name": "Vijayawada Junction",
+     "lat": 16.5184,
+     "lon": 80.6195
+    },
+    {
+     "name": "Khammam",
+     "lat": 17.2493,
+     "lon": 80.1385
+    },
+    {
+     "name": "Warangal",
+     "lat": 17.9732,
+     "lon": 79.6074
+    },
+    {
+     "name": "Secunderabad Junction",
+     "lat": 17.4337,
+     "lon": 78.5016
+    }
+   ]
+  },
+  {
+   "up": "22225",
+   "down": "22226",
+   "url": "https://en.wikipedia.org/wiki/Mumbai_CSMT%E2%80%93Solapur_Vande_Bharat_Express",
+   "off": [
+    3,
+    4
+   ],
+   "km": 452,
+   "mins": 390,
+   "stops": [
+    {
+     "name": "Mumbai CSMT",
+     "lat": 18.9398,
+     "lon": 72.8354
+    },
+    {
+     "name": "Dadar",
+     "lat": 19.0192,
+     "lon": 72.8428
+    },
+    {
+     "name": "Thane",
+     "lat": 19.186,
+     "lon": 72.976
+    },
+    {
+     "name": "Kalyan Junction",
+     "lat": 19.2353,
+     "lon": 73.1305
+    },
+    {
+     "name": "Pune Junction",
+     "lat": 18.5289,
+     "lon": 73.8743
+    },
+    {
+     "name": "Daund Junction",
+     "lat": 18.464,
+     "lon": 74.5788
+    },
+    {
+     "name": "Kurduvadi Junction",
+     "lat": 18.0918,
+     "lon": 75.417
+    },
+    {
+     "name": "Solapur",
+     "lat": 17.664,
+     "lon": 75.893
+    }
+   ]
+  },
+  {
+   "up": "22223",
+   "down": "22224",
+   "url": "https://en.wikipedia.org/wiki/Mumbai_CSMT%E2%80%93Sainagar_Shirdi_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 339,
+   "mins": 320,
+   "stops": [
+    {
+     "name": "Mumbai CSMT",
+     "lat": 18.9398,
+     "lon": 72.8354
+    },
+    {
+     "name": "Dadar",
+     "lat": 19.0192,
+     "lon": 72.8428
+    },
+    {
+     "name": "Thane",
+     "lat": 19.186,
+     "lon": 72.976
+    },
+    {
+     "name": "Kalyan Junction",
+     "lat": 19.2353,
+     "lon": 73.1305
+    },
+    {
+     "name": "Nasik Road",
+     "lat": 19.9481,
+     "lon": 73.8421
+    },
+    {
+     "name": "Manmad Junction",
+     "lat": 20.2498,
+     "lon": 74.4384
+    },
+    {
+     "name": "Sainagar Shirdi",
+     "lat": 19.7806,
+     "lon": 74.4807
+    }
+   ]
+  },
+  {
+   "up": "20171",
+   "down": "20172",
+   "url": "https://en.wikipedia.org/wiki/Rani_Kamalapati%E2%80%93Hazrat_Nizamuddin_Vande_Bharat_Express",
+   "off": [
+    6
+   ],
+   "km": 702,
+   "mins": 450,
+   "stops": [
+    {
+     "name": "Rani Kamalapati",
+     "lat": 23.2213,
+     "lon": 77.4384
+    },
+    {
+     "name": "Virangana Lakshmibai Jhansi Jn",
+     "lat": 25.4439,
+     "lon": 78.5534
+    },
+    {
+     "name": "Gwalior Junction",
+     "lat": 26.2162,
+     "lon": 78.1826
+    },
+    {
+     "name": "Agra Cantt.",
+     "lat": 27.1589,
+     "lon": 77.9906
+    },
+    {
+     "name": "Hazrat Nizamuddin",
+     "lat": 28.5892,
+     "lon": 77.2542
+    }
+   ]
+  },
+  {
+   "up": "20701",
+   "down": "20702",
+   "url": "https://en.wikipedia.org/wiki/Secunderabad%E2%80%93Tirupati_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 662,
+   "mins": 500,
+   "stops": [
+    {
+     "name": "Secunderabad Junction",
+     "lat": 17.4337,
+     "lon": 78.5016
+    },
+    {
+     "name": "Nalgonda",
+     "lat": 17.0606,
+     "lon": 79.2833
+    },
+    {
+     "name": "Miryalaguda",
+     "lat": 16.86,
+     "lon": 79.5339
+    },
+    {
+     "name": "Guntur Junction",
+     "lat": 16.3008,
+     "lon": 80.4428
+    },
+    {
+     "name": "Ongole",
+     "lat": 15.4977,
+     "lon": 80.0568
+    },
+    {
+     "name": "Nellore",
+     "lat": 14.4618,
+     "lon": 79.9873
+    },
+    {
+     "name": "Tirupati",
+     "lat": 13.6283,
+     "lon": 79.4195
+    }
+   ]
+  },
+  {
+   "up": "20643",
+   "down": "20644",
+   "url": "https://en.wikipedia.org/wiki/MGR_Chennai_Central%E2%80%93Coimbatore_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 495,
+   "mins": 350,
+   "stops": [
+    {
+     "name": "MGR Chennai Central",
+     "lat": 13.0825,
+     "lon": 80.275
+    },
+    {
+     "name": "Salem Junction",
+     "lat": 11.6708,
+     "lon": 78.1135
+    },
+    {
+     "name": "Erode Junction",
+     "lat": 11.3263,
+     "lon": 77.7208
+    },
+    {
+     "name": "Tiruppur",
+     "lat": 11.1086,
+     "lon": 77.3397
+    },
+    {
+     "name": "Coimbatore Junction",
+     "lat": 10.9964,
+     "lon": 76.9672
+    }
+   ]
+  },
+  {
+   "up": "20977",
+   "down": "20978",
+   "url": "https://en.wikipedia.org/wiki/Ajmer%E2%80%93Chandigarh_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 678,
+   "mins": 505,
+   "stops": [
+    {
+     "name": "Ajmer Junction",
+     "lat": 26.4563,
+     "lon": 74.6373
+    },
+    {
+     "name": "Kishangarh",
+     "lat": 26.5756,
+     "lon": 74.8249
+    },
+    {
+     "name": "Jaipur Junction",
+     "lat": 26.9181,
+     "lon": 75.7901
+    },
+    {
+     "name": "Gandhinagar Jaipur",
+     "lat": 26.8735,
+     "lon": 75.7968
+    },
+    {
+     "name": "Alwar Junction",
+     "lat": 27.5605,
+     "lon": 76.6214
+    },
+    {
+     "name": "Rewari Junction",
+     "lat": 28.2033,
+     "lon": 76.6111
+    },
+    {
+     "name": "Gurgaon",
+     "lat": 28.4891,
+     "lon": 77.0111
+    },
+    {
+     "name": "Delhi Cantonment",
+     "lat": 28.6,
+     "lon": 77.13
+    },
+    {
+     "name": "Ambala Cantonment Junction",
+     "lat": 30.3382,
+     "lon": 76.8287
+    },
+    {
+     "name": "Chandigarh Junction",
+     "lat": 30.7022,
+     "lon": 76.8215
+    }
+   ]
+  },
+  {
+   "up": "20634",
+   "down": "20633",
+   "url": "https://en.wikipedia.org/wiki/Kasaragod%E2%80%93Thiruvananthapuram_Vande_Bharat_Express",
+   "off": [
+    4
+   ],
+   "km": 586,
+   "mins": 485,
+   "stops": [
+    {
+     "name": "Thiruvananthapuram Central",
+     "lat": 8.4874,
+     "lon": 76.952
+    },
+    {
+     "name": "Kollam Junction",
+     "lat": 8.886,
+     "lon": 76.5951
+    },
+    {
+     "name": "Chengannur",
+     "lat": 9.3194,
+     "lon": 76.6083
+    },
+    {
+     "name": "Kottayam",
+     "lat": 9.595,
+     "lon": 76.531
+    },
+    {
+     "name": "Ernakulam Town",
+     "lat": 9.9917,
+     "lon": 76.2864
+    },
+    {
+     "name": "Thrissur",
+     "lat": 10.515,
+     "lon": 76.208
+    },
+    {
+     "name": "Shoranur Junction",
+     "lat": 10.761,
+     "lon": 76.272
+    },
+    {
+     "name": "Kozhikode",
+     "lat": 11.2465,
+     "lon": 75.7805
+    },
+    {
+     "name": "Kannur",
+     "lat": 11.8689,
+     "lon": 75.3555
+    },
+    {
+     "name": "Kasaragod",
+     "lat": 12.491,
+     "lon": 74.988
+    }
+   ]
+  },
+  {
+   "up": "22895",
+   "down": "22896",
+   "url": "https://en.wikipedia.org/wiki/Howrah%E2%80%93Puri_Vande_Bharat_Express",
+   "off": [
+    4
+   ],
+   "km": 500,
+   "mins": 380,
+   "stops": [
+    {
+     "name": "Howrah Jn",
+     "lat": 22.5829,
+     "lon": 88.3428
+    },
+    {
+     "name": "Kharagpur Junction",
+     "lat": 22.3397,
+     "lon": 87.3249
+    },
+    {
+     "name": "Balasore",
+     "lat": 21.5014,
+     "lon": 86.9203
+    },
+    {
+     "name": "Bhadrak",
+     "lat": 21.06,
+     "lon": 86.5
+    },
+    {
+     "name": "Jajpur Keonjhar Road",
+     "lat": 20.85,
+     "lon": 86.33
+    },
+    {
+     "name": "Cuttack Junction",
+     "lat": 20.4656,
+     "lon": 85.9016
+    },
+    {
+     "name": "Bhubaneswar",
+     "lat": 20.2656,
+     "lon": 85.8431
+    },
+    {
+     "name": "Khurda Road Junction",
+     "lat": 20.1535,
+     "lon": 85.7086
+    },
+    {
+     "name": "Puri",
+     "lat": 19.808,
+     "lon": 85.838
+    }
+   ]
+  },
+  {
+   "up": "22458",
+   "down": "22457",
+   "url": "https://en.wikipedia.org/wiki/Dehradun%E2%80%93Anand_Vihar_Terminal_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 302,
+   "mins": 285,
+   "stops": [
+    {
+     "name": "Dehradun",
+     "lat": 30.314,
+     "lon": 78.034
+    },
+    {
+     "name": "Haridwar",
+     "lat": 29.947,
+     "lon": 78.152
+    },
+    {
+     "name": "Roorkee",
+     "lat": 29.8523,
+     "lon": 77.8751
+    },
+    {
+     "name": "Saharanpur Junction",
+     "lat": 29.9613,
+     "lon": 77.5411
+    },
+    {
+     "name": "Muzaffarnagar",
+     "lat": 29.4693,
+     "lon": 77.7083
+    },
+    {
+     "name": "Meerut City Junction",
+     "lat": 28.9787,
+     "lon": 77.6755
+    },
+    {
+     "name": "Anand Vihar Terminal",
+     "lat": 28.6508,
+     "lon": 77.3152
+    }
+   ]
+  },
+  {
+   "up": "22227",
+   "down": "22228",
+   "url": "https://en.wikipedia.org/wiki/New_Jalpaiguri%E2%80%93Guwahati_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 407,
+   "mins": 330,
+   "stops": [
+    {
+     "name": "New Jalpaiguri Junction",
+     "lat": 26.6825,
+     "lon": 88.4439
+    },
+    {
+     "name": "New Cooch Behar Junction",
+     "lat": 26.3529,
+     "lon": 89.4695
+    },
+    {
+     "name": "New Alipurduar",
+     "lat": 26.5237,
+     "lon": 89.5335
+    },
+    {
+     "name": "Gossaigaon Hat",
+     "lat": 26.4296,
+     "lon": 89.977
+    },
+    {
+     "name": "Kokrajhar",
+     "lat": 26.405,
+     "lon": 90.2741
+    },
+    {
+     "name": "New Bongaigaon Junction",
+     "lat": 26.4757,
+     "lon": 90.563
+    },
+    {
+     "name": "Rangiya",
+     "lat": 26.4472,
+     "lon": 91.6056
+    },
+    {
+     "name": "Kamakhya Junction",
+     "lat": 26.1573,
+     "lon": 91.6921
+    },
+    {
+     "name": "Guwahati",
+     "lat": 26.182,
+     "lon": 91.751
+    }
+   ]
+  },
+  {
+   "up": "22229",
+   "down": "22230",
+   "url": "https://en.wikipedia.org/wiki/Mumbai_CSMT%E2%80%93Madgaon_Vande_Bharat_Express",
+   "off": [
+    5
+   ],
+   "km": 581,
+   "mins": 465,
+   "stops": [
+    {
+     "name": "Mumbai CSMT",
+     "lat": 18.9398,
+     "lon": 72.8354
+    },
+    {
+     "name": "Dadar",
+     "lat": 19.0192,
+     "lon": 72.8428
+    },
+    {
+     "name": "Thane",
+     "lat": 19.186,
+     "lon": 72.976
+    },
+    {
+     "name": "Panvel",
+     "lat": 18.989,
+     "lon": 73.121
+    },
+    {
+     "name": "Khed",
+     "lat": 17.7126,
+     "lon": 73.4107
+    },
+    {
+     "name": "Ratnagiri",
+     "lat": 17.0029,
+     "lon": 73.3583
+    },
+    {
+     "name": "Kankavli",
+     "lat": 16.265,
+     "lon": 73.708
+    },
+    {
+     "name": "Thivim",
+     "lat": 15.628,
+     "lon": 73.862
+    },
+    {
+     "name": "Madgaon Junction",
+     "lat": 15.2673,
+     "lon": 73.9703
+    }
+   ]
+  },
+  {
+   "up": "22349",
+   "down": "22350",
+   "url": "https://en.wikipedia.org/wiki/Patna%E2%80%93Ranchi_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 380,
+   "mins": 360,
+   "stops": [
+    {
+     "name": "Patna Junction",
+     "lat": 25.6032,
+     "lon": 85.1377
+    },
+    {
+     "name": "Jehanabad",
+     "lat": 25.2251,
+     "lon": 84.9902
+    },
+    {
+     "name": "Gaya Junction",
+     "lat": 24.803,
+     "lon": 84.999
+    },
+    {
+     "name": "Koderma Junction",
+     "lat": 24.435,
+     "lon": 85.5278
+    },
+    {
+     "name": "Hazaribagh Town",
+     "lat": 23.9832,
+     "lon": 85.3404
+    },
+    {
+     "name": "Barkakana Junction",
+     "lat": 23.6242,
+     "lon": 85.4701
+    },
+    {
+     "name": "Ranchi Junction",
+     "lat": 23.3492,
+     "lon": 85.3361
+    }
+   ]
+  },
+  {
+   "up": "20661",
+   "down": "20662",
+   "url": "https://en.wikipedia.org/wiki/KSR_Bengaluru%E2%80%93Dharwad_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 490,
+   "mins": 385,
+   "stops": [
+    {
+     "name": "KSR Bengaluru City Jn",
+     "lat": 12.9783,
+     "lon": 77.5694
+    },
+    {
+     "name": "Yesvantpur Junction",
+     "lat": 13.02,
+     "lon": 77.55
+    },
+    {
+     "name": "Davangere",
+     "lat": 14.468,
+     "lon": 75.9196
+    },
+    {
+     "name": "SMM Haveri",
+     "lat": 14.7948,
+     "lon": 75.4111
+    },
+    {
+     "name": "SSS Hubballi Junction",
+     "lat": 15.35,
+     "lon": 75.1491
+    },
+    {
+     "name": "Dharwad",
+     "lat": 15.441,
+     "lon": 75.004
+    }
+   ]
+  },
+  {
+   "up": "20173",
+   "down": "20174",
+   "url": "https://en.wikipedia.org/wiki/Rani_Kamalapati%E2%80%93Rewa_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 569,
+   "mins": 480,
+   "stops": [
+    {
+     "name": "Rani Kamalapati",
+     "lat": 23.2213,
+     "lon": 77.4384
+    },
+    {
+     "name": "Narmadapuram",
+     "lat": 22.7527,
+     "lon": 77.7173
+    },
+    {
+     "name": "Itarsi Junction",
+     "lat": 22.6086,
+     "lon": 77.7671
+    },
+    {
+     "name": "Pipariya",
+     "lat": 22.754,
+     "lon": 78.3553
+    },
+    {
+     "name": "Narsinghpur",
+     "lat": 22.9432,
+     "lon": 79.2143
+    },
+    {
+     "name": "Jabalpur Junction",
+     "lat": 23.1647,
+     "lon": 79.9511
+    },
+    {
+     "name": "Katni Junction",
+     "lat": 23.8348,
+     "lon": 80.4007
+    },
+    {
+     "name": "Maihar",
+     "lat": 24.2567,
+     "lon": 80.7639
+    },
+    {
+     "name": "Satna Junction",
+     "lat": 24.5677,
+     "lon": 80.8287
+    },
+    {
+     "name": "Rewa Terminal",
+     "lat": 24.5378,
+     "lon": 81.2515
+    }
+   ]
+  },
+  {
+   "up": "20911",
+   "down": "20912",
+   "url": "https://en.wikipedia.org/wiki/Indore%E2%80%93Nagpur_Vande_Bharat_Express",
+   "off": [
+    0
+   ],
+   "km": 635,
+   "mins": 500,
+   "stops": [
+    {
+     "name": "Indore Junction",
+     "lat": 22.7199,
+     "lon": 75.8677
+    },
+    {
+     "name": "Ujjain Junction",
+     "lat": 23.1796,
+     "lon": 75.7819
+    },
+    {
+     "name": "Bhopal Junction",
+     "lat": 23.267,
+     "lon": 77.413
+    },
+    {
+     "name": "Narmadapuram",
+     "lat": 22.7527,
+     "lon": 77.7173
+    },
+    {
+     "name": "Itarsi Junction",
+     "lat": 22.6086,
+     "lon": 77.7671
+    },
+    {
+     "name": "Betul",
+     "lat": 21.903,
+     "lon": 77.912
+    },
+    {
+     "name": "Nagpur Junction",
+     "lat": 21.1534,
+     "lon": 79.0889
+    }
+   ]
+  },
+  {
+   "up": "12461",
+   "down": "12462",
+   "url": "https://en.wikipedia.org/wiki/Jodhpur%E2%80%93Sabarmati_(Ahmedabad)_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 449,
+   "mins": 370,
+   "stops": [
+    {
+     "name": "Jodhpur",
+     "lat": 26.2831,
+     "lon": 73.0225
+    },
+    {
+     "name": "Pali Marwar",
+     "lat": 25.791,
+     "lon": 73.3277
+    },
+    {
+     "name": "Falna",
+     "lat": 25.2359,
+     "lon": 73.2351
+    },
+    {
+     "name": "Abu Road",
+     "lat": 24.4807,
+     "lon": 72.7854
+    },
+    {
+     "name": "Palanpur Junction",
+     "lat": 24.1745,
+     "lon": 72.4307
+    },
+    {
+     "name": "Mahesana Junction",
+     "lat": 23.6033,
+     "lon": 72.3884
+    },
+    {
+     "name": "Sabarmati Junction",
+     "lat": 23.0697,
+     "lon": 72.5864
+    }
+   ]
+  },
+  {
+   "up": "22549",
+   "down": "22550",
+   "url": "https://en.wikipedia.org/wiki/Gorakhpur%E2%80%93Prayagraj_Vande_Bharat_Express",
+   "off": [
+    6
+   ],
+   "km": 500,
+   "mins": 450,
+   "stops": [
+    {
+     "name": "Gorakhpur Junction",
+     "lat": 26.7593,
+     "lon": 83.3793
+    },
+    {
+     "name": "Basti",
+     "lat": 26.8154,
+     "lon": 82.7699
+    },
+    {
+     "name": "Ayodhya Dham Junction",
+     "lat": 26.7878,
+     "lon": 82.2001
+    },
+    {
+     "name": "Lucknow Charbagh",
+     "lat": 26.8312,
+     "lon": 80.9244
+    },
+    {
+     "name": "Rae Bareli Junction",
+     "lat": 26.2322,
+     "lon": 81.2396
+    },
+    {
+     "name": "Prayagraj Junction",
+     "lat": 25.446,
+     "lon": 81.8289
+    }
+   ]
+  },
+  {
+   "up": "20677",
+   "down": "20678",
+   "url": "https://en.wikipedia.org/wiki/MGR_Chennai_Central%E2%80%93Narasapur_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 652,
+   "mins": 520,
+   "stops": [
+    {
+     "name": "MGR Chennai Central",
+     "lat": 13.0825,
+     "lon": 80.275
+    },
+    {
+     "name": "Renigunta Junction",
+     "lat": 13.65,
+     "lon": 79.52
+    },
+    {
+     "name": "Nellore",
+     "lat": 14.4618,
+     "lon": 79.9873
+    },
+    {
+     "name": "Ongole",
+     "lat": 15.4977,
+     "lon": 80.0568
+    },
+    {
+     "name": "Tenali Junction",
+     "lat": 16.2413,
+     "lon": 80.6407
+    },
+    {
+     "name": "Vijayawada Junction",
+     "lat": 16.5184,
+     "lon": 80.6195
+    },
+    {
+     "name": "Gudivada Junction",
+     "lat": 16.43,
+     "lon": 80.99
+    },
+    {
+     "name": "Narasapur",
+     "lat": 16.11,
+     "lon": 80.4943
+    }
+   ]
+  },
+  {
+   "up": "20665",
+   "down": "20666",
+   "url": "https://en.wikipedia.org/wiki/Chennai_Egmore%E2%80%93Tirunelveli_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 650,
+   "mins": 470,
+   "stops": [
+    {
+     "name": "Chennai Egmore",
+     "lat": 13.078,
+     "lon": 80.2616
+    },
+    {
+     "name": "Tambaram",
+     "lat": 12.9261,
+     "lon": 80.1174
+    },
+    {
+     "name": "Viluppuram Junction",
+     "lat": 11.9426,
+     "lon": 79.4997
+    },
+    {
+     "name": "Vriddhachalam Junction",
+     "lat": 11.535,
+     "lon": 79.316
+    },
+    {
+     "name": "Tiruchchirappalli Junction",
+     "lat": 10.7942,
+     "lon": 78.6854
+    },
+    {
+     "name": "Dindigul Junction",
+     "lat": 10.3528,
+     "lon": 77.9834
+    },
+    {
+     "name": "Madurai Junction",
+     "lat": 9.92,
+     "lon": 78.1103
+    },
+    {
+     "name": "Virudhunagar Junction",
+     "lat": 9.5948,
+     "lon": 77.9572
+    },
+    {
+     "name": "Kovilpatti",
+     "lat": 9.1826,
+     "lon": 77.8731
+    },
+    {
+     "name": "Tirunelveli Junction",
+     "lat": 8.737,
+     "lon": 77.708
+    }
+   ]
+  },
+  {
+   "up": "20703",
+   "down": "20704",
+   "url": "https://en.wikipedia.org/wiki/Kacheguda%E2%80%93Yesvantpur_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 612,
+   "mins": 495,
+   "stops": [
+    {
+     "name": "Kacheguda",
+     "lat": 17.3896,
+     "lon": 78.4998
+    },
+    {
+     "name": "Mahbubnagar",
+     "lat": 16.7589,
+     "lon": 78.001
+    },
+    {
+     "name": "Kurnool City",
+     "lat": 15.8326,
+     "lon": 78.0326
+    },
+    {
+     "name": "Anantapur",
+     "lat": 14.686,
+     "lon": 77.595
+    },
+    {
+     "name": "Dharmavaram Junction",
+     "lat": 14.4261,
+     "lon": 77.7152
+    },
+    {
+     "name": "Hindupur",
+     "lat": 13.8187,
+     "lon": 77.5
+    },
+    {
+     "name": "Yesvantpur Junction",
+     "lat": 13.02,
+     "lon": 77.55
+    }
+   ]
+  },
+  {
+   "up": "22348",
+   "down": "22347",
+   "url": "https://en.wikipedia.org/wiki/Patna%E2%80%93Howrah_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 532,
+   "mins": 395,
+   "stops": [
+    {
+     "name": "Patna Junction",
+     "lat": 25.6032,
+     "lon": 85.1377
+    },
+    {
+     "name": "Patna Sahib",
+     "lat": 25.5858,
+     "lon": 85.2306
+    },
+    {
+     "name": "Bakhtiyarpur Junction",
+     "lat": 25.4561,
+     "lon": 85.5308
+    },
+    {
+     "name": "Mokama Junction",
+     "lat": 25.3919,
+     "lon": 85.9144
+    },
+    {
+     "name": "Lakhisarai Junction",
+     "lat": 25.1717,
+     "lon": 86.0939
+    },
+    {
+     "name": "Jamui",
+     "lat": 25.0728,
+     "lon": 86.1731
+    },
+    {
+     "name": "Jasidih Junction",
+     "lat": 24.5152,
+     "lon": 86.6442
+    },
+    {
+     "name": "Jamtara",
+     "lat": 23.9594,
+     "lon": 86.8058
+    },
+    {
+     "name": "Asansol Junction",
+     "lat": 23.6913,
+     "lon": 86.9748
+    },
+    {
+     "name": "Durgapur",
+     "lat": 23.4953,
+     "lon": 87.3174
+    },
+    {
+     "name": "Howrah Junction",
+     "lat": 22.5829,
+     "lon": 88.3428
+    }
+   ]
+  },
+  {
+   "up": "20898",
+   "down": "20897",
+   "url": "https://en.wikipedia.org/wiki/Ranchi%E2%80%93Howrah_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 458,
+   "mins": 425,
+   "stops": [
+    {
+     "name": "Ranchi Junction",
+     "lat": 23.3492,
+     "lon": 85.3361
+    },
+    {
+     "name": "Muri Junction",
+     "lat": 23.3786,
+     "lon": 85.8667
+    },
+    {
+     "name": "Kotshila Junction",
+     "lat": 23.3338,
+     "lon": 85.9007
+    },
+    {
+     "name": "Purulia Junction",
+     "lat": 23.325,
+     "lon": 86.378
+    },
+    {
+     "name": "Chandil",
+     "lat": 22.9554,
+     "lon": 86.0705
+    },
+    {
+     "name": "Tatanagar Junction",
+     "lat": 22.7683,
+     "lon": 86.2011
+    },
+    {
+     "name": "Kharagpur Junction",
+     "lat": 22.3397,
+     "lon": 87.3249
+    },
+    {
+     "name": "Howrah Junction",
+     "lat": 22.5829,
+     "lon": 88.3428
+    }
+   ]
+  },
+  {
+   "up": "20836",
+   "down": "20835",
+   "url": "https://en.wikipedia.org/wiki/Puri%E2%80%93Rourkela_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 505,
+   "mins": 465,
+   "stops": [
+    {
+     "name": "Puri",
+     "lat": 19.808,
+     "lon": 85.838
+    },
+    {
+     "name": "Khurda Road Junction",
+     "lat": 20.1535,
+     "lon": 85.7086
+    },
+    {
+     "name": "Bhubaneswar",
+     "lat": 20.2656,
+     "lon": 85.8431
+    },
+    {
+     "name": "Cuttack Junction",
+     "lat": 20.4656,
+     "lon": 85.9016
+    },
+    {
+     "name": "Dhenkanal",
+     "lat": 20.6767,
+     "lon": 85.5902
+    },
+    {
+     "name": "Talcher Road",
+     "lat": 20.88,
+     "lon": 85.2
+    },
+    {
+     "name": "Angul",
+     "lat": 20.83,
+     "lon": 85.1
+    },
+    {
+     "name": "Rairakhol",
+     "lat": 21.0461,
+     "lon": 84.3334
+    },
+    {
+     "name": "Sambalpur City",
+     "lat": 21.47,
+     "lon": 83.97
+    },
+    {
+     "name": "Jharsuguda Junction",
+     "lat": 21.863,
+     "lon": 84.018
+    },
+    {
+     "name": "Rourkela Junction",
+     "lat": 22.2276,
+     "lon": 84.8629
+    }
+   ]
+  },
+  {
+   "up": "20631",
+   "down": "20632",
+   "url": "https://en.wikipedia.org/wiki/Mangaluru_Central%E2%80%93Thiruvananthapuram_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 620,
+   "mins": 520,
+   "stops": [
+    {
+     "name": "Mangalore Central",
+     "lat": 12.8634,
+     "lon": 74.8432
+    },
+    {
+     "name": "Kasaragod",
+     "lat": 12.491,
+     "lon": 74.988
+    },
+    {
+     "name": "Kannur",
+     "lat": 11.8689,
+     "lon": 75.3555
+    },
+    {
+     "name": "Kozhikode",
+     "lat": 11.2465,
+     "lon": 75.7805
+    },
+    {
+     "name": "Tirur",
+     "lat": 10.915,
+     "lon": 75.922
+    },
+    {
+     "name": "Shoranur Junction",
+     "lat": 10.761,
+     "lon": 76.272
+    },
+    {
+     "name": "Thrissur",
+     "lat": 10.515,
+     "lon": 76.208
+    },
+    {
+     "name": "Ernakulam Junction",
+     "lat": 9.9688,
+     "lon": 76.2916
+    },
+    {
+     "name": "Alappuzha",
+     "lat": 9.4846,
+     "lon": 76.3223
+    },
+    {
+     "name": "Kollam Junction",
+     "lat": 8.886,
+     "lon": 76.5951
+    },
+    {
+     "name": "Thiruvananthapuram Central",
+     "lat": 8.4874,
+     "lon": 76.952
+    }
+   ]
+  },
+  {
+   "up": "22925",
+   "down": "22926",
+   "url": "https://en.wikipedia.org/wiki/Sabarmati_(Ahmedabad)%E2%80%93Okha_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 493,
+   "mins": 420,
+   "stops": [
+    {
+     "name": "Sabarmati Junction",
+     "lat": 23.0697,
+     "lon": 72.5864
+    },
+    {
+     "name": "Ambli Road",
+     "lat": 23.0537,
+     "lon": 72.4932
+    },
+    {
+     "name": "Sanand",
+     "lat": 23.0239,
+     "lon": 72.3851
+    },
+    {
+     "name": "Viramgam Junction",
+     "lat": 23.1276,
+     "lon": 72.0535
+    },
+    {
+     "name": "Surendranagar Junction",
+     "lat": 22.7442,
+     "lon": 71.6288
+    },
+    {
+     "name": "Wankaner Junction",
+     "lat": 22.6224,
+     "lon": 70.9637
+    },
+    {
+     "name": "Rajkot Junction",
+     "lat": 22.3124,
+     "lon": 70.8025
+    },
+    {
+     "name": "Jamnagar",
+     "lat": 22.493,
+     "lon": 70.0535
+    },
+    {
+     "name": "Dwarka",
+     "lat": 22.2496,
+     "lon": 68.9812
+    },
+    {
+     "name": "Okha",
+     "lat": 22.4717,
+     "lon": 69.0768
+    }
+   ]
+  },
+  {
+   "up": "22415",
+   "down": "22416",
+   "url": "https://en.wikipedia.org/wiki/Varanasi%E2%80%93New_Delhi_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 755,
+   "mins": 485,
+   "stops": [
+    {
+     "name": "Varanasi Junction",
+     "lat": 25.3269,
+     "lon": 82.9864
+    },
+    {
+     "name": "Prayagraj Junction",
+     "lat": 25.446,
+     "lon": 81.8289
+    },
+    {
+     "name": "Kanpur Central",
+     "lat": 26.4539,
+     "lon": 80.3512
+    },
+    {
+     "name": "New Delhi",
+     "lat": 28.6428,
+     "lon": 77.2191
+    }
+   ]
+  },
+  {
+   "up": "22426",
+   "down": "22425",
+   "url": "https://en.wikipedia.org/wiki/Anand_Vihar_Terminal%E2%80%93Ayodhya_Cantonment_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 628,
+   "mins": 500,
+   "stops": [
+    {
+     "name": "Anand Vihar Terminal",
+     "lat": 28.6508,
+     "lon": 77.3152
+    },
+    {
+     "name": "Khurja Junction",
+     "lat": 28.2074,
+     "lon": 77.8185
+    },
+    {
+     "name": "Aligarh Junction",
+     "lat": 27.8896,
+     "lon": 78.0746
+    },
+    {
+     "name": "Kanpur Central",
+     "lat": 26.4539,
+     "lon": 80.3512
+    },
+    {
+     "name": "Lucknow Charbagh NR",
+     "lat": 26.8312,
+     "lon": 80.9244
+    },
+    {
+     "name": "Ayodhya Cantt. Junction",
+     "lat": 26.7686,
+     "lon": 82.135
+    }
+   ]
+  },
+  {
+   "up": "22478",
+   "down": "22477",
+   "url": "https://en.wikipedia.org/wiki/Shri_Mata_Vaishno_Devi_Katra%E2%80%93New_Delhi_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 655,
+   "mins": 500,
+   "stops": [
+    {
+     "name": "Shri Mata Vaishno Devi Katra",
+     "lat": 32.983,
+     "lon": 74.935
+    },
+    {
+     "name": "MCTM Udhampur",
+     "lat": 32.9263,
+     "lon": 75.1537
+    },
+    {
+     "name": "Jammu Tawi",
+     "lat": 32.7063,
+     "lon": 74.8802
+    },
+    {
+     "name": "MCSC Kathua",
+     "lat": 32.3981,
+     "lon": 75.5507
+    },
+    {
+     "name": "Ludhiana Junction",
+     "lat": 30.912,
+     "lon": 75.848
+    },
+    {
+     "name": "Ambala Cantt. Jn",
+     "lat": 30.3382,
+     "lon": 76.8287
+    },
+    {
+     "name": "New Delhi",
+     "lat": 28.6428,
+     "lon": 77.2191
+    }
+   ]
+  },
+  {
+   "up": "22488",
+   "down": "22487",
+   "url": "https://en.wikipedia.org/wiki/Amritsar%E2%80%93Delhi_Junction_Vande_Bharat_Express",
+   "off": [
+    5
+   ],
+   "km": 447,
+   "mins": 330,
+   "stops": [
+    {
+     "name": "Amritsar Junction",
+     "lat": 31.6332,
+     "lon": 74.8671
+    },
+    {
+     "name": "Beas Junction",
+     "lat": 31.5203,
+     "lon": 75.2913
+    },
+    {
+     "name": "Jalandhar Cantonment",
+     "lat": 31.307,
+     "lon": 75.632
+    },
+    {
+     "name": "Phagwara Junction",
+     "lat": 31.22,
+     "lon": 75.77
+    },
+    {
+     "name": "Ludhiana Junction",
+     "lat": 30.912,
+     "lon": 75.848
+    },
+    {
+     "name": "Ambala Cantonment Junction",
+     "lat": 30.3382,
+     "lon": 76.8287
+    },
+    {
+     "name": "Delhi Junction",
+     "lat": 28.661,
+     "lon": 77.2277
+    }
+   ]
+  },
+  {
+   "up": "20642",
+   "down": "20641",
+   "url": "https://en.wikipedia.org/wiki/Coimbatore%E2%80%93Bengaluru_Cantonment_Vande_Bharat_Express",
+   "off": [
+    4
+   ],
+   "km": 374,
+   "mins": 390,
+   "stops": [
+    {
+     "name": "Coimbatore Junction",
+     "lat": 10.9964,
+     "lon": 76.9672
+    },
+    {
+     "name": "Tiruppur",
+     "lat": 11.1086,
+     "lon": 77.3397
+    },
+    {
+     "name": "Erode Junction",
+     "lat": 11.3263,
+     "lon": 77.7208
+    },
+    {
+     "name": "Salem Junction",
+     "lat": 11.6708,
+     "lon": 78.1135
+    },
+    {
+     "name": "Dharmapuri",
+     "lat": 12.1258,
+     "lon": 78.1542
+    },
+    {
+     "name": "Hosur",
+     "lat": 12.7184,
+     "lon": 77.8229
+    },
+    {
+     "name": "Bangalore Cantonment",
+     "lat": 12.99,
+     "lon": 77.59
+    }
+   ]
+  },
+  {
+   "up": "20705",
+   "down": "20706",
+   "url": "https://en.wikipedia.org/wiki/Hazur_Sahib_Nanded%E2%80%93Mumbai_CSMT_Vande_Bharat_Express",
+   "off": [
+    3,
+    4
+   ],
+   "km": 608,
+   "mins": 565,
+   "stops": [
+    {
+     "name": "Hazur Sahib Nanded",
+     "lat": 19.1602,
+     "lon": 77.3099
+    },
+    {
+     "name": "Parbhani Junction",
+     "lat": 19.2577,
+     "lon": 76.7738
+    },
+    {
+     "name": "Jalna",
+     "lat": 19.8318,
+     "lon": 75.8909
+    },
+    {
+     "name": "Chhatrapati Sambhajinagar",
+     "lat": 19.86,
+     "lon": 75.31
+    },
+    {
+     "name": "Manmad Junction",
+     "lat": 20.2498,
+     "lon": 74.4384
+    },
+    {
+     "name": "Nasik Road",
+     "lat": 19.9481,
+     "lon": 73.8421
+    },
+    {
+     "name": "Kalyan Junction",
+     "lat": 19.2353,
+     "lon": 73.1305
+    },
+    {
+     "name": "Thane",
+     "lat": 19.186,
+     "lon": 72.976
+    },
+    {
+     "name": "Dadar",
+     "lat": 19.0192,
+     "lon": 72.8428
+    },
+    {
+     "name": "Mumbai CSMT",
+     "lat": 18.9398,
+     "lon": 72.8354
+    }
+   ]
+  },
+  {
+   "up": "22231",
+   "down": "22232",
+   "url": "https://en.wikipedia.org/wiki/Kalaburagi%E2%80%93SMVT_Bengaluru_Vande_Bharat_Express",
+   "off": [
+    4
+   ],
+   "km": 548,
+   "mins": 465,
+   "stops": [
+    {
+     "name": "Kalaburagi Junction",
+     "lat": 17.3149,
+     "lon": 76.8256
+    },
+    {
+     "name": "Yadgir",
+     "lat": 16.7446,
+     "lon": 77.1297
+    },
+    {
+     "name": "Raichur Junction",
+     "lat": 16.1935,
+     "lon": 77.3394
+    },
+    {
+     "name": "Guntakal Junction",
+     "lat": 15.1737,
+     "lon": 77.3699
+    },
+    {
+     "name": "Anantapur",
+     "lat": 14.686,
+     "lon": 77.595
+    },
+    {
+     "name": "Sri Sathya Sai Prasanthi Nilayam",
+     "lat": 14.1611,
+     "lon": 77.759
+    },
+    {
+     "name": "Yelahanka Junction",
+     "lat": 13.105,
+     "lon": 77.5919
+    },
+    {
+     "name": "SMVT Bengaluru",
+     "lat": 12.9996,
+     "lon": 77.6411
+    }
+   ]
+  },
+  {
+   "up": "22233",
+   "down": "22234",
+   "url": "https://en.wikipedia.org/wiki/New_Jalpaiguri%E2%80%93Patna_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 473,
+   "mins": 415,
+   "stops": [
+    {
+     "name": "New Jalpaiguri Junction",
+     "lat": 26.6825,
+     "lon": 88.4439
+    },
+    {
+     "name": "Kishanganj",
+     "lat": 26.098,
+     "lon": 87.9502
+    },
+    {
+     "name": "Barsoi Junction",
+     "lat": 25.6509,
+     "lon": 87.9236
+    },
+    {
+     "name": "Katihar Junction",
+     "lat": 25.5487,
+     "lon": 87.5661
+    },
+    {
+     "name": "Naugachia",
+     "lat": 25.395,
+     "lon": 87.1
+    },
+    {
+     "name": "Khagaria Junction",
+     "lat": 25.5,
+     "lon": 86.4667
+    },
+    {
+     "name": "Begusarai",
+     "lat": 25.4249,
+     "lon": 86.1342
+    },
+    {
+     "name": "Patna Sahib",
+     "lat": 25.5858,
+     "lon": 85.2306
+    },
+    {
+     "name": "Patna Junction",
+     "lat": 25.6032,
+     "lon": 85.1377
+    }
+   ]
+  },
+  {
+   "up": "22545",
+   "down": "22546",
+   "url": "https://en.wikipedia.org/wiki/Lucknow%E2%80%93Dehradun_Vande_Bharat_Express",
+   "off": [
+    1
+   ],
+   "km": 545,
+   "mins": 505,
+   "stops": [
+    {
+     "name": "Lucknow Junction",
+     "lat": 26.8312,
+     "lon": 80.9244
+    },
+    {
+     "name": "Shahjahanpur Junction",
+     "lat": 27.8934,
+     "lon": 79.9049
+    },
+    {
+     "name": "Bareilly Junction",
+     "lat": 28.3381,
+     "lon": 79.4103
+    },
+    {
+     "name": "Moradabad Junction",
+     "lat": 28.8314,
+     "lon": 78.7654
+    },
+    {
+     "name": "Najibabad Junction",
+     "lat": 29.6037,
+     "lon": 78.3364
+    },
+    {
+     "name": "Haridwar",
+     "lat": 29.947,
+     "lon": 78.152
+    },
+    {
+     "name": "Dehradun",
+     "lat": 30.314,
+     "lon": 78.034
+    }
+   ]
+  },
+  {
+   "up": "22962",
+   "down": "22961",
+   "url": "https://en.wikipedia.org/wiki/Ahmedabad%E2%80%93Mumbai_Central_Vande_Bharat_Express",
+   "off": [
+    0
+   ],
+   "km": 493,
+   "mins": 325,
+   "stops": [
+    {
+     "name": "Ahmedabad Junction",
+     "lat": 23.0263,
+     "lon": 72.6019
+    },
+    {
+     "name": "Vadodara Junction",
+     "lat": 22.3108,
+     "lon": 73.1809
+    },
+    {
+     "name": "Surat",
+     "lat": 21.2055,
+     "lon": 72.841
+    },
+    {
+     "name": "Vapi",
+     "lat": 20.3734,
+     "lon": 72.9087
+    },
+    {
+     "name": "Borivali",
+     "lat": 19.2294,
+     "lon": 72.857
+    },
+    {
+     "name": "Mumbai Central",
+     "lat": 18.9697,
+     "lon": 72.8194
+    }
+   ]
+  },
+  {
+   "up": "20663",
+   "down": "20664",
+   "url": "https://en.wikipedia.org/wiki/Mysuru_Junction%E2%80%93MGR_Chennai_Central_Vande_Bharat_Express",
+   "off": [
+    4
+   ],
+   "km": 497,
+   "mins": 385,
+   "stops": [
+    {
+     "name": "Mysuru Junction",
+     "lat": 12.3163,
+     "lon": 76.6454
+    },
+    {
+     "name": "Mandya",
+     "lat": 12.52,
+     "lon": 76.9
+    },
+    {
+     "name": "KSR Bengaluru City Jn",
+     "lat": 12.9783,
+     "lon": 77.5694
+    },
+    {
+     "name": "Krishnarajapuram",
+     "lat": 13.0007,
+     "lon": 77.6753
+    },
+    {
+     "name": "Katpadi Junction",
+     "lat": 12.9722,
+     "lon": 79.1383
+    },
+    {
+     "name": "MGR Chennai Central",
+     "lat": 13.0825,
+     "lon": 80.275
+    }
+   ]
+  },
+  {
+   "up": "22470",
+   "down": "22469",
+   "url": "https://en.wikipedia.org/wiki/Hazrat_Nizamuddin%E2%80%93Khajuraho_Vande_Bharat_Express",
+   "off": [
+    1
+   ],
+   "km": 660,
+   "mins": 500,
+   "stops": [
+    {
+     "name": "Hazrat Nizamuddin",
+     "lat": 28.5892,
+     "lon": 77.2542
+    },
+    {
+     "name": "Agra Cantonment",
+     "lat": 27.1589,
+     "lon": 77.9906
+    },
+    {
+     "name": "Gwalior Junction",
+     "lat": 26.2162,
+     "lon": 78.1826
+    },
+    {
+     "name": "Datia",
+     "lat": 25.6407,
+     "lon": 78.456
+    },
+    {
+     "name": "Virangana Lakshmibai Jhansi Jn",
+     "lat": 25.4439,
+     "lon": 78.5534
+    },
+    {
+     "name": "Lalitpur Junction",
+     "lat": 24.6879,
+     "lon": 78.3957
+    },
+    {
+     "name": "Tikamgarh",
+     "lat": 24.7666,
+     "lon": 78.8403
+    },
+    {
+     "name": "MCRS Chhatarpur",
+     "lat": 24.878,
+     "lon": 79.6151
+    },
+    {
+     "name": "Khajuraho Junction",
+     "lat": 24.7968,
+     "lon": 79.8893
+    }
+   ]
+  },
+  {
+   "up": "20707",
+   "down": "20708",
+   "url": "https://en.wikipedia.org/wiki/Secunderabad%E2%80%93Visakhapatnam_Vande_Bharat_Express",
+   "off": [
+    4
+   ],
+   "km": 698,
+   "mins": 525,
+   "stops": [
+    {
+     "name": "Secunderabad Junction",
+     "lat": 17.4337,
+     "lon": 78.5016
+    },
+    {
+     "name": "Warangal",
+     "lat": 17.9732,
+     "lon": 79.6074
+    },
+    {
+     "name": "Khammam",
+     "lat": 17.2493,
+     "lon": 80.1385
+    },
+    {
+     "name": "Vijayawada Junction",
+     "lat": 16.5184,
+     "lon": 80.6195
+    },
+    {
+     "name": "Eluru",
+     "lat": 16.7179,
+     "lon": 81.1198
+    },
+    {
+     "name": "Rajahmundry",
+     "lat": 16.9845,
+     "lon": 81.7843
+    },
+    {
+     "name": "Samalkot Junction",
+     "lat": 17.0453,
+     "lon": 82.1692
+    },
+    {
+     "name": "Visakhapatnam",
+     "lat": 17.7221,
+     "lon": 83.2897
+    }
+   ]
+  },
+  {
+   "up": "20887",
+   "down": "20888",
+   "url": "https://en.wikipedia.org/wiki/Ranchi%E2%80%93Varanasi_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 538,
+   "mins": 470,
+   "stops": [
+    {
+     "name": "Ranchi Junction",
+     "lat": 23.3492,
+     "lon": 85.3361
+    },
+    {
+     "name": "Muri Junction",
+     "lat": 23.3786,
+     "lon": 85.8667
+    },
+    {
+     "name": "Bokaro Steel City",
+     "lat": 23.6568,
+     "lon": 86.0855
+    },
+    {
+     "name": "Parasnath",
+     "lat": 23.9873,
+     "lon": 86.038
+    },
+    {
+     "name": "Hazaribagh Road",
+     "lat": 24.1746,
+     "lon": 85.8919
+    },
+    {
+     "name": "Koderma Junction",
+     "lat": 24.435,
+     "lon": 85.5278
+    },
+    {
+     "name": "Gaya Junction",
+     "lat": 24.803,
+     "lon": 84.999
+    },
+    {
+     "name": "Sasaram Junction",
+     "lat": 24.9562,
+     "lon": 84.0192
+    },
+    {
+     "name": "Pandit Deen Dayal Upadhyaya Junction",
+     "lat": 25.2767,
+     "lon": 83.1173
+    },
+    {
+     "name": "Varanasi Junction",
+     "lat": 25.3269,
+     "lon": 82.9864
+    }
+   ]
+  },
+  {
+   "up": "20841",
+   "down": "20842",
+   "url": "https://en.wikipedia.org/wiki/Bhubaneswar%E2%80%93Visakhapatnam_Vande_Bharat_Express",
+   "off": [
+    6
+   ],
+   "km": 444,
+   "mins": 360,
+   "stops": [
+    {
+     "name": "Bhubaneswar",
+     "lat": 20.2656,
+     "lon": 85.8431
+    },
+    {
+     "name": "Khurda Road Junction",
+     "lat": 20.1535,
+     "lon": 85.7086
+    },
+    {
+     "name": "Balugaon",
+     "lat": 19.7473,
+     "lon": 85.2009
+    },
+    {
+     "name": "Brahmapur",
+     "lat": 19.2966,
+     "lon": 84.7968
+    },
+    {
+     "name": "Ichchapuram",
+     "lat": 19.1115,
+     "lon": 84.6807
+    },
+    {
+     "name": "Palasa",
+     "lat": 18.7569,
+     "lon": 84.4221
+    },
+    {
+     "name": "Srikakulam Road",
+     "lat": 18.4085,
+     "lon": 83.9034
+    },
+    {
+     "name": "Vizianagaram Junction",
+     "lat": 18.112,
+     "lon": 83.396
+    },
+    {
+     "name": "Visakhapatnam Junction",
+     "lat": 17.7221,
+     "lon": 83.2897
+    }
+   ]
+  },
+  {
+   "up": "22345",
+   "down": "22346",
+   "url": "https://en.wikipedia.org/wiki/Patna%E2%80%93Gomti_Nagar_(Lucknow)_Vande_Bharat_Express",
+   "off": [
+    5
+   ],
+   "km": 545,
+   "mins": 505,
+   "stops": [
+    {
+     "name": "Patna Junction",
+     "lat": 25.6032,
+     "lon": 85.1377
+    },
+    {
+     "name": "Ara Junction",
+     "lat": 25.5485,
+     "lon": 84.6616
+    },
+    {
+     "name": "Buxar",
+     "lat": 25.5612,
+     "lon": 83.981
+    },
+    {
+     "name": "Pandit Deen Dayal Upadhyaya Junction",
+     "lat": 25.2767,
+     "lon": 83.1173
+    },
+    {
+     "name": "Varanasi Junction",
+     "lat": 25.3269,
+     "lon": 82.9864
+    },
+    {
+     "name": "Ayodhya Dham Junction",
+     "lat": 26.7878,
+     "lon": 82.2001
+    },
+    {
+     "name": "Gomti Nagar",
+     "lat": 26.8612,
+     "lon": 81.0039
+    }
+   ]
+  },
+  {
+   "up": "20627",
+   "down": "20628",
+   "url": "https://en.wikipedia.org/wiki/Chennai_Egmore%E2%80%93Nagercoil_Junction_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 724,
+   "mins": 520,
+   "stops": [
+    {
+     "name": "Chennai Egmore",
+     "lat": 13.078,
+     "lon": 80.2616
+    },
+    {
+     "name": "Tambaram",
+     "lat": 12.9261,
+     "lon": 80.1174
+    },
+    {
+     "name": "Villupuram Junction",
+     "lat": 11.9426,
+     "lon": 79.4997
+    },
+    {
+     "name": "Tiruchchirappalli Junction",
+     "lat": 10.7942,
+     "lon": 78.6854
+    },
+    {
+     "name": "Dindigul Junction",
+     "lat": 10.3528,
+     "lon": 77.9834
+    },
+    {
+     "name": "Madurai Junction",
+     "lat": 9.92,
+     "lon": 78.1103
+    },
+    {
+     "name": "Kovilpatti",
+     "lat": 9.1826,
+     "lon": 77.8731
+    },
+    {
+     "name": "Tirunelveli Junction",
+     "lat": 8.737,
+     "lon": 77.708
+    },
+    {
+     "name": "Nagercoil Junction",
+     "lat": 8.174,
+     "lon": 77.444
+    }
+   ]
+  },
+  {
+   "up": "20671",
+   "down": "20672",
+   "url": "https://en.wikipedia.org/wiki/Madurai_Junction%E2%80%93Bengaluru_Cantonment_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 573,
+   "mins": 465,
+   "stops": [
+    {
+     "name": "Madurai Junction",
+     "lat": 9.92,
+     "lon": 78.1103
+    },
+    {
+     "name": "Dindigul Junction",
+     "lat": 10.3528,
+     "lon": 77.9834
+    },
+    {
+     "name": "Tiruchchirappalli Junction",
+     "lat": 10.7942,
+     "lon": 78.6854
+    },
+    {
+     "name": "Karur Junction",
+     "lat": 10.95,
+     "lon": 78.08
+    },
+    {
+     "name": "Namakkal",
+     "lat": 11.23,
+     "lon": 78.17
+    },
+    {
+     "name": "Salem Junction",
+     "lat": 11.6708,
+     "lon": 78.1135
+    },
+    {
+     "name": "Krishnarajapuram",
+     "lat": 13.0007,
+     "lon": 77.6753
+    },
+    {
+     "name": "Bengaluru Cantonment",
+     "lat": 12.99,
+     "lon": 77.59
+    }
+   ]
+  },
+  {
+   "up": "22490",
+   "down": "22489",
+   "url": "https://en.wikipedia.org/wiki/Meerut_City%E2%80%93Varanasi_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 782,
+   "mins": 715,
+   "stops": [
+    {
+     "name": "Meerut City Junction",
+     "lat": 28.9787,
+     "lon": 77.6755
+    },
+    {
+     "name": "Hapur Junction",
+     "lat": 28.7391,
+     "lon": 77.7787
+    },
+    {
+     "name": "Moradabad Junction",
+     "lat": 28.8314,
+     "lon": 78.7654
+    },
+    {
+     "name": "Bareilly Junction",
+     "lat": 28.3381,
+     "lon": 79.4103
+    },
+    {
+     "name": "Lucknow Charbagh",
+     "lat": 26.8312,
+     "lon": 80.9244
+    },
+    {
+     "name": "Ayodhya Dham Junction",
+     "lat": 26.7878,
+     "lon": 82.2001
+    },
+    {
+     "name": "Varanasi Junction",
+     "lat": 25.3269,
+     "lon": 82.9864
+    }
+   ]
+  },
+  {
+   "up": "20893",
+   "down": "20894",
+   "url": "https://en.wikipedia.org/wiki/Tatanagar%E2%80%93Patna_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 451,
+   "mins": 435,
+   "stops": [
+    {
+     "name": "Patna Junction",
+     "lat": 25.6032,
+     "lon": 85.1377
+    },
+    {
+     "name": "Parasnath",
+     "lat": 23.9873,
+     "lon": 86.038
+    },
+    {
+     "name": "Gomoh Junction",
+     "lat": 23.8733,
+     "lon": 86.1481
+    },
+    {
+     "name": "Bokaro Steel City",
+     "lat": 23.6568,
+     "lon": 86.0855
+    },
+    {
+     "name": "Tatanagar Junction",
+     "lat": 22.7683,
+     "lon": 86.2011
+    }
+   ]
+  },
+  {
+   "up": "20891",
+   "down": "20892",
+   "url": "https://en.wikipedia.org/wiki/Tatanagar%E2%80%93Brahmapur_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 587,
+   "mins": 540,
+   "stops": [
+    {
+     "name": "Tatanagar Junction",
+     "lat": 22.7683,
+     "lon": 86.2011
+    },
+    {
+     "name": "Chaibasa",
+     "lat": 22.5593,
+     "lon": 85.8122
+    },
+    {
+     "name": "Banspani",
+     "lat": 22.0008,
+     "lon": 85.424
+    },
+    {
+     "name": "Kendujhargarh",
+     "lat": 21.6601,
+     "lon": 85.6268
+    },
+    {
+     "name": "Harichandanpur",
+     "lat": 21.3245,
+     "lon": 85.7944
+    },
+    {
+     "name": "Jakhapura Junction",
+     "lat": 20.9163,
+     "lon": 86.0645
+    },
+    {
+     "name": "Cuttack Junction",
+     "lat": 20.4656,
+     "lon": 85.9016
+    },
+    {
+     "name": "Bhubaneswar",
+     "lat": 20.2656,
+     "lon": 85.8431
+    },
+    {
+     "name": "Khurda Road Junction",
+     "lat": 20.1535,
+     "lon": 85.7086
+    },
+    {
+     "name": "Balugaon",
+     "lat": 19.7473,
+     "lon": 85.2009
+    },
+    {
+     "name": "Brahmapur",
+     "lat": 19.2966,
+     "lon": 84.7968
+    }
+   ]
+  },
+  {
+   "up": "20871",
+   "down": "20872",
+   "url": "https://en.wikipedia.org/wiki/Howrah%E2%80%93Rourkela_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 412,
+   "mins": 350,
+   "stops": [
+    {
+     "name": "Howrah Junction",
+     "lat": 22.5829,
+     "lon": 88.3428
+    },
+    {
+     "name": "Kharagpur Junction",
+     "lat": 22.3397,
+     "lon": 87.3249
+    },
+    {
+     "name": "Tatanagar Junction",
+     "lat": 22.7683,
+     "lon": 86.2011
+    },
+    {
+     "name": "Chakradharpur",
+     "lat": 22.676,
+     "lon": 85.624
+    },
+    {
+     "name": "Rourkela Junction",
+     "lat": 22.2276,
+     "lon": 84.8629
+    }
+   ]
+  },
+  {
+   "up": "22303",
+   "down": "22304",
+   "url": "https://en.wikipedia.org/wiki/Howrah%E2%80%93Gaya_Vande_Bharat_Express",
+   "off": [
+    4
+   ],
+   "km": 459,
+   "mins": 340,
+   "stops": [
+    {
+     "name": "Howrah Junction",
+     "lat": 22.5829,
+     "lon": 88.3428
+    },
+    {
+     "name": "Durgapur",
+     "lat": 23.4953,
+     "lon": 87.3174
+    },
+    {
+     "name": "Asansol Junction",
+     "lat": 23.6913,
+     "lon": 86.9748
+    },
+    {
+     "name": "Dhanbad Junction",
+     "lat": 23.7922,
+     "lon": 86.4283
+    },
+    {
+     "name": "Parasnath",
+     "lat": 23.9873,
+     "lon": 86.038
+    },
+    {
+     "name": "Koderma Junction",
+     "lat": 24.435,
+     "lon": 85.5278
+    },
+    {
+     "name": "Gaya Junction",
+     "lat": 24.803,
+     "lon": 84.999
+    }
+   ]
+  },
+  {
+   "up": "22309",
+   "down": "22310",
+   "url": "https://en.wikipedia.org/wiki/Howrah%E2%80%93Jamalpur_Vande_Bharat_Express",
+   "off": [
+    5
+   ],
+   "km": 440,
+   "mins": 390,
+   "stops": [
+    {
+     "name": "Howrah Junction",
+     "lat": 22.5829,
+     "lon": 88.3428
+    },
+    {
+     "name": "Bolpur Shantiniketan",
+     "lat": 23.6578,
+     "lon": 87.6981
+    },
+    {
+     "name": "Rampurhat Junction",
+     "lat": 24.1792,
+     "lon": 87.7819
+    },
+    {
+     "name": "Dumka",
+     "lat": 24.2894,
+     "lon": 87.255
+    },
+    {
+     "name": "Nonihat Bhaturia",
+     "lat": 24.4763,
+     "lon": 87.1423
+    },
+    {
+     "name": "Hansdiha",
+     "lat": 24.6142,
+     "lon": 87.085
+    },
+    {
+     "name": "Mandar Hill",
+     "lat": 24.84,
+     "lon": 87.03
+    },
+    {
+     "name": "Barahat Junction",
+     "lat": 24.9206,
+     "lon": 87.0101
+    },
+    {
+     "name": "Bhagalpur Junction",
+     "lat": 25.2414,
+     "lon": 86.9728
+    },
+    {
+     "name": "Jamalpur Junction",
+     "lat": 25.315,
+     "lon": 86.4927
+    }
+   ]
+  },
+  {
+   "up": "22500",
+   "down": "22499",
+   "url": "https://en.wikipedia.org/wiki/Varanasi%E2%80%93Deoghar_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 456,
+   "mins": 440,
+   "stops": [
+    {
+     "name": "Varanasi Junction",
+     "lat": 25.3269,
+     "lon": 82.9864
+    },
+    {
+     "name": "Pandit Deen Dayal Upadhyaya Junction",
+     "lat": 25.2767,
+     "lon": 83.1173
+    },
+    {
+     "name": "Sasaram Junction",
+     "lat": 24.9562,
+     "lon": 84.0192
+    },
+    {
+     "name": "Gaya Junction",
+     "lat": 24.803,
+     "lon": 84.999
+    },
+    {
+     "name": "Nawada",
+     "lat": 24.8865,
+     "lon": 85.5483
+    },
+    {
+     "name": "Kiul Junction",
+     "lat": 25.1719,
+     "lon": 86.1083
+    },
+    {
+     "name": "Jasidih Junction",
+     "lat": 24.5152,
+     "lon": 86.6442
+    },
+    {
+     "name": "Deoghar Junction",
+     "lat": 24.512,
+     "lon": 86.6957
+    }
+   ]
+  },
+  {
+   "up": "20669",
+   "down": "20670",
+   "url": "https://en.wikipedia.org/wiki/SSS_Hubballi%E2%80%93Pune_Vande_Bharat_Express",
+   "off": [
+    1,
+    2,
+    4,
+    6
+   ],
+   "km": 558,
+   "mins": 510,
+   "stops": [
+    {
+     "name": "SSS Hubballi Junction",
+     "lat": 15.35,
+     "lon": 75.1491
+    },
+    {
+     "name": "Dharwad",
+     "lat": 15.441,
+     "lon": 75.004
+    },
+    {
+     "name": "Belagavi",
+     "lat": 15.8489,
+     "lon": 74.5089
+    },
+    {
+     "name": "Ghataprabha",
+     "lat": 16.2407,
+     "lon": 74.7598
+    },
+    {
+     "name": "Miraj Junction",
+     "lat": 16.8187,
+     "lon": 74.6398
+    },
+    {
+     "name": "Sangli",
+     "lat": 16.8584,
+     "lon": 74.5881
+    },
+    {
+     "name": "Kirloskarvadi",
+     "lat": 17.0832,
+     "lon": 74.4172
+    },
+    {
+     "name": "Satara",
+     "lat": 17.6883,
+     "lon": 74.0632
+    },
+    {
+     "name": "Pune Junction",
+     "lat": 18.5289,
+     "lon": 73.8743
+    }
+   ]
+  },
+  {
+   "up": "20673",
+   "down": "20674",
+   "url": "https://en.wikipedia.org/wiki/SCSMT_Kolhapur%E2%80%93Pune_Vande_Bharat_Express",
+   "off": [
+    0,
+    2,
+    3,
+    5
+   ],
+   "km": 326,
+   "mins": 315,
+   "stops": [
+    {
+     "name": "SCSMT Kolhapur",
+     "lat": 16.7027,
+     "lon": 74.2377
+    },
+    {
+     "name": "Miraj Junction",
+     "lat": 16.8187,
+     "lon": 74.6398
+    },
+    {
+     "name": "Sangli",
+     "lat": 16.8584,
+     "lon": 74.5881
+    },
+    {
+     "name": "Kirloskarvadi",
+     "lat": 17.0832,
+     "lon": 74.4172
+    },
+    {
+     "name": "Karad",
+     "lat": 17.3099,
+     "lon": 74.2166
+    },
+    {
+     "name": "Satara",
+     "lat": 17.6883,
+     "lon": 74.0632
+    },
+    {
+     "name": "Pune Junction",
+     "lat": 18.5289,
+     "lon": 73.8743
+    }
+   ]
+  },
+  {
+   "up": "20176",
+   "down": "20175",
+   "url": "https://en.wikipedia.org/wiki/Agra_Cantonment%E2%80%93Banaras_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 573,
+   "mins": 420,
+   "stops": [
+    {
+     "name": "Agra Cantonment",
+     "lat": 27.1589,
+     "lon": 77.9906
+    },
+    {
+     "name": "Tundla Junction",
+     "lat": 27.2081,
+     "lon": 78.233
+    },
+    {
+     "name": "Etawah Junction",
+     "lat": 26.7865,
+     "lon": 79.0223
+    },
+    {
+     "name": "Kanpur Central",
+     "lat": 26.4539,
+     "lon": 80.3512
+    },
+    {
+     "name": "Prayagraj Jn",
+     "lat": 25.446,
+     "lon": 81.8289
+    },
+    {
+     "name": "Banaras",
+     "lat": 25.2992,
+     "lon": 82.9711
+    }
+   ]
+  },
+  {
+   "up": "20101",
+   "down": "20102",
+   "url": "https://en.wikipedia.org/wiki/Nagpur%E2%80%93Secunderabad_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 575,
+   "mins": 435,
+   "stops": [
+    {
+     "name": "Nagpur Junction",
+     "lat": 21.1534,
+     "lon": 79.0889
+    },
+    {
+     "name": "Sewagram Junction",
+     "lat": 20.7391,
+     "lon": 78.6185
+    },
+    {
+     "name": "Chandrapur",
+     "lat": 19.9603,
+     "lon": 79.3001
+    },
+    {
+     "name": "Balharshah",
+     "lat": 19.849,
+     "lon": 79.348
+    },
+    {
+     "name": "Sirpur Kaghaznagar",
+     "lat": 19.3333,
+     "lon": 79.4833
+    },
+    {
+     "name": "Manchiryal",
+     "lat": 18.879,
+     "lon": 79.449
+    },
+    {
+     "name": "Ramagundam",
+     "lat": 18.764,
+     "lon": 79.4348
+    },
+    {
+     "name": "Kazipet Junction",
+     "lat": 17.974,
+     "lon": 79.511
+    },
+    {
+     "name": "Secunderabad Junction",
+     "lat": 17.4337,
+     "lon": 78.5016
+    }
+   ]
+  },
+  {
+   "up": "20829",
+   "down": "20830",
+   "url": "https://en.wikipedia.org/wiki/Durg%E2%80%93Visakhapatnam_Vande_Bharat_Express",
+   "off": [
+    4
+   ],
+   "km": 567,
+   "mins": 480,
+   "stops": [
+    {
+     "name": "Durg Junction",
+     "lat": 21.1998,
+     "lon": 81.2917
+    },
+    {
+     "name": "Raipur Junction",
+     "lat": 21.2564,
+     "lon": 81.6298
+    },
+    {
+     "name": "Mahasamund",
+     "lat": 21.1133,
+     "lon": 82.104
+    },
+    {
+     "name": "Khariar Road",
+     "lat": 20.9011,
+     "lon": 82.511
+    },
+    {
+     "name": "Kantabanji",
+     "lat": 20.474,
+     "lon": 82.9073
+    },
+    {
+     "name": "Titlagarh Junction",
+     "lat": 20.2849,
+     "lon": 83.1547
+    },
+    {
+     "name": "Kesinga",
+     "lat": 20.1905,
+     "lon": 83.2232
+    },
+    {
+     "name": "Rayagada",
+     "lat": 19.1759,
+     "lon": 83.4106
+    },
+    {
+     "name": "Parvathipuram",
+     "lat": 18.7481,
+     "lon": 83.4338
+    },
+    {
+     "name": "Vizianagaram Junction",
+     "lat": 18.112,
+     "lon": 83.396
+    },
+    {
+     "name": "Visakhapatnam Junction",
+     "lat": 17.7221,
+     "lon": 83.2897
+    }
+   ]
+  },
+  {
+   "up": "26901",
+   "down": "26902",
+   "url": "https://en.wikipedia.org/wiki/Sabarmati_(Ahmedabad)_%E2%80%93_Veraval_Vande_Bharat_Express",
+   "off": [
+    4
+   ],
+   "km": 455,
+   "mins": 415,
+   "stops": [
+    {
+     "name": "Sabarmati Junction",
+     "lat": 23.0697,
+     "lon": 72.5864
+    },
+    {
+     "name": "Gandhigram",
+     "lat": 23.0268,
+     "lon": 72.5688
+    },
+    {
+     "name": "Botad Junction",
+     "lat": 22.1825,
+     "lon": 71.6656
+    },
+    {
+     "name": "Dhola Junction",
+     "lat": 21.8222,
+     "lon": 71.7394
+    },
+    {
+     "name": "Dhasa Junction",
+     "lat": 21.7821,
+     "lon": 71.5174
+    },
+    {
+     "name": "Junagadh Junction",
+     "lat": 21.5294,
+     "lon": 70.4578
+    },
+    {
+     "name": "Veraval Junction",
+     "lat": 20.913,
+     "lon": 70.362
+    }
+   ]
+  },
+  {
+   "up": "26401",
+   "down": "26402",
+   "url": "https://en.wikipedia.org/wiki/Jammu_Tawi%E2%80%93Srinagar_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 269,
+   "mins": 290,
+   "stops": [
+    {
+     "name": "Jammu Tawi",
+     "lat": 32.7063,
+     "lon": 74.8802
+    },
+    {
+     "name": "MCTM Udhampur",
+     "lat": 32.9263,
+     "lon": 75.1537
+    },
+    {
+     "name": "Shri Mata Vaishno Devi Katra",
+     "lat": 32.983,
+     "lon": 74.935
+    },
+    {
+     "name": "Reasi",
+     "lat": 33.0912,
+     "lon": 74.876
+    },
+    {
+     "name": "Banihal",
+     "lat": 33.4507,
+     "lon": 75.1892
+    },
+    {
+     "name": "Srinagar",
+     "lat": 34.0236,
+     "lon": 74.8471
+    }
+   ]
+  },
+  {
+   "up": "26404",
+   "down": "26403",
+   "url": "https://en.wikipedia.org/wiki/Srinagar%E2%80%93Jammu_Tawi_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 269,
+   "mins": 285,
+   "stops": [
+    {
+     "name": "Srinagar",
+     "lat": 34.0236,
+     "lon": 74.8471
+    },
+    {
+     "name": "Banihal",
+     "lat": 33.4507,
+     "lon": 75.1892
+    },
+    {
+     "name": "Shri Mata Vaishno Devi Katra",
+     "lat": 32.983,
+     "lon": 74.935
+    },
+    {
+     "name": "MCTM Udhampur",
+     "lat": 32.9263,
+     "lon": 75.1537
+    },
+    {
+     "name": "Jammu Tawi",
+     "lat": 32.7063,
+     "lon": 74.8802
+    }
+   ]
+  },
+  {
+   "up": "26502",
+   "down": "26501",
+   "url": "https://en.wikipedia.org/wiki/Gorakhpur%E2%80%93Patliputra_Vande_Bharat_Express",
+   "off": [],
+   "km": 384,
+   "mins": 425,
+   "stops": [
+    {
+     "name": "Gorakhpur Junction",
+     "lat": 26.7593,
+     "lon": 83.3793
+    },
+    {
+     "name": "Kaptanganj Junction",
+     "lat": 26.9255,
+     "lon": 83.6993
+    },
+    {
+     "name": "Bagaha",
+     "lat": 27.1304,
+     "lon": 84.0675
+    },
+    {
+     "name": "Narkatiaganj Junction",
+     "lat": 27.105,
+     "lon": 84.4631
+    },
+    {
+     "name": "Bettiah",
+     "lat": 26.8058,
+     "lon": 84.5229
+    },
+    {
+     "name": "Sagauli Junction",
+     "lat": 26.7585,
+     "lon": 84.7398
+    },
+    {
+     "name": "Bapudham Motihari",
+     "lat": 26.6541,
+     "lon": 84.9051
+    },
+    {
+     "name": "Muzaffarpur Junction",
+     "lat": 26.1224,
+     "lon": 85.3784
+    },
+    {
+     "name": "Hajipur Junction",
+     "lat": 25.7019,
+     "lon": 85.2149
+    },
+    {
+     "name": "Patliputra Junction",
+     "lat": 25.6216,
+     "lon": 85.0689
+    }
+   ]
+  },
+  {
+   "up": "26751",
+   "down": "26752",
+   "url": "https://en.wikipedia.org/wiki/Belagavi_(Belgaum)%E2%80%93KSR_Bengaluru_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 612,
+   "mins": 490,
+   "stops": [
+    {
+     "name": "Belagavi",
+     "lat": 15.8489,
+     "lon": 74.5089
+    },
+    {
+     "name": "Dharwad",
+     "lat": 15.441,
+     "lon": 75.004
+    },
+    {
+     "name": "SSS Hubballi Jn",
+     "lat": 15.35,
+     "lon": 75.1491
+    },
+    {
+     "name": "SMM Haveri",
+     "lat": 14.7948,
+     "lon": 75.4111
+    },
+    {
+     "name": "Davangere",
+     "lat": 14.468,
+     "lon": 75.9196
+    },
+    {
+     "name": "Yesvantpur Junction",
+     "lat": 13.02,
+     "lon": 77.55
+    },
+    {
+     "name": "KSR Bengaluru City Jn",
+     "lat": 12.9783,
+     "lon": 77.5694
+    }
+   ]
+  },
+  {
+   "up": "26406",
+   "down": "26405",
+   "url": "https://en.wikipedia.org/wiki/SMVD_Katra%E2%80%93Amritsar_Vande_Bharat_Express",
+   "off": [
+    6
+   ],
+   "km": 285,
+   "mins": 305,
+   "stops": [
+    {
+     "name": "Shri Mata Vaishno Devi Katra",
+     "lat": 32.983,
+     "lon": 74.935
+    },
+    {
+     "name": "Jammu Tawi",
+     "lat": 32.7063,
+     "lon": 74.8802
+    },
+    {
+     "name": "Pathankot Junction",
+     "lat": 32.2716,
+     "lon": 75.6438
+    },
+    {
+     "name": "Gurdaspur",
+     "lat": 32.0436,
+     "lon": 75.4199
+    },
+    {
+     "name": "Batala Junction",
+     "lat": 31.8216,
+     "lon": 75.1944
+    },
+    {
+     "name": "Amritsar Junction",
+     "lat": 31.6332,
+     "lon": 74.8671
+    }
+   ]
+  },
+  {
+   "up": "26102",
+   "down": "26101",
+   "url": "https://en.wikipedia.org/wiki/Ajni_(Nagpur)%E2%80%93Pune_Vande_Bharat_Express",
+   "off": [
+    1,
+    2
+   ],
+   "km": 882,
+   "mins": 720,
+   "stops": [
+    {
+     "name": "Ajni",
+     "lat": 21.122,
+     "lon": 79.082
+    },
+    {
+     "name": "Wardha Junction",
+     "lat": 20.7331,
+     "lon": 78.5948
+    },
+    {
+     "name": "Badnera Junction",
+     "lat": 20.8571,
+     "lon": 77.7322
+    },
+    {
+     "name": "Akola Junction",
+     "lat": 20.7233,
+     "lon": 77.0057
+    },
+    {
+     "name": "Shegaon",
+     "lat": 20.8012,
+     "lon": 76.6903
+    },
+    {
+     "name": "Bhusaval Junction",
+     "lat": 21.0473,
+     "lon": 75.7881
+    },
+    {
+     "name": "Jalgaon Junction",
+     "lat": 21.0182,
+     "lon": 75.563
+    },
+    {
+     "name": "Manmad Junction",
+     "lat": 20.2498,
+     "lon": 74.4384
+    },
+    {
+     "name": "Kopargaon",
+     "lat": 19.9033,
+     "lon": 74.5036
+    },
+    {
+     "name": "Ahilyanagar",
+     "lat": 19.0753,
+     "lon": 74.7217
+    },
+    {
+     "name": "Daund Chord Line",
+     "lat": 18.4671,
+     "lon": 74.5535
+    },
+    {
+     "name": "Pune Junction",
+     "lat": 18.5289,
+     "lon": 73.8743
+    }
+   ]
+  },
+  {
+   "up": "26301",
+   "down": "26302",
+   "url": "https://en.wikipedia.org/wiki/Jogbani%E2%80%93Danapur_Vande_Bharat_Express",
+   "off": [],
+   "km": 448.7,
+   "mins": 485,
+   "stops": [
+    {
+     "name": "Jogbani",
+     "lat": 26.4028,
+     "lon": 87.2637
+    },
+    {
+     "name": "Purnea Junction",
+     "lat": 25.7895,
+     "lon": 87.519
+    },
+    {
+     "name": "Banmankhi Junction",
+     "lat": 25.8851,
+     "lon": 87.1933
+    },
+    {
+     "name": "Dauram Madhepura",
+     "lat": 25.9088,
+     "lon": 86.7832
+    },
+    {
+     "name": "Saharsa Junction",
+     "lat": 25.8734,
+     "lon": 86.5947
+    },
+    {
+     "name": "Khagaria Junction",
+     "lat": 25.5,
+     "lon": 86.4667
+    },
+    {
+     "name": "Samastipur Junction",
+     "lat": 25.8593,
+     "lon": 85.7866
+    },
+    {
+     "name": "Muzaffarpur Junction",
+     "lat": 26.1224,
+     "lon": 85.3784
+    },
+    {
+     "name": "Hajipur Junction",
+     "lat": 25.7019,
+     "lon": 85.2149
+    },
+    {
+     "name": "Danapur",
+     "lat": 25.5822,
+     "lon": 85.0433
+    }
+   ]
+  },
+  {
+   "up": "26481",
+   "down": "26482",
+   "url": "https://en.wikipedia.org/wiki/Jodhpur%E2%80%93Delhi_Cantonment_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 604,
+   "mins": 485,
+   "stops": [
+    {
+     "name": "Jodhpur",
+     "lat": 26.2831,
+     "lon": 73.0225
+    },
+    {
+     "name": "Merta Road Junction",
+     "lat": 26.7278,
+     "lon": 73.9179
+    },
+    {
+     "name": "Degana Junction",
+     "lat": 26.8971,
+     "lon": 74.317
+    },
+    {
+     "name": "Makrana Junction",
+     "lat": 27.0371,
+     "lon": 74.7252
+    },
+    {
+     "name": "Phulera Junction",
+     "lat": 26.8731,
+     "lon": 75.2454
+    },
+    {
+     "name": "Jaipur Junction",
+     "lat": 26.9181,
+     "lon": 75.7901
+    },
+    {
+     "name": "Gandhinagar Jaipur",
+     "lat": 26.8735,
+     "lon": 75.7968
+    },
+    {
+     "name": "Alwar Junction",
+     "lat": 27.5605,
+     "lon": 76.6214
+    },
+    {
+     "name": "Rewari Junction",
+     "lat": 28.2033,
+     "lon": 76.6111
+    },
+    {
+     "name": "Gurgaon",
+     "lat": 28.4891,
+     "lon": 77.0111
+    },
+    {
+     "name": "Delhi Cantonment",
+     "lat": 28.6,
+     "lon": 77.13
+    }
+   ]
+  },
+  {
+   "up": "26471",
+   "down": "26472",
+   "url": "https://en.wikipedia.org/wiki/Bikaner%E2%80%93Delhi_Cantonment_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 447,
+   "mins": 375,
+   "stops": [
+    {
+     "name": "Bikaner Junction",
+     "lat": 28.0147,
+     "lon": 73.3159
+    },
+    {
+     "name": "Shri Dungargarh",
+     "lat": 28.0709,
+     "lon": 74.006
+    },
+    {
+     "name": "Ratangarh Junction",
+     "lat": 28.069,
+     "lon": 74.6246
+    },
+    {
+     "name": "Churu Junction",
+     "lat": 28.2887,
+     "lon": 74.9665
+    },
+    {
+     "name": "Sadulpur Junction",
+     "lat": 28.6316,
+     "lon": 75.3864
+    },
+    {
+     "name": "Loharu Junction",
+     "lat": 28.4271,
+     "lon": 75.8032
+    },
+    {
+     "name": "Mahendragarh",
+     "lat": 28.2808,
+     "lon": 76.1481
+    },
+    {
+     "name": "Gurgaon",
+     "lat": 28.4891,
+     "lon": 77.0111
+    },
+    {
+     "name": "Delhi Cantonment",
+     "lat": 28.6,
+     "lon": 77.13
+    }
+   ]
+  },
+  {
+   "up": "26506",
+   "down": "26505",
+   "url": "https://en.wikipedia.org/wiki/Banaras%E2%80%93Khajuraho_Vande_Bharat_Express",
+   "off": [
+    4
+   ],
+   "km": 465,
+   "mins": 470,
+   "stops": [
+    {
+     "name": "Banaras",
+     "lat": 25.2992,
+     "lon": 82.9711
+    },
+    {
+     "name": "Vindhyachal",
+     "lat": 25.1602,
+     "lon": 82.5025
+    },
+    {
+     "name": "Prayagraj Chheoki Junction",
+     "lat": 25.3767,
+     "lon": 81.8672
+    },
+    {
+     "name": "Chitrakutdham Karwi",
+     "lat": 25.21,
+     "lon": 80.91
+    },
+    {
+     "name": "Banda",
+     "lat": 25.4775,
+     "lon": 80.3349
+    },
+    {
+     "name": "Mahoba Junction",
+     "lat": 25.3064,
+     "lon": 79.8503
+    },
+    {
+     "name": "Khajuraho Junction",
+     "lat": 24.7968,
+     "lon": 79.8893
+    }
+   ]
+  },
+  {
+   "up": "26651",
+   "down": "26652",
+   "url": "https://en.wikipedia.org/wiki/KSR_Bengaluru%E2%80%93Ernakulam_Junction_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 625,
+   "mins": 520,
+   "stops": [
+    {
+     "name": "KSR Bengaluru City Junction",
+     "lat": 12.9783,
+     "lon": 77.5694
+    },
+    {
+     "name": "Krishnarajapuram",
+     "lat": 13.0007,
+     "lon": 77.6753
+    },
+    {
+     "name": "Salem Junction",
+     "lat": 11.6708,
+     "lon": 78.1135
+    },
+    {
+     "name": "Erode Junction",
+     "lat": 11.3263,
+     "lon": 77.7208
+    },
+    {
+     "name": "Tiruppur",
+     "lat": 11.1086,
+     "lon": 77.3397
+    },
+    {
+     "name": "Coimbatore Junction",
+     "lat": 10.9964,
+     "lon": 76.9672
+    },
+    {
+     "name": "Palakkad Junction",
+     "lat": 10.7993,
+     "lon": 76.6376
+    },
+    {
+     "name": "Thrissur",
+     "lat": 10.515,
+     "lon": 76.208
+    },
+    {
+     "name": "Ernakulam Junction",
+     "lat": 9.9688,
+     "lon": 76.2916
+    }
+   ]
+  },
+  {
+   "up": "26462",
+   "down": "26461",
+   "url": "https://en.wikipedia.org/wiki/Firozpur_Cantonment%E2%80%93Delhi_Junction_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 487,
+   "mins": 395,
+   "stops": [
+    {
+     "name": "Firozpur Cantonment",
+     "lat": 30.9166,
+     "lon": 74.6
+    },
+    {
+     "name": "Faridkot",
+     "lat": 30.6826,
+     "lon": 74.7622
+    },
+    {
+     "name": "Bathinda Junction",
+     "lat": 30.2102,
+     "lon": 74.9329
+    },
+    {
+     "name": "Barnala",
+     "lat": 30.3711,
+     "lon": 75.55
+    },
+    {
+     "name": "Dhuri Junction",
+     "lat": 30.373,
+     "lon": 75.8663
+    },
+    {
+     "name": "Patiala",
+     "lat": 30.3422,
+     "lon": 76.4023
+    },
+    {
+     "name": "Ambala Cantonment Junction",
+     "lat": 30.3382,
+     "lon": 76.8287
+    },
+    {
+     "name": "Kurukshetra Junction",
+     "lat": 29.9695,
+     "lon": 76.8519
+    },
+    {
+     "name": "Panipat Junction",
+     "lat": 29.389,
+     "lon": 76.964
+    },
+    {
+     "name": "Delhi Junction",
+     "lat": 28.661,
+     "lon": 77.2277
+    }
+   ]
+  },
+  {
+   "up": "26504",
+   "down": "26503",
+   "url": "https://en.wikipedia.org/wiki/Gomti_Nagar_(Lucknow)%E2%80%93Saharanpur_Vande_Bharat_Express",
+   "off": [
+    1
+   ],
+   "km": 535,
+   "mins": 520,
+   "stops": [
+    {
+     "name": "Gomti Nagar",
+     "lat": 26.8612,
+     "lon": 81.0039
+    },
+    {
+     "name": "Daliganj Junction",
+     "lat": 26.832,
+     "lon": 80.919
+    },
+    {
+     "name": "Sitapur Junction",
+     "lat": 27.5574,
+     "lon": 80.6994
+    },
+    {
+     "name": "Shahjahanpur Junction",
+     "lat": 27.8934,
+     "lon": 79.9049
+    },
+    {
+     "name": "Bareilly Junction",
+     "lat": 28.3381,
+     "lon": 79.4103
+    },
+    {
+     "name": "Moradabad Junction",
+     "lat": 28.8314,
+     "lon": 78.7654
+    },
+    {
+     "name": "Najibabad Junction",
+     "lat": 29.6037,
+     "lon": 78.3364
+    },
+    {
+     "name": "Roorkee",
+     "lat": 29.8523,
+     "lon": 77.8751
+    },
+    {
+     "name": "Saharanpur Junction",
+     "lat": 29.9613,
+     "lon": 77.5411
+    }
+   ]
+  },
+  {
+   "up": "26903",
+   "down": "26904",
+   "url": "https://en.wikipedia.org/wiki/Surat_%E2%80%93_Udaipur_City_Vande_Bharat_Express",
+   "off": [
+    2
+   ],
+   "km": 530,
+   "mins": 450,
+   "stops": [
+    {
+     "name": "Surat",
+     "lat": 21.2055,
+     "lon": 72.841
+    },
+    {
+     "name": "Bharuch Junction",
+     "lat": 21.7035,
+     "lon": 72.9992
+    },
+    {
+     "name": "Vadodara Junction",
+     "lat": 22.3108,
+     "lon": 73.1809
+    },
+    {
+     "name": "Anand Junction",
+     "lat": 22.561,
+     "lon": 72.966
+    },
+    {
+     "name": "Maninagar",
+     "lat": 22.9987,
+     "lon": 72.6115
+    },
+    {
+     "name": "Asarva",
+     "lat": 23.0441,
+     "lon": 72.6132
+    },
+    {
+     "name": "Himmatnagar Junction",
+     "lat": 23.5918,
+     "lon": 72.9602
+    },
+    {
+     "name": "Shamlaji Road",
+     "lat": 23.6345,
+     "lon": 73.3427
+    },
+    {
+     "name": "Dungarpur",
+     "lat": 23.8659,
+     "lon": 73.6968
+    },
+    {
+     "name": "Udaipur City",
+     "lat": 24.5685,
+     "lon": 73.6998
+    }
+   ]
+  },
+  {
+   "up": "26655",
+   "down": "26656",
+   "url": "https://en.wikipedia.org/wiki/Yesvantpur%E2%80%93Madgaon_Vande_Bharat_Express",
+   "off": [
+    3,
+    4
+   ],
+   "km": 671,
+   "mins": 800,
+   "stops": [
+    {
+     "name": "Yesvantpur Junction",
+     "lat": 13.02,
+     "lon": 77.55
+    },
+    {
+     "name": "Subrahmanya Road",
+     "lat": 12.7315,
+     "lon": 75.5579
+    },
+    {
+     "name": "Sakleshpur",
+     "lat": 12.9454,
+     "lon": 75.7791
+    },
+    {
+     "name": "Mangalore Junction",
+     "lat": 12.87,
+     "lon": 74.87
+    },
+    {
+     "name": "Madgaon Junction",
+     "lat": 15.2673,
+     "lon": 73.9703
+    }
+   ]
+  },
+  {
+   "up": "26407",
+   "down": "26408",
+   "url": "https://en.wikipedia.org/wiki/(26407%2F26408)Jammu_Tawi%E2%80%93Srinagar_Vande_Bharat_Express",
+   "off": [
+    3
+   ],
+   "km": 269,
+   "mins": 280,
+   "stops": [
+    {
+     "name": "Jammu Tawi",
+     "lat": 32.7063,
+     "lon": 74.8802
+    },
+    {
+     "name": "MCTM Udhampur",
+     "lat": 32.9263,
+     "lon": 75.1537
+    },
+    {
+     "name": "Shri Mata Vaishno Devi Katra",
+     "lat": 32.983,
+     "lon": 74.935
+    },
+    {
+     "name": "Srinagar",
+     "lat": 34.0236,
+     "lon": 74.8471
+    }
+   ]
+  }
+ ]
+}

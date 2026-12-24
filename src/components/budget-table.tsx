@@ -40,7 +40,7 @@ export function BudgetTable({ plan, onChange, onStyle, readOnly }: { plan: Plan;
         <p className="mt-3">Total for {people}</p><Rupees value={b.total} className="block text-5xl leading-none font-extrabold text-board [font-stretch:80%]" />
         <dl className="num mt-5 space-y-1.5"><div className="flex justify-between"><dt>Per person</dt><dd className="font-semibold">{inr(b.perPerson)}</dd></div><div className="flex justify-between"><dt>Group, per day</dt><dd className="font-semibold">{inr(b.perDay)}</dd></div></dl>
         {!readOnly && <label className="mt-5 block">Your limit per person, ₹<input type="number" inputMode="numeric" min={500} className="field mt-1" key={limit ?? "none"} defaultValue={limit ?? ""} placeholder="Set a limit" onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} onBlur={(e) => { const n = Math.round(+e.target.value), v = n >= 500 && n <= 1e6 ? n : undefined; if (v !== limit) onChange({ ...plan, inputs: { ...plan.inputs, budget: v } }); }} /></label>}
-        {limit && <p className={clsx("mt-4 rounded-lg px-3 py-2 font-medium text-ink", over > 0 ? "bg-[#ffd9d3]" : "bg-[#d3f2df]")}>{over > 0 ? `${inr(over)} per person over your limit. ${plan.inputs.style === "budget" ? "Try a cheaper way to travel or fewer days." : "Try a lower spending level."}` : `${inr(-over)} per person to spare.`}</p>}
+        {limit && <p className={clsx("mt-4 rounded-lg px-3 py-2 font-medium text-ink", over > 0 ? "bg-[#ffd9d3]" : "bg-[#d3f2df]")}>{over > 0 ? `${inr(over)} per person over your limit. ${plan.inputs.style === "budget" ? "Try a cheaper stay, a cheaper way to travel or fewer days." : "Try a cheaper stay or a lower spending level."}` : `${inr(-over)} per person to spare.`}</p>}
       </aside>
     </div>
   );

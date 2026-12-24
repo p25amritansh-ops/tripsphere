@@ -8,8 +8,9 @@ import { clock, day, fromTimeInput, hm, toTimeInput } from "@/lib/format";
 import type { LatLon } from "@/lib/geo";
 import { retime, sightDraft, type Draft } from "@/lib/planner";
 import type { Activity, Place, Plan } from "@/lib/types";
+import { thumb } from "@/lib/photo";
 import { TripMap, type Pin } from "./map";
-import { Notice } from "./ui";
+import { Notice, Photo } from "./ui";
 
 const ICON = { arrive: BedDouble, sight: Landmark, meal: UtensilsCrossed, depart: LogOut, custom: MapPin };
 export const baseOf = (p: Plan): LatLon => { const h = p.hotel ?? p.days.flatMap((d) => d.items).find((i) => i.kind === "arrive"); return h?.lat != null && h.lon != null ? { lat: h.lat, lon: h.lon } : p.destination; };
@@ -35,6 +36,7 @@ export function Itinerary({ plan, onChange, places, onRebuild, readOnly }: { pla
   const used = new Set(plan.days.flatMap((d) => d.items.map((x) => x.placeId))), free = places.filter((p) => !used.has(p.id));
   const add = (item: Draft) => { const items: (Activity | Draft)[] = [...today.items], end = items.findIndex((x) => x.kind === "depart"); items.splice(end < 0 ? items.length : end, 0, item); setItems(items); setAdding(false); setCustom(""); };
   const rebuild = async (i: number | null) => { setBusy(true); setError(""); try { await onRebuild(i); } catch (e) { setError((e as Error).message); } setBusy(false); };
+  const shots = today.items.flatMap((x) => { const p = places.find((y) => y.id === x.placeId); return p?.image ? [{ x, p }] : []; });
   const w = plan.weather[index], travel = today.items.reduce((a, x) => a + (x.travel?.mins ?? 0), 0);
 
   return (
@@ -49,6 +51,9 @@ export function Itinerary({ plan, onChange, places, onRebuild, readOnly }: { pla
           <p className="num text-soft">{hm(travel)} of travel</p>
         </div>
         {error && <div className="mb-3"><Notice kind="error">{error}</Notice></div>}
+        {shots.length > 1 && <ul aria-label="Photos of today's stops" className="no-print -mx-4 mb-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">{shots.map(({ x, p }, i) => (
+          <motion.li key={x.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.08 }} className="w-56 shrink-0 snap-start sm:w-64"><button type="button" aria-label={`Show ${x.title}`} aria-pressed={selected === x.id} onClick={() => setSelected(selected === x.id ? null : x.id)} className={clsx("group relative block h-40 w-full overflow-hidden rounded-xl text-left ring-offset-2", selected === x.id && "ring-3 ring-ink")}>
+            <Photo image={{ ...p.image!, src: thumb(p.image!.src, 500) }} alt="" credit={false} className="size-full [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-110" /><span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-3 pt-10 pb-2 font-semibold text-white"><span className="num mr-2 inline-grid size-6 place-items-center rounded-full bg-board text-sm font-bold text-ink">{located.indexOf(x) + 1}</span>{x.title}<span className="mt-1 block truncate text-[0.7rem] font-normal text-white/85">{[p.image!.author, p.image!.license].filter(Boolean).join(", ")}</span></span></button></motion.li>))}</ul>}
         <div id="day-panel" role="tabpanel" aria-labelledby={`tab-${index}`} aria-busy={busy} className={clsx("no-print transition-opacity", busy && "opacity-50")}>
           <Reorder.Group axis="y" values={today.items.map((x) => x.id)} onReorder={(ids: string[]) => !readOnly && setItems(ids.map((id) => today.items.find((x) => x.id === id)!))} as="ol" className="relative">
             <AnimatePresence initial={false} mode="popLayout">
@@ -66,7 +71,7 @@ export function Itinerary({ plan, onChange, places, onRebuild, readOnly }: { pla
             {adding && (
               <div className="rounded-xl border border-line p-4">
                 <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (custom.trim()) add({ id: `c-${Date.now()}`, kind: "custom", title: custom.trim().slice(0, 160), mins: 60 }); }}><input aria-label="Your own stop" className="field" placeholder="Your own stop, such as “Meet friends”" maxLength={160} value={custom} onChange={(e) => setCustom(e.target.value)} /><button className="btn btn-coach" disabled={!custom.trim()}>Add</button></form>
-                {free.length ? <ul className="mt-3 divide-y divide-line">{free.map((p) => <li key={p.id} className="flex items-center justify-between gap-3 py-2"><span><b className="font-semibold">{p.name}</b> <span className="small">{hm(p.mins)}, {p.tags.slice(0, 2).join(" and ")}</span></span><button type="button" className="btn-text" aria-label={`Add ${p.name}`} onClick={() => add(sightDraft(p))}><Plus aria-hidden className="size-4" />Add</button></li>)}</ul> : <p className="small mt-3">Every sight we know here is already in your plan.</p>}
+                {free.length ? <ul className="mt-3 divide-y divide-line">{free.map((p) => <li key={p.id} className="flex items-center gap-3 py-2">{p.image && <Photo image={{ ...p.image, src: thumb(p.image.src, 330) }} alt="" credit={false} className="h-14 w-20 shrink-0 rounded-md" />}<span className="min-w-0 flex-1"><b className="font-semibold">{p.name}</b> <span className="small">{hm(p.mins)}, {p.tags.slice(0, 2).join(" and ")}</span></span><button type="button" className="btn-text" aria-label={`Add ${p.name}`} onClick={() => add(sightDraft(p))}><Plus aria-hidden className="size-4" />Add</button></li>)}</ul> : <p className="small mt-3">Every sight we know here is already in your plan.</p>}
               </div>
             )}
           </div>
@@ -89,6 +94,7 @@ function Stop({ item: x, first, last, number, selected, readOnly, onSelect, onUp
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <button type="button" onClick={onSelect} aria-expanded={selected} className="min-w-0 flex-1 text-left"><span className="num block text-[0.95rem] font-semibold text-coach">{clock(x.start)} to {clock(x.start + x.mins)}</span><span className="block text-lg leading-snug font-semibold">{x.title}</span></button>
+            {place?.image && !selected && <button type="button" tabIndex={-1} aria-hidden onClick={onSelect} className="group h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-mist sm:h-24 sm:w-40"><motion.img src={thumb(place.image.src, 330)} alt="" loading="lazy" decoding="async" initial={{ opacity: 0, scale: 1.15 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="size-full object-cover transition-transform duration-500 group-hover:scale-110" /></button>}
             {!readOnly && <button type="button" aria-label={`Drag ${x.title}`} onPointerDown={(e) => drag.start(e)} className="no-print grid size-11 shrink-0 cursor-grab touch-none place-items-center rounded-lg text-soft hover:bg-mist active:cursor-grabbing"><GripVertical aria-hidden className="size-5" /></button>}
           </div>
           {x.warn && <p className="mt-0.5 font-medium text-stop">{x.warn}</p>}
@@ -96,8 +102,9 @@ function Stop({ item: x, first, last, number, selected, readOnly, onSelect, onUp
           <AnimatePresence initial={false}>
             {selected && (
               <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
+                {place?.image && <Photo image={{ ...place.image, src: thumb(place.image.src, 500) }} alt={place.name} className="mt-2 h-52 rounded-lg sm:h-64" />}
                 {place?.about && <p className="mt-1 text-[0.98rem]">{place.about}</p>}
-                {x.kind === "sight" && <p className="small mt-1">{x.hours ? `Hours: ${x.hours} (OpenStreetMap)` : "Opening hours aren't verified. Check before you go."}{place?.charge && ` Entry: ${place.charge} (OpenStreetMap).`}</p>}
+                {x.kind === "sight" && <p className="small mt-1">{x.hours ? `Hours: ${x.hours} (OpenStreetMap)` : x.usual ? "Opening hours aren't verified. We planned for the usual 9 or 10 am to 5 pm, so check before you go." : "Opening hours aren't verified. Check before you go."}{place?.charge && ` Entry: ${place.charge} (OpenStreetMap).`}</p>}
                 <div className="mt-2 flex flex-wrap items-end gap-2">
                   {!readOnly && <><label className="small">Start<input type="time" className="field mt-0.5 block w-32" value={toTimeInput(x.start)} onChange={(e) => e.target.value && onPatch({ notBefore: fromTimeInput(e.target.value) })} /></label><label className="small">Minutes<input type="number" min={5} max={900} step={15} className="field mt-0.5 block w-24" defaultValue={x.mins} onBlur={(e) => { const n = Math.round(+e.target.value); if (n >= 5 && n <= 900) onPatch({ mins: n }); else e.target.value = String(x.mins); }} /></label>
                     <button type="button" className="btn-text min-h-11" disabled={!onUp} onClick={onUp}><ArrowUp aria-hidden className="size-4" />Earlier</button><button type="button" className="btn-text min-h-11" disabled={!onDown} onClick={onDown}><ArrowDown aria-hidden className="size-4" />Later</button><button type="button" className="btn-text min-h-11 text-stop" onClick={onRemove}><Trash2 aria-hidden className="size-4" />Remove</button></>}

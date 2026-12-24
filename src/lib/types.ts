@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Tag, Slot } from "@/data/curated";
+import type { Greeting } from "@/data/states";
 export type { Tag, Slot };
 
 /** Where a value comes from. Shown to users as a signal lamp on every price and fact. */
@@ -24,7 +25,7 @@ export interface Destination {
   about: string; url: string; image?: Photo; fetchedAt: string; curated: boolean;
   bestMonths: number[]; monsoon: number[]; idealDays: [number, number]; iata?: string; airportNote?: string;
   station?: { code: string; name: string }; stationNote?: string; gettingAround: string[];
-  seasons?: { winter: string; summer: string; monsoon: string }; dishes: { name: string; veg: boolean; note: string }[];
+  seasons?: { winter: string; summer: string; monsoon: string }; dishes: { name: string; veg: boolean; note: string }[]; famous: { name: string; note: string }[]; greeting: Greeting;
   attractions: Place[]; restaurants: Listing[]; hotels: Listing[];
 }
 export interface WeatherDay { date: string; max: number; min: number; rain: number; kind: "live" | "estimate" }
@@ -72,7 +73,7 @@ const hotelSchema = z.object({
 const activitySchema = z.object({
   id: z.string().max(80), kind: z.enum(["arrive", "sight", "meal", "depart", "custom"]), title: z.string().min(1).max(160),
   placeId: z.string().max(80).optional(), lat: z.number().optional(), lon: z.number().optional(),
-  mins: z.number().int().min(5).max(900), detour: z.number().min(1).max(4).optional(), notBefore: minuteOfDay.optional(), hours: z.string().max(300).optional(),
+  mins: z.number().int().min(5).max(900), detour: z.number().min(1).max(4).optional(), notBefore: minuteOfDay.optional(), hours: z.string().max(300).optional(), usual: z.string().max(20).optional(), // assumed, when the real hours are unknown
   note: z.string().max(400).optional(), url: httpsUrl.optional(), indoor: z.boolean().optional(), paid: z.boolean().optional(),
   start: z.number(), travel: z.object({ km: z.number(), mins: z.number() }).nullable(), warn: z.string().max(200).optional(),
 });

@@ -1,7 +1,7 @@
 "use client";
 import { ArrowRight, ChevronDown, LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ApiError, call, draft } from "@/lib/client";
 import { addDays, fromTimeInput, todayIST, toTimeInput } from "@/lib/format";
 import { STYLES, TAGS, type Inputs, type Plan, type Tag } from "@/lib/types";
@@ -17,7 +17,11 @@ export function PlanForm({ defaults = {}, compact }: { defaults?: FormDefaults; 
   const [origin, setOrigin] = useState<PlaceValue | null>(defaults.origin ?? null), [dest, setDest] = useState<PlaceValue | null>(defaults.destination ?? null);
   const [f, setF] = useState({ start: defaults.start ?? "", days: String(defaults.days ?? 3), adults: String(defaults.adults ?? 2), children: String(defaults.children ?? 0), rooms: String(defaults.rooms ?? 1), budget: defaults.budget ? String(defaults.budget) : "", style: defaults.style ?? "balanced", pace: defaults.pace ?? "balanced", food: defaults.food ?? "any", arriveAt: toTimeInput(defaults.arriveAt ?? 720), leaveAt: toTimeInput(defaults.leaveAt ?? 1020) });
   const [interests, setInterests] = useState<Tag[]>(defaults.interests ?? []), [errors, setErrors] = useState<Record<string, string>>({}), [failure, setFailure] = useState(""), [busy, setBusy] = useState(false);
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { setF({ ...f, [k]: e.target.value }); clear(k); };
+  // A corrected field drops its error straight away instead of at the next submit.
+  const clear = (k: string) => setErrors(({ [k]: _, ...rest }) => rest); // eslint-disable-line @typescript-eslint/no-unused-vars
+  const [slow, setSlow] = useState(false);
+  useEffect(() => { if (!busy) return; const t = setTimeout(() => setSlow(true), 8000); return () => { clearTimeout(t); setSlow(false); }; }, [busy]);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -60,8 +64,8 @@ export function PlanForm({ defaults = {}, compact }: { defaults?: FormDefaults; 
   return (
     <form onSubmit={submit} noValidate className="space-y-4" aria-busy={busy}>
       <div className="grid gap-4 sm:grid-cols-2">
-        <PlaceInput label="Starting from" placeholder="Nagpur" value={origin} onPick={setOrigin} invalid={errors.origin} />
-        <PlaceInput label="Going to" placeholder="Visakhapatnam" value={dest} onPick={setDest} invalid={errors.destination} />
+        <PlaceInput label="Starting from" placeholder="Nagpur" value={origin} onPick={(p) => { setOrigin(p); if (p) clear("origin"); }} invalid={errors.origin} />
+        <PlaceInput label="Going to" placeholder="Visakhapatnam" value={dest} onPick={(p) => { setDest(p); if (p) clear("destination"); }} invalid={errors.destination} />
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-[1.5fr_0.8fr_0.8fr_1.1fr]">
         <div className="col-span-2 sm:col-span-1">{field("start", "Start date", { type: "date", min: todayIST(), max: addDays(todayIST(), 540) })}</div>
@@ -72,6 +76,7 @@ export function PlanForm({ defaults = {}, compact }: { defaults?: FormDefaults; 
       <fieldset><legend className="label">Travel style</legend><div className="flex flex-wrap gap-2">{STYLES.map((s) => <label key={s} className="chip"><input type="radio" name="style" className="sr-only" value={s} checked={f.style === s} onChange={set("style")} />{STYLE_LABEL[s]}</label>)}</div></fieldset>
       {compact ? <details className="group"><summary className="btn-text -ml-2 list-none [&::-webkit-details-marker]:hidden">More options <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" /></summary><div className="pt-3">{more}</div></details> : more}
       {failure && <Notice kind="error">{failure}</Notice>}
+      {slow && <Notice kind="wait">This is taking longer than usual. We&apos;re still trying, and we&apos;ll retry once by ourselves if it doesn&apos;t answer.</Notice>}
       <button className="btn btn-go w-full text-lg" disabled={busy}>{busy ? <><LoaderCircle aria-hidden className="size-5 animate-spin" /> Checking routes, weather and stays</> : <>Plan my trip <ArrowRight aria-hidden className="size-5" /></>}</button>
     </form>
   );

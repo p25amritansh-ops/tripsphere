@@ -3,13 +3,15 @@ import { MONTHS, addDays, hm, inr, range, todayIST } from "@/lib/format";
 import { km } from "@/lib/geo";
 import { scoreHotel } from "@/lib/hotels";
 import { SPEND } from "@/lib/budget";
+import { readEdit, type Edit } from "@/lib/edit";
+import { photosOf, type PlacePhoto } from "@/lib/photo";
 import type { Destination, Inputs, Plan, Tag } from "@/lib/types";
 import { destinations, getDestination, searchPlaces } from "../destinations";
 import { centreOf, transportFor } from "../plan";
 import { weatherFor } from "../providers/weather";
 
-export type Action = { type: "plan"; label: string; inputs: Inputs } | { type: "replan-day"; label: string; index: number; interests: Tag[] };
-export interface Reply { text: string; actions: Action[]; sources: { label: string; url: string }[]; engine: "claude" | "rules" }
+export type Action = { type: "plan"; label: string; inputs: Inputs } | { type: "replan-day"; label: string; index: number; interests: Tag[]; compact?: boolean } | { type: "edit"; label: string; edit: Edit };
+export interface Reply { text: string; actions: Action[]; sources: { label: string; url: string }[]; engine: "claude" | "rules"; photos?: PlacePhoto[] }
 export interface Turn { role: "user" | "assistant"; content: string }
 export interface AiContext { plan: Plan | null; homeCity?: string }
 /** Swap language models by implementing this and choosing it in ai/index.ts. */
@@ -33,8 +35,16 @@ export async function planAction(r: PlanRequest): Promise<Extract<Action, { type
     inputs: { origin, destination: dest.slug, start: r.start && r.start >= todayIST() ? r.start : addDays(todayIST(), 21), days, adults, children: r.children ?? 0, rooms: Math.ceil(adults / 2), budget: r.budgetPerPerson, style: r.style ?? (r.budgetPerPerson && r.budgetPerPerson / days < 7000 ? "budget" : "balanced"), interests: r.interests ?? [], pace: "balanced", food: r.food ?? "any", arriveAt: 720, leaveAt: 1020 },
   };
 }
+/** Changes to the open trip described in the traveller's own words, as buttons. Null when the text asks for none. */
+export async function editReply(text: string, plan: Plan): Promise<Pick<Reply, "text" | "actions" | "photos"> | null> {
+  const d = await need(plan.destination.slug), p = readEdit(text, plan, d, plan.hotel ?? centreOf(d));
+  return p && {
+    text: [p.lines.length && `Here's what I'll change:\n\n${p.lines.map((l) => `• ${l}`).join("\n")}`, ...p.notes].filter(Boolean).join("\n\n"),
+    actions: p.options.map((o) => ({ type: "edit", label: o.label, edit: o.edit })), photos: photosOf(p.places),
+  };
+}
 export const overview = (d: Destination) => ({
-  name: d.name, state: d.state, about: d.about, source: d.url, bestMonths: d.bestMonths.map((m) => MONTHS[m - 1]), idealDays: d.idealDays, seasons: d.seasons, dishes: d.dishes, gettingAround: d.gettingAround,
+  name: d.name, state: d.state, about: d.about, source: d.url, bestMonths: d.bestMonths.map((m) => MONTHS[m - 1]), idealDays: d.idealDays, seasons: d.seasons, dishes: d.dishes, famousFor: d.famous, gettingAround: d.gettingAround,
   sights: d.attractions.map((a) => ({ name: a.name, tags: a.tags, typicalMinutes: a.mins, hours: a.hours ?? "not verified" })),
 });
 export async function transportSummary(origin: string, destination: string, date?: string) {

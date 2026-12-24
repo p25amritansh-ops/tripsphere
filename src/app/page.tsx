@@ -9,7 +9,7 @@ import { destinations } from "@/server/destinations";
 export const revalidate = 3600; // the season board follows the current month
 
 export default function Home() {
-  const stops: Stop[] = destinations.map((d) => ({ slug: d.slug, name: d.name, hindi: d.hindi, local: d.local, state: d.state, tagline: d.tagline, elevation: d.elevation, image: d.image, bestMonths: d.bestMonths, monsoon: d.monsoon, idealDays: d.idealDays, top: d.attractions.slice(0, 3).map((a) => a.name) }));
+  const stops: Stop[] = destinations.map((d) => ({ slug: d.slug, name: d.name, hindi: d.hindi, local: d.local, state: d.state, tagline: d.tagline, elevation: d.elevation, image: d.image, bestMonths: d.bestMonths, monsoon: d.monsoon, idealDays: d.idealDays, top: d.attractions.slice(0, 3).map((a) => a.name), greeting: d.greeting })), featured = stops.slice(0, 10);
   const scene = (slug: string, name: string) => destinations.find((d) => d.slug === slug)?.attractions.find((a) => a.name === name)?.image;
   const moods: [Tag, string, ReturnType<typeof scene>, string][] = [
     ["beach", "Beaches", scene("goa", "Palolem Beach"), "sm:col-span-2 sm:row-span-2"], ["historical", "Forts and palaces", scene("jaipur", "Amber Fort"), "sm:col-span-2"], ["adventure", "Mountains and adventure", scene("manali", "Solang Valley"), ""], ["religious", "Temples and ghats", scene("varanasi", "Dashashwamedh Ghat"), ""],
@@ -23,12 +23,12 @@ export default function Home() {
             <p className="mt-4 max-w-lg text-xl text-white/95">Compare train, flight and road. Get a day-by-day itinerary that fits the map, the weather and your budget.</p>
             <div className="mt-6 rounded-2xl bg-white p-5 text-ink shadow-2xl sm:p-6"><PlanForm compact /></div>
           </div>
-          <div className="order-1 lg:order-2"><CoachWindow stops={stops} /></div>
+          <div className="order-1 lg:order-2"><CoachWindow stops={featured} /></div>
         </div>
       </section>
       <Recent />
-      <section className="wrap py-20" aria-labelledby="season"><h2 id="season" className="text-4xl lg:text-5xl">Where to go, by month</h2><p className="mt-3 mb-7 max-w-2xl text-lg text-soft">Off peak often means lower prices and fewer people. Monsoon means checking roads and sea conditions first.</p><SeasonBoard stops={stops} month={+todayIST().slice(5, 7)} /></section>
-      <TheLine stops={stops} />
+      <section className="wrap py-20" aria-labelledby="season"><h2 id="season" className="text-4xl lg:text-5xl">Where to go, by month</h2><p className="mt-3 mb-7 max-w-2xl text-lg text-soft">Off peak often means lower prices and fewer people. Monsoon means checking roads and sea conditions first.</p><SeasonBoard stops={stops.map((s) => ({ ...s, image: undefined }))} month={+todayIST().slice(5, 7)} /></section>
+      <TheLine stops={featured} />
       <section className="wrap py-20" aria-labelledby="mood"><h2 id="mood" className="mb-7 text-4xl lg:text-5xl">Start with what you like</h2>
         <ul className="grid auto-rows-[13rem] gap-4 sm:grid-cols-4">{moods.map(([tag, label, image, span]) => <li key={tag} className={span}><Link href={`/explore?tag=${tag}`} className="group relative block size-full overflow-hidden rounded-xl"><Photo image={image} alt="" className="size-full transition-transform duration-700 group-hover:scale-105" /><span className="absolute top-4 left-4 rounded-sm border-2 border-ink bg-board px-3 py-1 text-lg font-bold">{label}</span></Link></li>)}</ul>
       </section>

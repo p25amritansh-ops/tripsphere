@@ -5,7 +5,7 @@ Status: **Done** works and was checked. **Partial** works with a stated gap. **N
 | Area | Requirement | Status |
 | --- | --- | --- |
 | Home | Search, planning form, destinations, season guide, experiences, recently viewed, assistant | Done |
-| Destination | Overview, sights, food, stays, local transport, season advice, weather | Done for 10 destinations. Other Indian cities are assembled live from Wikipedia and OpenStreetMap, with less detail |
+| Destination | Overview, sights, food, stays, local transport, season advice, weather | Done for about 100 destinations, covering every state and union territory. Other Indian cities are assembled live from Wikipedia and OpenStreetMap, with less detail |
 | Destination | Filters: free, family, adventure, romantic, historical, religious, nature, food and shopping | Done |
 | Destination | Entry fees, opening hours, accessibility | Partial. Shown only where OpenStreetMap has them |
 | Destination | Restaurant and sight ratings | Not built. No free licensed source |

@@ -9,7 +9,7 @@ const COLOUR = { sight: "bg-board text-ink", food: "bg-stop text-white", stay: "
 
 export function TripMap({ pins, line, selected, onSelect, className }: { pins: Pin[]; line?: [number, number][] | null; selected?: string | null; onSelect?: (id: string) => void; className?: string }) {
   const box = useRef<HTMLDivElement>(null), map = useRef<M | null>(null), markers = useRef(new Map<string, Marker>()), pick = useRef(onSelect);
-  const [ready, setReady] = useState(false), [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false), [failed, setFailed] = useState(false), [late, setLate] = useState(false);
   useEffect(() => { pick.current = onSelect; });
 
   useEffect(() => {
@@ -29,6 +29,8 @@ export function TripMap({ pins, line, selected, onSelect, className }: { pins: P
     const kept = markers.current;
     return () => { dead = true; map.current?.remove(); map.current = null; kept.clear(); setReady(false); };
   }, []);
+
+  useEffect(() => { if (ready) return; const t = setTimeout(() => setLate(true), 8000); return () => clearTimeout(t); }, [ready]);
 
   const key = pins.map((p) => `${p.id}:${p.n ?? ""}`).join();
   useEffect(() => {
@@ -71,6 +73,35 @@ export function TripMap({ pins, line, selected, onSelect, className }: { pins: P
     return () => cancelAnimationFrame(frame);
   }, [line, ready]);
 
-  if (failed) return <div className={clsx("grid place-items-center rounded-xl bg-mist p-6 text-center", className)}>The map could not load in this browser. Every place still has a link to its location.</div>;
-  return <div ref={box} role="region" aria-label="Map" className={clsx("overflow-hidden rounded-xl bg-mist", className)} />;
+  // The sketch needs nothing from the network, so there is always a map to read while the real one loads, or instead of it.
+  const sketch = failed || !ready;
+  return (
+    <div className={clsx("relative overflow-hidden rounded-xl bg-mist", className)}>
+      {!failed && <div ref={box} role="region" aria-label="Map" aria-hidden={sketch} className={clsx("size-full transition-opacity duration-500", sketch && "opacity-0")} />}
+      {sketch && <div role="region" aria-label="Simple map" className="absolute inset-0"><Sketch pins={pins} line={line} selected={selected} onSelect={onSelect} />{(failed || late) && <p className="small absolute inset-x-0 bottom-0 bg-white/90 px-3 py-1.5">{failed ? "Simple map. The street map can't run in this browser." : "Simple map. The street map is still loading."}</p>}</div>}
+    </div>
+  );
+}
+
+const FILL = { sight: "#ffcb0f", food: "#c8321f", stay: "#24409a" };
+/** Stops and route drawn to scale with north at the top, with no tiles, scripts or WebGL. */
+function Sketch({ pins, line, selected, onSelect }: { pins: Pin[]; line?: [number, number][] | null; selected?: string | null; onSelect?: (id: string) => void }) {
+  if (!pins.length) return null;
+  const squash = Math.cos((pins[0].lat * Math.PI) / 180), flat = (lon: number, lat: number) => [lon * squash, -lat] as const;
+  const at = pins.map((p) => flat(p.lon, p.lat)), xs = at.map((p) => p[0]), ys = at.map((p) => p[1]), left = Math.min(...xs), top = Math.min(...ys), span = Math.max(Math.max(...xs) - left, Math.max(...ys) - top, 0.01);
+  const midX = (left + Math.max(...xs)) / 2, midY = (top + Math.max(...ys)) / 2, put = ([x, y]: readonly [number, number]) => [50 + ((x - midX) / span) * 74, 46 + ((y - midY) / span) * 74];
+  const spots = at.map(put), route = (line && line.length > 1 ? line : pins.filter((p) => p.n).map((p) => [p.lon, p.lat] as [number, number])).map(([lon, lat]) => put(flat(lon, lat)).map((v) => v.toFixed(2)).join()).join(" ");
+  const wide = (span * 111) / 74, scale = [0.5, 1, 2, 5, 10, 20, 50, 100].findLast((k) => k / wide <= 30) ?? 0.5, r = pins.some((p) => p.n) ? 3.6 : 2;
+  return (
+    <svg viewBox="0 0 100 100" className="size-full bg-[#eef1f6]">
+      <defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#dbe1ec" strokeWidth="0.3" /></pattern></defs><rect x="-100" y="-100" width="300" height="300" fill="url(#grid)" />
+      <polyline points={route} fill="none" stroke="#14161c" strokeWidth="1.4" strokeLinejoin="round" /><polyline points={route} fill="none" stroke="#ffcb0f" strokeWidth="0.7" strokeLinejoin="round" />
+      {pins.map((p, i) => ({ p, spot: spots[i] })).sort((a, b) => Number(a.p.id === selected) - Number(b.p.id === selected)).map(({ p, spot: [x, y] }) => { const on = p.id === selected, pick = () => onSelect?.(p.id); return (
+        <g key={p.id} role="button" tabIndex={0} aria-label={p.label} aria-pressed={on} className="cursor-pointer" onClick={pick} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } }}>
+          <title>{p.label}</title><circle cx={x} cy={y} r={on ? r * 1.35 : r} fill={FILL[p.kind]} stroke="#14161c" strokeWidth="0.5" />{p.n && <text x={x} y={y} dy="0.36em" textAnchor="middle" fontSize="3.8" fontWeight="700" fill={p.kind === "sight" ? "#14161c" : "#fff"}>{p.n}</text>}
+          {on && <text x={Math.min(80, Math.max(20, x))} y={y > 15 ? y - r * 1.9 : y + r * 2.8} textAnchor="middle" fontSize="4" fontWeight="600" fill="#14161c" stroke="#fff" strokeWidth="1" paintOrder="stroke">{p.label.slice(0, 40)}</text>}
+        </g>); })}
+      <path d={`M4 5v1.5h${scale / wide}v-1.5`} fill="none" stroke="#14161c" strokeWidth="0.5" /><text x="4" y="11" fontSize="3.4" fill="#14161c">{scale} km</text>
+    </svg>
+  );
 }

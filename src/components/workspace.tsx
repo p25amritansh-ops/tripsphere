@@ -1,11 +1,12 @@
 "use client";
 import { ArrowRight, Printer } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { budget } from "@/lib/budget";
+import { budget, SPEND } from "@/lib/budget";
 import { call, openPlan, useApi } from "@/lib/client";
 import { clsx } from "@/lib/clsx";
 import { addDays, clock, day, inr } from "@/lib/format";
 import { retime } from "@/lib/planner";
+import { nightlyOf } from "@/lib/hotels";
 import { recommend } from "@/lib/transport";
 import type { Hotel, Place, Plan, Style } from "@/lib/types";
 import { BudgetTable, STYLE_NAME } from "./budget-table";
@@ -31,7 +32,13 @@ export function Workspace({ plan, onChange, readOnly, actions, bookings, title }
   const setStyle = (style: Style) => { const inputs = { ...i, style }; onChange({ ...plan, inputs, overrides: {}, transportId: recommend(plan.transport.filter((o) => o.kind !== "test"), inputs)?.id ?? plan.transportId }); };
   const setHotel = (hotel: Hotel) => {
     const at = { lat: hotel.lat, lon: hotel.lon };
-    onChange({ ...plan, hotel, days: plan.days.map((d) => ({ ...d, items: retime(d.items.map((x) => (x.kind === "arrive" || x.kind === "depart" ? { ...x, ...at } : x)), d.date, at, d.items[0]?.start ?? 480) })) });
+    const overrides = { ...plan.overrides }; delete overrides.stay; // an amount typed for the old stay doesn't belong to the new one
+    onChange({ ...plan, hotel, overrides, days: plan.days.map((d) => ({ ...d, items: retime(d.items.map((x) => (x.kind === "arrive" || x.kind === "depart" ? { ...x, ...at } : x)), d.date, at, d.items[0]?.start ?? 480) })) });
+  };
+  const setRate = (rate: number | null) => {
+    if (!plan.hotel) return;
+    const overrides = { ...plan.overrides }; delete overrides.stay;
+    onChange({ ...plan, overrides, hotel: { ...plan.hotel, pricePerNight: rate ?? undefined, priceSource: rate ? "the rate you entered" : undefined, priceKind: undefined, fetchedAt: undefined } });
   };
   const leave = chosen ? Math.floor((i.arriveAt - chosen.mins) / 15) * 15 : null, leaveBy = leave == null ? "" : `Leave ${i.origin.name} by about ${clock(leave)}, ${day(addDays(i.start, Math.floor(leave / 1440)))}`;
   const tabs = bookings ? [...TABS, ["bookings", "Bookings"] as const] : TABS;
@@ -55,12 +62,27 @@ export function Workspace({ plan, onChange, readOnly, actions, bookings, title }
         <div role="tabpanel" id="trip-panel" aria-labelledby={`t-${tab}`}>
           {tab === "itinerary" && <Itinerary plan={plan} onChange={onChange} places={info?.attractions ?? []} onRebuild={rebuild} readOnly={readOnly} />}
           {tab === "travel" && <TransportList options={plan.transport} people={people} chosen={plan.transportId} onChoose={readOnly ? undefined : (transportId) => onChange({ ...plan, transportId })} />}
-          {tab === "stay" && (!nights ? <Notice>This is a one-day trip, so you don&apos;t need a hotel.</Notice> : stay.error ? <Notice kind="error">{stay.error.message} <button className="underline" onClick={stay.reload}>Try again</button></Notice> : stay.data ? <HotelList data={stay.data} start={i.start} nights={nights} adults={i.adults} rooms={i.rooms} style={i.style} chosen={plan.hotel?.id} onChoose={readOnly ? undefined : setHotel} /> : <div className="grid gap-4 md:grid-cols-3">{[0, 1, 2, 3, 4, 5].map((x) => <Skeleton key={x} className="h-56" />)}</div>)}
+          {tab === "stay" && (!nights ? <Notice>This is a one-day trip, so you don&apos;t need a hotel.</Notice> : stay.error ? <Notice kind="error">{stay.error.message} <button className="underline" onClick={stay.reload}>Try again</button></Notice> : stay.data ? <>{plan.hotel && <BaseRate key={`${plan.hotel.id}${plan.hotel.pricePerNight}`} plan={plan} onRate={readOnly ? undefined : setRate} />}<HotelList data={stay.data} start={i.start} nights={nights} adults={i.adults} rooms={i.rooms} style={i.style} chosen={plan.hotel?.id} onChoose={readOnly ? undefined : setHotel} /></> : <div className="grid gap-4 md:grid-cols-3">{[0, 1, 2, 3, 4, 5].map((x) => <Skeleton key={x} className="h-56" />)}</div>)}
           {tab === "budget" && <BudgetTable plan={plan} onChange={onChange} onStyle={setStyle} readOnly={readOnly} />}
           {tab === "bookings" && bookings}
         </div>
         {tab !== "budget" && tab !== "bookings" && <button type="button" className="btn-text no-print mt-8" onClick={() => { setTab(tabs[tabs.findIndex(([k]) => k === tab) + 1][0]); scrollTo({ top: 0 }); }}>Next: {tabs[tabs.findIndex(([k]) => k === tab) + 1][1]}<ArrowRight aria-hidden className="size-4" /></button>}
       </div>
     </>
+  );
+}
+
+/** The chosen stay, what the budget assumes it costs, and a place to type the real rate. */
+function BaseRate({ plan, onRate }: { plan: Plan; onRate?: (rate: number | null) => void }) {
+  const h = plan.hotel!, i = plan.inputs, room = nightlyOf(h), b = budget(plan), over = i.budget ? b.perPerson - i.budget : 0, own = h.priceSource === "the rate you entered";
+  return (
+    <section aria-label="Your base" className="mb-6 rounded-xl border-2 border-ink bg-[#fff8dc] p-4 sm:flex sm:items-end sm:justify-between sm:gap-6">
+      <div className="min-w-0"><p className="small">Your base</p><h3 className="text-xl break-words">{h.name}</h3>
+        <p className="mt-1">Your budget uses <b className="num">{inr(room?.rate ?? SPEND[i.style].room)}</b> a room a night, {room?.basis ?? "our guess, because we don't know this stay's class"}.</p>
+        {over > 0 && <p role="status" className="mt-1 font-medium text-stop">The trip is now {inr(over)} per person over your {inr(i.budget!)} limit.</p>}</div>
+      {onRate && <form className="mt-3 flex shrink-0 items-end gap-2 sm:mt-0" onSubmit={(e) => { e.preventDefault(); const n = Math.round(+new FormData(e.currentTarget).get("rate")!); if (n >= 100 && n <= 200_000) onRate(n); }}>
+        <label><span className="label">Real rate a night, ₹</span><input name="rate" type="number" inputMode="numeric" min={100} max={200000} required className="field w-36" placeholder="From a booking site" defaultValue={own ? h.pricePerNight : ""} /></label><button className="btn btn-coach">Use</button>{own && <button type="button" className="btn-text min-h-11" onClick={() => onRate(null)}>Clear</button>}
+      </form>}
+    </section>
   );
 }

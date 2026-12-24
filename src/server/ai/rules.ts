@@ -1,10 +1,13 @@
 import { CURATED, ORIGINS } from "@/data/curated";
 import { MONTHS, todayIST } from "@/lib/format";
 import { parseRequest } from "@/lib/nlu";
-import { climate, need, planAction, restaurants, stays, suggestions, transportSummary, type Action, type AiProvider, type Reply } from "./tools";
+import type { Tag } from "@/lib/types";
+import { ALIAS } from "../destinations";
+import { photosOf } from "@/lib/photo";
+import { climate, editReply, need, planAction, restaurants, stays, suggestions, transportSummary, type Action, type AiProvider, type Reply } from "./tools";
 
 const PLACES = new Map<string, string>([
-  ...CURATED.map((c) => [c.slug, c.slug] as [string, string]), ["vizag", "visakhapatnam"], ["bombay", "mumbai"], ["srinagar", "kashmir"], ["kochi", "kerala"], ["munnar", "kerala"], ["banaras", "varanasi"], ["kashi", "varanasi"],
+  ...CURATED.map((c) => [c.slug, c.slug] as [string, string]), ...Object.entries(ALIAS),
 ]);
 const nextDate = (month?: number) => { const t = todayIST(); if (!month) return undefined; const y = +t.slice(0, 4) + (month < +t.slice(5, 7) ? 1 : 0), d = `${y}-${String(month).padStart(2, "0")}-15`; return d >= t ? d : `${y + 1}${d.slice(4)}`; };
 const OSM = { label: "OpenStreetMap", url: "https://www.openstreetmap.org/copyright" }, METEO = { label: "Open-Meteo", url: "https://open-meteo.com/" };
@@ -21,11 +24,13 @@ export const rules: AiProvider = {
     const askOrigin = () => say("Which city are you starting from?");
     const month = p.month ?? +todayIST().slice(5, 7);
 
+    if (plan && !(p.intent === "replan-day" && p.compact)) { const e = await editReply(text, plan); if (e) return { ...e, sources: [], engine: "rules" }; }
+
     switch (p.intent) {
       case "replan-day": {
         if (!plan) return say("Build or open a trip first, then I can change a day in it.");
         if (p.dayIndex! < 0 || p.dayIndex! >= plan.days.length) return say(`This trip has ${plan.days.length} day${plan.days.length === 1 ? "" : "s"}. Which one should I change?`);
-        return say(`I can rebuild day ${p.dayIndex! + 1}${p.interests.length ? ` around ${p.interests.join(" and ")}` : ""}. Your other days stay as they are.`, [{ type: "replan-day", label: `Rebuild day ${p.dayIndex! + 1}`, index: p.dayIndex!, interests: p.interests }]);
+        return say(`I can rebuild day ${p.dayIndex! + 1}${p.compact ? " with stops close together, so you drive less" : p.interests.length ? ` around ${p.interests.join(" and ")}` : ""}. Your other days stay as they are.`, [{ type: "replan-day", label: `Rebuild day ${p.dayIndex! + 1}`, index: p.dayIndex!, interests: p.interests, compact: p.compact }]);
       }
       case "plan": {
         if (!origin) return askOrigin();
@@ -66,11 +71,14 @@ export const rules: AiProvider = {
       }
       case "suggest": {
         const s = suggestions(month, p.interests);
-        return say(`${p.interests.length ? `For a ${p.interests.join(", ")} trip in ${MONTHS[month - 1]}` : `For ${MONTHS[month - 1]}`}, look at:\n\n${s.map((d) => `• ${d.name}: ${d.tagline}. Allow ${p.days ?? d.idealDays[0]} days.`).join("\n")}\n\nTell me which one and where you start, for example “plan ${s[0].name} from ${origin ?? ORIGINS[0].name}”.`);
+        return { ...say(`${p.interests.length ? `For a ${p.interests.join(", ")} trip in ${MONTHS[month - 1]}` : `For ${MONTHS[month - 1]}`}, look at:\n\n${s.map((d) => `• ${d.name}: ${d.tagline}. Allow ${p.days ?? d.idealDays[0]} days.`).join("\n")}\n\nTell me which one and where you start, for example “plan ${s[0].name} from ${origin ?? ORIGINS[0].name}”.`), photos: photosOf(s) };
       }
       case "destination": {
-        const d = await need(dest!);
-        return say(`${d.about}\n\n${d.attractions.length ? `Start with ${d.attractions.slice(0, 4).map((a) => a.name).join(", ")}.` : ""}${d.seasons ? ` Allow ${d.idealDays[0]} to ${d.idealDays[1]} days.` : ""}`, [], [{ label: "Wikipedia", url: d.url }]);
+        const d = await need(dest!), like: Tag[] = p.interests.filter((t) => t !== "food"), match = d.attractions.filter((a) => a.tags.some((t) => like.includes(t)));
+        const list = like.length && match.length ? match : d.attractions, asksPlaces = /place|see|visit|sight|attraction|famous|explore|things to do|spots?/i.test(text) || (like.length > 0 && match.length > 0);
+        const top = list.slice(0, 6), first = (s?: string) => s?.match(/^.{20,150}?[.!?](?=\s|$)/)?.[0] ?? "";
+        const intro = asksPlaces ? `${like.length && match.length ? `For ${like.join(" and ")} in` : "Places to visit in"} ${d.name}:\n\n${top.map((a) => `• ${a.name}${first(a.about) ? `: ${first(a.about)}` : ""}`).join("\n")}` : `${d.about}\n\n${top.length ? `Start with ${top.slice(0, 4).map((a) => a.name).join(", ")}.` : ""}`;
+        return { ...say(`${intro}${d.seasons ? `\n\nAllow ${d.idealDays[0]} to ${d.idealDays[1]} days.` : ""}`, [], [{ label: "Wikipedia", url: d.url }]), photos: photosOf(top) };
       }
       default:
         return say("I can plan trips, compare ways to travel, check weather and find places to stay or eat. Try “Plan a three-day trip to Goa from Nagpur under ₹20,000”.");

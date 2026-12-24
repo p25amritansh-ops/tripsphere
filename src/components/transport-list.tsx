@@ -17,7 +17,7 @@ export function TransportList({ options, people, chosen, onChoose }: { options: 
   const [sort, setSort] = useState<"cost" | "time">("cost"), [direct, setDirect] = useState(false), [ac, setAc] = useState(false), [airline, setAirline] = useState("");
   if (!options.length) return <Empty title="No long-distance travel needed">These places are close enough for a local cab, bus or auto-rickshaw.</Empty>;
   const airlines = [...new Set(options.flatMap((o) => o.flight?.airline ?? []))], longest = Math.max(...options.map((o) => o.mins));
-  const real = options.filter((o) => o.kind !== "test"), least = (f: (o: TransportOption) => number) => [...real].sort((a, b) => f(a) - f(b))[0]?.id, cheapest = least((o) => groupCost(o, people)), fastest = least((o) => o.mins);
+  const real = options.filter((o) => o.kind !== "test"), least = (f: (o: TransportOption) => number) => [...real].sort((a, b) => f(a) - f(b))[0]?.id, cheapest = least((o) => groupCost(o, people)), fastest = least((o) => o.mins), quickTrain = least((o) => (o.mode === "train" ? o.mins : Infinity));
   const shown = options.filter((o) => (!direct || !o.flight || !o.flight.stops) && (!ac || o.id !== "train-SL") && (!airline || !o.flight || o.flight.airline === airline)).sort((a, b) => (sort === "cost" ? groupCost(a, people) - groupCost(b, people) : a.mins - b.mins));
   return (
     <div>
@@ -41,7 +41,7 @@ export function TransportList({ options, people, chosen, onChoose }: { options: 
                       <div className="flex items-start gap-3"><Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-coach" /><div className="min-w-0 flex-1"><h4 className="font-semibold">{o.title}</h4>{o.flight && <p className="small num">{time(o.flight.depart)} to {time(o.flight.arrive)}</p>}</div><Lamp kind={o.kind} /></div>
                       <div className="mt-2 flex items-end justify-between gap-3"><p className="num text-xl leading-tight font-bold">{range(o.low, o.high)}<span className="block text-[0.9rem] font-normal text-soft">{o.unit === "person" ? "per person" : "per vehicle"}, one way</span></p><p className="num text-right font-semibold">{hm(o.mins)}{!!o.km && <span className="block text-[0.9rem] font-normal text-soft">{o.km.toLocaleString("en-IN")} km</span>}</p></div>
                       <div aria-hidden className="mt-2 h-1.5 rounded-full bg-mist"><motion.div className="h-full rounded-full bg-coach" initial={{ width: 0 }} whileInView={{ width: `${(o.mins / longest) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.22, 0.8, 0.24, 1] }} /></div>
-                      {o.kind !== "test" && (o.id === cheapest || o.id === fastest) && <p className="mt-2 text-[0.95rem] font-semibold text-go">{o.id === cheapest ? "Lowest cost for your group" : "Shortest travel time"}</p>}
+                      {o.kind !== "test" && (o.id === cheapest || o.id === fastest || (o.id === quickTrain && o.id.startsWith("vande"))) && <p className="mt-2 text-[0.95rem] font-semibold text-go">{o.id === cheapest ? "Lowest cost for your group" : o.id === fastest ? "Shortest travel time" : "Fastest train"}</p>}
                       <p className="small mt-2">{o.detail}{o.flight?.baggage && ` ${o.flight.baggage}.`}{o.flight?.refundable != null && (o.flight.refundable ? " Refunds allowed, conditions apply." : " Non-refundable.")}</p>
                       <p className="small mt-1">Source: {o.source}{o.fetchedAt && `, ${stamp(o.fetchedAt)}`}</p>
                       <div className="mt-2 flex flex-wrap items-center gap-x-1">

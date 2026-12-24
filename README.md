@@ -24,6 +24,7 @@ To add real providers, copy `.env.example` to `.env.local` and fill in what you 
 | `npm run db:generate` | Create a migration after changing `src/server/schema.ts` |
 | `npm run db:migrate` | Apply migrations to `DATABASE_URL` |
 | `npm run data:refresh goa` | Fetch a destination's sights, restaurants and stays again |
+| `npm run data:trains` | Fetch the Vande Bharat routes and running days again |
 
 ## How the app labels information
 

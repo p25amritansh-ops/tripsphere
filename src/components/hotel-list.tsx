@@ -6,7 +6,8 @@ import { SPEND } from "@/lib/budget";
 import { clsx } from "@/lib/clsx";
 import { addDays, inr, stamp } from "@/lib/format";
 import { km, type LatLon } from "@/lib/geo";
-import { scoreHotel } from "@/lib/hotels";
+import { nightlyOf, scoreHotel } from "@/lib/hotels";
+import { phoneOf } from "@/lib/phone";
 import type { Hotel, Style } from "@/lib/types";
 import { SaveButton } from "./save-button";
 import { TripMap } from "./map";
@@ -23,16 +24,23 @@ export function HotelList({ data, start, nights, adults, rooms, style, chosen, o
   const shown = ranked.filter((r) => (kind === "all" || r.h.kind === kind) && (!max || !r.h.pricePerNight || r.h.pricePerNight <= +max)).sort((a, b) => (sort === "near" ? a.away - b.away : sort === "price" ? (a.h.pricePerNight ?? 1e9) - (b.h.pricePerNight ?? 1e9) : b.score - a.score));
   const picks = compare.flatMap((id) => ranked.find((r) => r.h.id === id) ?? []), place = data.destination.name, end = addDays(start, Math.max(1, nights));
   const sites = [
-    { label: "Booking.com", url: `https://www.booking.com/searchresults.html?${new URLSearchParams({ ss: place, checkin: start, checkout: end, group_adults: String(adults), no_rooms: String(rooms) })}` },
-    { label: "Google Hotels", url: `https://www.google.com/travel/search?q=${encodeURIComponent(`hotels in ${place}`)}` },
-    { label: "Airbnb", url: `https://www.airbnb.co.in/s/${encodeURIComponent(place)}/homes?${new URLSearchParams({ checkin: start, checkout: end, adults: String(adults) })}` },
+    { label: "Google Hotels", hint: "Compares prices from many sites", url: `https://www.google.com/travel/search?q=${encodeURIComponent(`hotels in ${place}, India`)}` },
+    { label: "Booking.com", hint: "Your dates are filled in", url: `https://www.booking.com/searchresults.html?${new URLSearchParams({ ss: place, checkin: start, checkout: end, group_adults: String(adults), no_rooms: String(rooms) })}` },
+    { label: "Airbnb", hint: "Homes, with your dates filled in", url: `https://www.airbnb.co.in/s/${encodeURIComponent(place)}/homes?${new URLSearchParams({ checkin: start, checkout: end, adults: String(adults) })}` },
+    { label: "Google Maps", hint: "Hotels on a map, with reviews", url: `https://www.google.com/maps/search/${encodeURIComponent(`hotels in ${place}, India`)}` },
+    { label: "MakeMyTrip", hint: "Search for the city there", url: "https://www.makemytrip.com/hotels/" },
+    { label: "Agoda", hint: "Search for the city there", url: "https://www.agoda.com/en-in/" },
   ];
   const nearest = (h: Hotel) => [...data.sights].sort((a, b) => km(h, a) - km(h, b))[0];
   const kinds = [...new Set(data.hotels.map((h) => h.kind))];
   return (
     <div className="space-y-5">
       {data.error && <Notice kind="wait">{data.error}</Notice>}
-      <Notice>{data.livePrices ? "Priced rooms come from LiteAPI. Places marked Listed are from OpenStreetMap and have no verified price." : "These places are listed in OpenStreetMap, which has no prices, availability or ratings."} Check your dates on {sites.map((s, i) => <span key={s.url}>{i > 0 && (i === 2 ? " or " : ", ")}<a className="font-medium text-coach underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></span>)}.</Notice>
+      <section aria-labelledby="book"><h3 id="book" className="text-2xl">See prices and book</h3>
+        <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">{sites.map((s) => <li key={s.url}><a className="flex h-full flex-col rounded-xl border-2 border-ink bg-white px-4 py-3 hover:bg-board" href={s.url} target="_blank" rel="noopener noreferrer"><span className="flex items-center justify-between gap-2 text-lg font-semibold">{s.label}<ExternalLink aria-hidden className="size-4 shrink-0" /></span><span className="small">{s.hint}</span></a></li>)}</ul>
+        <p className="small mt-2">These open other companies&apos; websites. TripSphere isn&apos;t paid for these links.</p>
+      </section>
+      <Notice>{data.livePrices ? "Priced rooms come from LiteAPI. Places marked Listed are from OpenStreetMap and have no verified price." : "These places are listed in OpenStreetMap, which has no prices, availability or ratings."} Use “Prices” on a stay to look it up on Google.</Notice>
       <div className="flex flex-wrap items-center gap-2">
         <select aria-label="Type of stay" className="field w-auto capitalize" value={kind} onChange={(e) => setKind(e.target.value)}><option value="all">All stays</option>{kinds.map((k) => <option key={k} value={k}>{k.replace("_", " ")}</option>)}</select>
         <select aria-label="Sort by" className="field w-auto" value={sort} onChange={(e) => setSort(e.target.value)}><option value="score">Best match</option><option value="near">Closest to sights</option>{priced && <option value="price">Lowest price</option>}</select>
@@ -58,10 +66,10 @@ export function HotelList({ data, start, nights, adults, rooms, style, chosen, o
           </motion.section>
         )}
       </AnimatePresence>
-      {!shown.length && <Empty title="No stays match">{data.hotels.length ? "Clear a filter to see more." : `OpenStreetMap lists no places to stay near ${place}. Use the booking sites above.`}</Empty>}
+      {!shown.length && <Empty title="No stays match">{data.hotels.length ? "Clear a filter to see more." : `The free map we use has no stays for ${place} right now. The booking sites above do.`}</Empty>}
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {shown.slice(0, n).map(({ h, score, away, why }) => {
-          const on = h.id === chosen, inCompare = compare.includes(h.id);
+          const on = h.id === chosen, inCompare = compare.includes(h.id), guess = nightlyOf(h), phone = phoneOf(h.phone);
           return (
             <motion.li layout="position" transition={{ duration: 0.3 }} key={h.id} onMouseEnter={() => map && setSel(h.id)} className={clsx("flex flex-col rounded-xl border p-4", on ? "border-ink bg-[#fff8dc] ring-1 ring-ink" : "border-line bg-white")}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -70,11 +78,12 @@ export function HotelList({ data, start, nights, adults, rooms, style, chosen, o
               <p className="mt-2 text-[0.98rem]">{why}</p>
               <p className="small mt-1">{away.toFixed(1)} km from the middle of the sights{nearest(h) && `. Nearest: ${nearest(h).name}`}</p>
               {h.address && <p className="small mt-1">{h.address}</p>}
-              <div className="mt-3 flex-1">{h.pricePerNight ? <p className="num text-xl font-bold">{inr(h.pricePerNight)} <span className="text-[0.9rem] font-normal text-soft">a night, {inr(h.pricePerNight * rooms * nights)} total</span><span className="mt-1 block"><Lamp kind={h.priceKind ?? "live"}>{h.priceSource}{h.fetchedAt && `, ${stamp(h.fetchedAt)}`}</Lamp></span></p> : <Lamp kind="snapshot">Listed, price not verified</Lamp>}</div>
+              <div className="mt-3 flex-1">{h.pricePerNight ? <p className="num text-xl font-bold">{inr(h.pricePerNight)} <span className="text-[0.9rem] font-normal text-soft">a night, {inr(h.pricePerNight * rooms * nights)} total</span><span className="mt-1 block"><Lamp kind={h.priceKind ?? "live"}>{h.priceSource}{h.fetchedAt && `, ${stamp(h.fetchedAt)}`}</Lamp></span></p> : <><Lamp kind="snapshot">Listed, price not verified</Lamp>{guess && <span className="small num block">We&apos;d budget about {inr(guess.rate)} a night, {guess.basis}.</span>}</>}</div>
               <div className="no-print mt-3 flex flex-wrap items-center gap-x-1">
-                <a className="btn-text" href={h.url} target="_blank" rel="noopener noreferrer">{h.id.startsWith("osm") ? "Listing" : "Find it"}<ExternalLink aria-hidden className="size-3.5" /></a>
+                <a className="btn-text" href={`https://www.google.com/travel/search?q=${encodeURIComponent(`${h.name} ${place}`)}`} target="_blank" rel="noopener noreferrer">Prices<ExternalLink aria-hidden className="size-3.5" /></a>
+                {h.id.startsWith("osm") && <a className="btn-text" href={h.url} target="_blank" rel="noopener noreferrer">Listing<ExternalLink aria-hidden className="size-3.5" /></a>}
                 {web(h.website) && <a className="btn-text" href={h.website} target="_blank" rel="noopener noreferrer">Website<ExternalLink aria-hidden className="size-3.5" /></a>}
-                {h.phone && <a className="btn-text" href={`tel:${h.phone.split(/[;,]/)[0].replace(/[^\d+]/g, "")}`}><Phone aria-hidden className="size-3.5" />Call</a>}
+                {phone && <a className="btn-text num" href={phone.href}><Phone aria-hidden className="size-3.5" />{phone.text}</a>}
                 <SaveButton place={{ key: h.id, kind: "hotel", name: h.name, destination: place, url: h.url }} />
               </div>
               <div className="no-print mt-2 flex gap-2">

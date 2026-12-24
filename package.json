@@ -12,6 +12,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
     "data:refresh": "tsx scripts/fetch-data.ts",
+    "data:trains": "tsx scripts/fetch-vande-bharat.ts",
     "predev": "node scripts/copy-map-worker.mjs",
     "prebuild": "node scripts/copy-map-worker.mjs"
   },

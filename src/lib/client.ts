@@ -6,13 +6,27 @@ import type { Plan } from "./types";
 export const authClient = createAuthClient();
 
 export class ApiError extends Error { constructor(message: string, public status: number, public fields: { path: string; message: string }[] = []) { super(message); } }
+// These only read or calculate, so asking twice is harmless. Saves and deletes are never repeated.
+const REPEATABLE = /^\/api\/(plan|transport|route-line)\b/;
 export async function call<T>(url: string, method = "GET", body?: unknown, signal?: AbortSignal): Promise<T> {
-  let r: Response;
-  try { r = await fetch(url, { method, signal, headers: body === undefined ? undefined : { "Content-Type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }); }
-  catch (e) { if (signal?.aborted) throw e; throw new ApiError("You seem to be offline. Check your connection and try again.", 0); }
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new ApiError(data.fields?.[0]?.message ?? data.error ?? "Something went wrong. Try again.", r.status, data.fields);
-  return data as T;
+  const twice = method === "GET" || REPEATABLE.test(url);
+  for (let attempt = 1; ; attempt++) {
+    const last = attempt === 2 || !twice, stop = new AbortController(), giveUp = () => stop.abort();
+    let late = false; const timer = setTimeout(() => { late = true; giveUp(); }, url === "/api/assistant" ? 60_000 : 30_000);
+    signal?.addEventListener("abort", giveUp);
+    let r: Response | null = null, data: { error?: string; fields?: ApiError["fields"] } | null = null;
+    try {
+      r = await fetch(url, { method, signal: stop.signal, headers: body === undefined ? undefined : { "Content-Type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+      data = await r.json();
+    } catch (e) {
+      if (signal?.aborted) throw e;
+      if (last && !r) throw new ApiError(!navigator.onLine ? "You seem to be offline. Check your connection and try again." : late ? `The server is taking too long${twice ? ", even after a second try" : ""}. Nothing you entered is lost. Wait a minute, then try again.` : "We couldn't reach the server. Check your connection and try again.", 0);
+    } finally { clearTimeout(timer); signal?.removeEventListener("abort", giveUp); }
+    if (r?.ok && data) return data as T;
+    if (r && (last || r.status < 500)) throw new ApiError(data?.fields?.[0]?.message ?? data?.error ?? `The server didn't finish this${twice ? ", even after a second try" : ""}. Nothing you entered is lost. Wait a minute, then try again.`, r.status, data?.fields);
+    await new Promise((f) => setTimeout(f, 700));
+    if (signal?.aborted) throw signal.reason;
+  }
 }
 /** GET with loading and error state. Pass null to wait. */
 export function useApi<T>(url: string | null) {

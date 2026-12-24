@@ -8,9 +8,10 @@ import { clsx } from "@/lib/clsx";
 import { MONTHS } from "@/lib/format";
 import type { Photo as P } from "@/lib/types";
 import { AskButton } from "./assistant";
-import { Board, Photo } from "./ui";
+import type { Greeting } from "@/data/states";
+import { Board, Photo, Welcome } from "./ui";
 
-export interface Stop { slug: string; name: string; hindi?: string; local?: string; state: string; tagline: string; elevation?: number; image?: P; bestMonths: number[]; monsoon: number[]; idealDays: [number, number]; top: string[] }
+export interface Stop { slug: string; name: string; hindi?: string; local?: string; state: string; tagline: string; elevation?: number; image?: P; bestMonths: number[]; monsoon: number[]; idealDays: [number, number]; top: string[]; greeting: Greeting }
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 // Motion's useReducedMotion differs between server and first client render, and React then keeps the server's classes.
@@ -36,7 +37,8 @@ export function CoachWindow({ stops }: { stops: Stop[] }) {
           <AnimatePresence mode="popLayout" initial={false}><motion.div key={s.slug} initial={{ rotateX: -80, opacity: 0 }} animate={{ rotateX: 0, opacity: 1 }} exit={{ rotateX: 70, opacity: 0 }} transition={{ duration: 0.5, delay: 0.35 }}><Board name={s.name} hindi={s.hindi} local={s.local} elevation={s.elevation} size="lg" /></motion.div></AnimatePresence>
         </Link>
       </div>
-      {s.image?.author && <p className="mt-4 truncate text-center text-[0.8rem] text-white/75">Photo: {s.image.author}, {s.image.license}</p>}
+      <Welcome greeting={s.greeting} name={s.name} className="mt-4 text-center text-2xl" />
+      {s.image?.author && <p className="mt-2 truncate text-center text-[0.8rem] text-white/75">Photo: {s.image.author}, {s.image.license}</p>}
     </div>
   );
 }
@@ -83,21 +85,22 @@ function Train({ className }: { className?: string }) {
 const flaps = (t: string, d: number) => [...t].map((c, i) => <span key={i} className="flap" style={{ animationDelay: `${d + i * 22}ms` }}>{c === " " ? "\u00a0" : c}</span>);
 /** Departure board: what is in season in a chosen month. */
 export function SeasonBoard({ stops, month: now }: { stops: Stop[]; month: number }) {
-  const [month, setMonth] = useState(now), [live, setLive] = useState(false);
+  const [month, setMonth] = useState(now), [live, setLive] = useState(false), [all, setAll] = useState(false);
   const rows = stops.map((s) => ({ s, state: s.bestMonths.includes(month) ? 0 : s.monsoon.includes(month) ? 2 : 1 })).sort((a, b) => a.state - b.state);
   const STATE = [["In season", "bg-[#3ddc84]"], ["Off peak", "bg-[#f0920a]"], ["Monsoon", "bg-[#ff6b5a]"]];
   return (
     <motion.div onViewportEnter={() => setLive(true)} viewport={{ once: true, margin: "-15%" }} className="on-dark overflow-hidden rounded-xl border-4 border-[#2a2e38] bg-ink text-white">
       <div className="flex gap-1 overflow-x-auto border-b border-white/15 p-2" role="group" aria-label="Month">{MONTHS.map((m, i) => <button key={m} type="button" aria-pressed={month === i + 1} onClick={() => setMonth(i + 1)} className="min-h-10 shrink-0 flex-1 rounded-md px-3 font-semibold text-white/80 hover:bg-white/10 aria-pressed:bg-board aria-pressed:text-ink">{m}</button>)}</div>
       <table className="w-full text-left"><thead className="text-[0.9rem] text-white/75"><tr><th scope="col" className="px-4 pt-3 font-medium sm:px-6">Destination</th><th scope="col" className="hidden pt-3 font-medium md:table-cell">Known for</th><th scope="col" className="hidden pt-3 font-medium sm:table-cell">Days</th><th scope="col" className="px-4 pt-3 font-medium sm:px-6">Season</th></tr></thead>
-        <tbody>{rows.map(({ s, state }, r) => (
+        <tbody>{rows.slice(0, all ? undefined : 12).map(({ s, state }, r) => (
           <tr key={`${month}-${s.slug}`} className="border-b border-white/10 last:border-0">
-            <th scope="row" className="px-4 py-2.5 sm:px-6"><Link href={`/destinations/${s.slug}`} className="text-xl font-bold text-board uppercase [font-stretch:85%] hover:underline sm:text-2xl"><span className="sr-only">{s.name}</span><span aria-hidden>{live ? flaps(s.name, r * 60) : s.name}</span></Link></th>
+            <th scope="row" className="px-4 py-2.5 sm:px-6"><Link href={`/destinations/${s.slug}`} className="text-xl font-bold text-board uppercase [font-stretch:85%] hover:underline sm:text-2xl"><span className="sr-only">{s.name}</span><span aria-hidden>{live && r < 12 ? flaps(s.name, r * 60) : s.name}</span></Link></th>
             <td className="hidden md:table-cell">{s.top.slice(0, 2).join(", ")}</td><td className="num hidden sm:table-cell">{s.idealDays.join("–")}</td>
             <td className="px-4 whitespace-nowrap sm:px-6"><span className="inline-flex items-center gap-2 font-semibold"><span aria-hidden className={clsx("size-3 rounded-full", STATE[state][1])} />{STATE[state][0]}</span></td>
           </tr>
         ))}</tbody>
       </table>
+      {!all && rows.length > 12 && <button type="button" className="w-full border-t border-white/15 py-3 font-semibold text-board hover:bg-white/10" onClick={() => setAll(true)}>Show all {rows.length} destinations</button>}
     </motion.div>
   );
 }
