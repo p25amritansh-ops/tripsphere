@@ -28,7 +28,7 @@ export function PlaceInput({ label, value, onPick, placeholder, invalid }: { lab
         onKeyDown={(e) => {
           if (!open || !list.length) return;
           if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); setAt((at + (e.key === "ArrowDown" ? 1 : list.length - 1)) % list.length); }
-          else if (e.key === "Enter") { e.preventDefault(); choose(list[at]); } else if (e.key === "Escape") setOpen(false);
+          else if (e.key === "Enter") { e.preventDefault(); choose(list[at]); } else if (e.key === "Escape") { e.preventDefault(); setOpen(false); } // closes the list, not a dialog around it
         }} />
       {open && !!list.length && (
         <ul id={`${id}-list`} role="listbox" aria-label={label} className="absolute z-40 mt-1 max-h-72 w-full overflow-auto rounded-lg border border-line bg-white py-1 text-ink shadow-xl">

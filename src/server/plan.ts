@@ -2,6 +2,7 @@ import { addDays, todayIST } from "@/lib/format";
 import { styleForBudget } from "@/lib/budget";
 import { nightlyOf, scoreHotel } from "@/lib/hotels";
 import { SPEND } from "@/lib/budget";
+import { carryOver } from "@/lib/edit";
 import { buildItinerary } from "@/lib/planner";
 import { estimateOptions, recommend } from "@/lib/transport";
 import type { Destination, Inputs, Plan, Point, TransportOption } from "@/lib/types";
@@ -71,4 +72,10 @@ export async function createPlan(raw: Inputs): Promise<Plan> {
   if (dest.monsoon.includes(Number(inputs.start.slice(5, 7))) && dest.seasons) plan.notes.push(`Monsoon season: ${dest.seasons.monsoon}`);
   if (addDays(inputs.start, inputs.days - 1) > addDays(todayIST(), 15)) plan.notes.push("Your dates are beyond the 16-day forecast, so weather shows the average of the last three years.");
   return plan;
+}
+
+/** Changes the dates, places or people of a plan and keeps what still fits. */
+export async function editPlan(old: Plan, inputs: Inputs): Promise<Plan> {
+  const fresh = await createPlan(inputs), dest = await getDestination(fresh.destination.slug);
+  return dest ? carryOver(old, fresh, dest, centreOf(dest)) : fresh;
 }

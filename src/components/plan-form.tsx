@@ -11,8 +11,8 @@ import { PlaceInput, type PlaceValue } from "./place-input";
 export type FormDefaults = Partial<Omit<Inputs, "destination">> & { destination?: PlaceValue | null };
 const STYLE_LABEL = { budget: "Budget-friendly", balanced: "Balanced", premium: "Premium" };
 
-/** compact shows the essentials and folds everything else away. */
-export function PlanForm({ defaults = {}, compact }: { defaults?: FormDefaults; compact?: boolean }) {
+/** compact shows the essentials and folds everything else away. With `edit`, it changes that plan instead of starting a new one. */
+export function PlanForm({ defaults = {}, compact, edit }: { defaults?: FormDefaults; compact?: boolean; edit?: { plan: Plan; onDone: (p: Plan) => void } }) {
   const router = useRouter();
   const [origin, setOrigin] = useState<PlaceValue | null>(defaults.origin ?? null), [dest, setDest] = useState<PlaceValue | null>(defaults.destination ?? null);
   const [f, setF] = useState({ start: defaults.start ?? "", days: String(defaults.days ?? 3), adults: String(defaults.adults ?? 2), children: String(defaults.children ?? 0), rooms: String(defaults.rooms ?? 1), budget: defaults.budget ? String(defaults.budget) : "", style: defaults.style ?? "balanced", pace: defaults.pace ?? "balanced", food: defaults.food ?? "any", arriveAt: toTimeInput(defaults.arriveAt ?? 720), leaveAt: toTimeInput(defaults.leaveAt ?? 1020) });
@@ -38,11 +38,12 @@ export function PlanForm({ defaults = {}, compact }: { defaults?: FormDefaults; 
     if (Object.keys(bad).length) { requestAnimationFrame(() => { const el = form.querySelector<HTMLElement>("[aria-invalid=true]"); const fold = el?.closest("details"); if (fold) fold.open = true; el?.focus(); }); return; }
     setBusy(true);
     try {
-      const plan = await call<Plan>("/api/plan", "POST", {
+      const inputs = {
         origin: { name: origin!.name, lat: origin!.lat, lon: origin!.lon, iata: origin!.iata, station: origin!.station }, destination: dest!.slug ?? dest!.name, start: f.start, days: +f.days, adults: +f.adults, children: +f.children, rooms: +f.rooms,
         budget: f.budget ? +f.budget : undefined, style: f.style, interests, pace: f.pace, food: f.food, arriveAt: fromTimeInput(f.arriveAt || "12:00"), leaveAt: fromTimeInput(f.leaveAt || "17:00"),
-      });
-      draft.set(plan); router.push("/itinerary");
+      };
+      if (edit) return edit.onDone(await call<Plan>("/api/plan/edit", "POST", { plan: edit.plan, inputs }));
+      draft.set(await call<Plan>("/api/plan", "POST", inputs)); router.push("/itinerary");
     } catch (x) { setFailure((x as ApiError).message); setBusy(false); }
   }
 
@@ -74,10 +75,10 @@ export function PlanForm({ defaults = {}, compact }: { defaults?: FormDefaults; 
         <div className="col-span-2 sm:col-span-1">{field("budget", "Budget each, ₹", { ...number, min: 500, step: 500, placeholder: "Optional" })}</div>
       </div>
       <fieldset><legend className="label">Travel style</legend><div className="flex flex-wrap gap-2">{STYLES.map((s) => <label key={s} className="chip"><input type="radio" name="style" className="sr-only" value={s} checked={f.style === s} onChange={set("style")} />{STYLE_LABEL[s]}</label>)}</div></fieldset>
-      {compact ? <details className="group"><summary className="btn-text -ml-2 list-none [&::-webkit-details-marker]:hidden">More options <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" /></summary><div className="pt-3">{more}</div></details> : more}
+      {compact ? <details className="group" open={!!edit}><summary className="btn-text -ml-2 list-none [&::-webkit-details-marker]:hidden">More options <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" /></summary><div className="pt-3">{more}</div></details> : more}
       {failure && <Notice kind="error">{failure}</Notice>}
       {slow && <Notice kind="wait">This is taking longer than usual. We&apos;re still trying, and we&apos;ll retry once by ourselves if it doesn&apos;t answer.</Notice>}
-      <button className="btn btn-go w-full text-lg" disabled={busy}>{busy ? <><LoaderCircle aria-hidden className="size-5 animate-spin" /> Checking routes, weather and stays</> : <>Plan my trip <ArrowRight aria-hidden className="size-5" /></>}</button>
+      <button className="btn btn-go w-full text-lg" disabled={busy}>{busy ? <><LoaderCircle aria-hidden className="size-5 animate-spin" /> Checking routes, weather and stays</> : <>{edit ? "Update my trip" : "Plan my trip"} <ArrowRight aria-hidden className="size-5" /></>}</button>
     </form>
   );
 }

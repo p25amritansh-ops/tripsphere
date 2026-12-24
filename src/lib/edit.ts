@@ -1,8 +1,9 @@
 import type { LatLon } from "./geo";
 import { km } from "./geo";
 import { tagsIn, num, NUMBER } from "./nlu";
-import { addSight, changeFood, retime } from "./planner";
-import type { Day, Destination, Inputs, Place, Plan, Tag } from "./types";
+import { addDays } from "./format";
+import { addSight, buildItinerary, changeFood, retime, type Draft } from "./planner";
+import type { Activity, Day, Destination, Inputs, Place, Plan, Tag } from "./types";
 
 /** A change to an open plan that names exact stops, so it can be shown before it is made. */
 export interface Edit { food?: Inputs["food"]; remove: { index: number; id: string }[]; add: { index: number; placeId: string }[] }
@@ -30,6 +31,48 @@ export function applyEdit(plan: Plan, dest: Where, edit: Edit, base: LatLon): { 
   for (const a of edit.add) { const p = dest.attractions.find((x) => x.id === a.placeId); if (p) days = days.map((d, i) => (i === a.index ? addSight(d, p, base) ?? d : d)); }
   if (edit.food) days = changeFood(days, dest, edit.food, base);
   return { inputs: edit.food ? { ...plan.inputs, food: edit.food } : plan.inputs, days };
+}
+
+const LATEST_SIGHT = 21 * 60;
+/** Keeps the stay, stops and typed costs that still make sense when a trip's details change. `fresh` is the plan built from the new details. */
+export function carryOver(old: Plan, fresh: Plan, dest: Where, centre: LatLon): Plan {
+  const a = old.inputs, b = fresh.inputs, last = b.days - 1;
+  if (old.destination.slug !== fresh.destination.slug) return fresh;
+  let hotel = last ? old.hotel ?? fresh.hotel : null;
+  if (hotel?.priceKind === "live") hotel = { ...hotel, pricePerNight: undefined, priceSource: undefined, priceKind: undefined, fetchedAt: undefined }; // that price was for the old dates and people
+  const base: LatLon = { lat: (hotel ?? centre).lat, lon: (hotel ?? centre).lon }, notes: string[] = [], ctx = { dest, base, inputs: b, weather: fresh.weather };
+  let days: Day[], stops = fresh.notes;
+
+  if (a.pace !== b.pace || [...a.interests].sort().join() !== [...b.interests].sort().join()) {
+    const built = buildItinerary(ctx); days = built.days;
+    notes.push("Your pace or interests changed, so every day was planned again.");
+  } else {
+    const redo: number[] = [], warned = (items: Activity[]) => items.filter((x) => x.warn).length, sightsEnd = (items: Activity[]) => Math.max(0, ...items.filter((x) => x.kind === "sight").map((x) => x.start + x.mins));
+    days = Array.from({ length: b.days }, (_, i): Day => {
+      const date = addDays(b.start, i), was = old.days[i];
+      if (!was) { redo.push(i); return { date, items: [] }; }
+      const start = was.items[0]?.start ?? 480, moved = was.items.map((x) => (x.kind === "arrive" || x.kind === "depart" ? { ...x, ...base } : x)), same = retime(moved, date, base, start);
+      let items: (Draft | Activity)[] = moved;
+      if (i === last && a.days !== b.days) items = [...items.filter((x) => x.kind !== "depart" && (b.leaveAt >= 22 * 60 || x.id !== `m-${i}-Dinner`)), { id: "depart", kind: "depart", title: "Collect bags and leave for home", mins: 30, notBefore: b.leaveAt, ...base }];
+      else if (i === last) items = items.map((x) => (x.kind === "depart" ? { ...x, notBefore: b.leaveAt } : x));
+      else if (items.some((x) => x.kind === "depart")) items = [...items.filter((x) => x.kind !== "depart"), ...(items.some((x) => x.id === `m-${i}-Dinner`) ? [] : [{ id: `m-${i}-Dinner`, kind: "meal" as const, title: `${b.food === "veg" ? "Vegetarian dinner" : "Dinner"} nearby`, mins: 60, notBefore: 19 * 60 + 30 }])];
+      const next = retime(items, date, base, i === 0 && a.arriveAt !== b.arriveAt ? b.arriveAt : start);
+      // New times can push stops past closing. Then a fresh day is better than a broken one.
+      if (warned(next) > warned(same) || sightsEnd(next) > Math.max(LATEST_SIGHT, sightsEnd(same))) redo.push(i);
+      return { date, items: next };
+    });
+    for (const index of redo) days = buildItinerary(ctx, { index, keep: days }).days;
+    if (a.food !== b.food) days = changeFood(days, dest, b.food, base);
+    const again = redo.filter((i) => old.days[i]).map((i) => i + 1);
+    if (again.length) notes.push(`Day ${again.join(" and ")} was planned again, because the old stops didn't fit the new times.`);
+    const shut = days.flatMap((d, i) => d.items.filter((x) => x.warn === "Listed as closed on this day").map((x) => `${x.title} (day ${i + 1})`));
+    if (shut.length) notes.push(`Closed on your new dates: ${shut.join(", ")}. Move or remove ${shut.length === 1 ? "it" : "them"}, or rebuild the day.`);
+    if (!days.some((d) => !d.items.some((x) => x.kind === "sight"))) stops = stops.filter((n) => !n.includes("no sights planned"));
+  }
+
+  const from = a.origin.lat === b.origin.lat && a.origin.lon === b.origin.lon, costs = from && (["days", "adults", "children", "rooms", "style"] as const).every((k) => a[k] === b[k]);
+  if (!costs && Object.keys(old.overrides).length) notes.push("The amounts you typed in the budget were for the old trip, so they've been worked out again.");
+  return { ...fresh, hotel, days, notes: [...notes, ...stops].slice(0, 20), overrides: costs ? old.overrides : {}, transportId: from && a.style === b.style && fresh.transport.some((o) => o.id === old.transportId) ? old.transportId : fresh.transportId };
 }
 
 /** Reads “vegetarian only and add one more beach on day 3” as changes to the open plan. Null when the text asks for none. */

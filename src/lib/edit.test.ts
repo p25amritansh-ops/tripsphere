@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import snapshot from "@/data/snapshot.json";
 import { CURATED } from "@/data/curated";
-import { applyEdit, readEdit } from "./edit";
+import { applyEdit, carryOver, readEdit } from "./edit";
 import { nightlyOf, scoreHotel } from "./hotels";
 import { budget } from "./budget";
 import { phoneOf } from "./phone";
@@ -60,4 +60,33 @@ describe("the chosen stay and the budget", () => {
 it("shows only phone numbers of the right length", () => {
   expect(phoneOf("+91-0141-4050700")?.href).toBe("tel:+911414050700"); expect(phoneOf("00919461455529")?.text).toBe("+91 94614 55529"); expect(phoneOf("1-800-102-2333")?.href).toBe("tel:18001022333");
   expect(phoneOf("+9170325526339")).toBeNull(); expect(phoneOf("+9170325526339; 09705995566")?.href).toBe("tel:+919705995566"); expect(phoneOf(undefined)).toBeNull();
+});
+
+describe("editing the trip's details", () => {
+  const d = dest("visakhapatnam"), stay = d.hotels.at(-1)!, options = [{ id: "bus" }, { id: "train-SL" }] as Plan["transport"];
+  const full = (o: Partial<Inputs> = {}): Plan => ({ ...make(d, o), destination: { slug: d.slug, name: d.name, state: d.state, lat: d.lat, lon: d.lon }, hotel: d.hotels[0], weather: [], notes: [], transport: options, transportId: "bus" });
+  const old: Plan = { ...full(), hotel: stay, transportId: "train-SL", overrides: { food: 999 } };
+  old.days = old.days.map((x, i) => (i === 1 ? { ...x, items: retime([...x.items, { id: "mine", kind: "custom", title: "Meet Asha", mins: 30 }], x.date, stay, 480) } : x));
+  const edit = (o: Partial<Inputs>) => carryOver(old, full(o), d, d), everySight = (p: Plan) => p.days.flatMap((_, i) => sights(p, i));
+  it("moves the dates and keeps the stay, stops, travel and typed costs", () => {
+    const p = edit({ start: "2027-01-22" });
+    expect(p.days.map((x) => x.date)).toEqual(["2027-01-22", "2027-01-23", "2027-01-24"]);
+    expect(everySight(p)).toEqual(everySight(old)); expect(p.days[1].items.at(-1)!.title).toBe("Meet Asha");
+    expect(p).toMatchObject({ hotel: { id: stay.id }, transportId: "train-SL", overrides: { food: 999 } });
+  });
+  it("keeps stops but not typed costs when more people come", () => { const p = edit({ adults: 4, rooms: 2 }); expect(everySight(p)).toEqual(everySight(old)); expect(p.inputs.adults).toBe(4); expect(p.overrides).toEqual({}); expect(p.notes.join()).toMatch(/amounts you typed/); });
+  it("adds and removes days around the ones already planned", () => {
+    for (const days of [1, 2, 4, 6]) {
+      const p = edit({ days }), all = everySight(p), leaves = p.days.flatMap((x, i) => x.items.filter((y) => y.kind === "depart").map(() => i));
+      expect(p.days).toHaveLength(days); expect(leaves, `${days} days`).toEqual([days - 1]); expect(p.days.at(-1)!.items.at(-1)!.kind).toBe("depart");
+      expect(new Set(all).size, "no repeats").toBe(all.length); expect(!!p.hotel).toBe(days > 1);
+      if (days > 3) { expect(sights(p, 0)).toEqual(sights(old, 0)); expect(sights(p, 1)).toEqual(sights(old, 1)); expect(sights(p, 2)).toEqual(sights(old, 2)); }
+    }
+  });
+  it("replans a day only when its stops can't fit the new times", () => {
+    const p = edit({ arriveAt: 19 * 60 }); expect(p.days[0].items[0].start).toBe(19 * 60); expect(p.days[0].items.filter((x) => x.kind === "sight" && x.warn)).toEqual([]);
+    expect(sights(p, 1)).toEqual(sights(old, 1)); expect(p.notes[0]).toMatch(/Day 1 was planned again/);
+  });
+  it("drops a live price that was for other dates", () => expect(carryOver({ ...old, hotel: { ...stay, pricePerNight: 5000, priceKind: "live" } }, full(), d, d).hotel!.pricePerNight).toBeUndefined());
+  it("starts again for a new destination", () => { const fresh = { ...full(), destination: { ...old.destination, slug: "goa" } }; expect(carryOver(old, fresh, d, d)).toBe(fresh); });
 });

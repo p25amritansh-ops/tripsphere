@@ -8,6 +8,8 @@ export const clock = (m: number) => {
 export const toTimeInput = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(Math.round(m) % 60).padStart(2, "0")}`;
 export const fromTimeInput = (s: string) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
 
+export const tripTitle = (p: { inputs: { days: number }; destination: { name: string } }) => `${p.inputs.days} day${p.inputs.days === 1 ? "" : "s"} in ${p.destination.name}`;
+
 // Dates are calendar days (YYYY-MM-DD) handled in UTC, so no time zone can shift them.
 export const addDays = (iso: string, n: number) => new Date(+new Date(iso + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 export const weekday = (iso: string) => new Date(iso + "T00:00:00Z").getUTCDay();

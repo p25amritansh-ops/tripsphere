@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { ApiError, authClient, call, draft } from "@/lib/client";
+import { tripTitle } from "@/lib/format";
 import type { Plan } from "@/lib/types";
 import { Empty, Notice, Skeleton } from "./ui";
 import { Workspace } from "./workspace";
@@ -14,12 +15,12 @@ export function DraftPlan() {
   const save = async () => {
     if (!session) return router.push("/login?next=/itinerary");
     setBusy(true); setError("");
-    try { const { id } = await call<{ id: string }>("/api/trips", "POST", { title: `${plan.inputs.days} days in ${plan.destination.name}`, plan }); draft.set(null); router.push(`/trips/${id}`); } catch (e) { setError((e as ApiError).message); setBusy(false); }
+    try { const { id } = await call<{ id: string }>("/api/trips", "POST", { title: tripTitle(plan), plan }); draft.set(null); router.push(`/trips/${id}`); } catch (e) { setError((e as ApiError).message); setBusy(false); }
   };
   const share = async () => {
     setBusy(true); setError("");
     try {
-      const { token, days } = await call<{ token: string; days: number }>("/api/share", "POST", { title: `${plan.inputs.days} days in ${plan.destination.name}`, plan }), link = `${location.origin}/share/${token}`;
+      const { token, days } = await call<{ token: string; days: number }>("/api/share", "POST", { title: tripTitle(plan), plan }), link = `${location.origin}/share/${token}`;
       setShared({ plan, link, days, copied: await navigator.clipboard.writeText(link).then(() => true, () => false) });
     } catch (e) { setError((e as ApiError).message); }
     setBusy(false);

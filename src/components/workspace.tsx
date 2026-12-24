@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight, Printer } from "lucide-react";
+import { ArrowRight, CalendarCog, Printer } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { budget, SPEND } from "@/lib/budget";
 import { call, openPlan, useApi } from "@/lib/client";
@@ -10,6 +10,7 @@ import { nightlyOf } from "@/lib/hotels";
 import { recommend } from "@/lib/transport";
 import type { Hotel, Place, Plan, Style } from "@/lib/types";
 import { BudgetTable, STYLE_NAME } from "./budget-table";
+import { EditTrip } from "./edit-trip";
 import { HotelList, type HotelData } from "./hotel-list";
 import { Itinerary } from "./itinerary";
 import { TransportList } from "./transport-list";
@@ -22,6 +23,7 @@ export function Workspace({ plan, onChange, readOnly, actions, bookings, title }
   const [tab, setTab] = useState<Tab>("itinerary"), i = plan.inputs, people = i.adults + i.children, nights = i.days - 1, b = budget(plan), chosen = plan.transport.find((o) => o.id === plan.transportId);
   const { data: info } = useApi<{ attractions: Place[] }>(`/api/destination/${encodeURIComponent(plan.destination.slug)}`);
   const stay = useApi<HotelData>(tab === "stay" ? `/api/hotels?${new URLSearchParams({ destination: plan.destination.slug, start: i.start, nights: String(Math.max(1, nights)), adults: String(i.adults), children: String(i.children), rooms: String(i.rooms) })}` : null);
+  const [editing, setEditing] = useState(false), [edited, setEdited] = useState<{ before: Plan; after: string } | null>(null), undo = edited && JSON.stringify(plan) === edited.after ? edited.before : null; // later changes would be lost, so undo ends with the first one
   const latest = useRef({ plan, onChange });
   useEffect(() => { latest.current = { plan, onChange }; if (!readOnly) openPlan.set({ plan, change: onChange }); return () => openPlan.set(null); }, [plan, onChange, readOnly]);
 
@@ -48,9 +50,11 @@ export function Workspace({ plan, onChange, readOnly, actions, bookings, title }
         <Photo image={plan.destination.image} alt="" eager className="absolute! inset-0 -z-10 size-full opacity-45" />
         <div className="wrap flex flex-wrap items-end justify-between gap-6 pt-14 pb-7">
           <div><Board name={plan.destination.name} as="h1" size="md" /><p className="mt-4 text-xl font-semibold [text-shadow:0_1px_6px_#000]">{title && title !== plan.destination.name ? `${title}. ` : ""}{day(i.start)} to {day(addDays(i.start, i.days - 1), { weekday: "short", day: "numeric", month: "short", year: "numeric" })}</p><p className="[text-shadow:0_1px_6px_#000]">{i.adults} adult{i.adults > 1 && "s"}{i.children > 0 && `, ${i.children} child${i.children > 1 ? "ren" : ""}`} from {i.origin.name}</p></div>
-          <div className="no-print flex flex-wrap gap-2">{actions}<button type="button" className="btn border border-white/60 bg-black/30 text-white hover:bg-black/50" onClick={() => print()}><Printer aria-hidden className="size-4" />Print or save PDF</button></div>
+          <div className="no-print flex flex-wrap gap-2">{!readOnly && <button type="button" className="btn bg-white text-ink hover:bg-mist" onClick={() => setEditing(true)}><CalendarCog aria-hidden className="size-4" />Edit trip</button>}{actions}<button type="button" className="btn border border-white/60 bg-black/30 text-white hover:bg-black/50" onClick={() => print()}><Printer aria-hidden className="size-4" />Print or save PDF</button></div>
         </div>
       </section>
+      {editing && <EditTrip plan={plan} hasBookings={!!bookings} onClose={() => setEditing(false)} onDone={(p) => { setEditing(false); setEdited({ before: plan, after: JSON.stringify(p) }); onChange(p); scrollTo({ top: 0 }); }} />}
+      {undo && <div className="wrap no-print pt-4"><Notice>{undo.destination.slug === plan.destination.slug ? "Trip updated. Your stay and the stops that still fit are kept." : `This is a new itinerary for ${plan.destination.name}.`} <button type="button" className="btn-text" onClick={() => { setEdited(null); onChange(undo); }}>Undo</button></Notice></div>}
       <dl className="wrap grid grid-cols-2 gap-x-6 gap-y-4 border-b border-line py-5 md:grid-cols-4">
         {[["Estimated cost", `${inr(b.perPerson)} each`], ["Getting there", chosen?.title ?? "Local travel", leaveBy], ["Base", plan.hotel?.name ?? (nights ? "Not chosen" : "Day trip")], ["Style", STYLE_NAME[i.style]]].map(([k, v, more]) => <div key={k} className="min-w-0"><dt className="small">{k}</dt><dd className="num truncate text-lg font-semibold" title={v}>{v}</dd>{more && <dd className="small num">{more}</dd>}</div>)}
       </dl>

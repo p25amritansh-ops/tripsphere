@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, call, useApi } from "@/lib/client";
+import { tripTitle } from "@/lib/format";
 import type { Plan } from "@/lib/types";
 import { Bookings, type Booking } from "./bookings";
 import { Empty, Notice, Skeleton } from "./ui";
@@ -39,7 +40,7 @@ function Editor({ trip, reload }: { trip: Trip; reload: () => void }) {
   return (
     <>
       {(state === "error" || share) && <div className="wrap no-print space-y-2 py-3">{state === "error" && <Notice kind="error">{message} Your latest changes aren&apos;t saved. <button className="underline" onClick={() => { setState("saving"); void flush(); }}>Save again</button></Notice>}{share && <Notice>Anyone with this link can view the plan, without your bookings: <a className="font-medium break-all text-coach underline" href={link}>{link}</a> <button className="btn-text" onClick={() => navigator.clipboard.writeText(link)}>Copy</button></Notice>}</div>}
-      <Workspace plan={plan} title={title} onChange={(p) => { setPlan(p); queue(title, p); }} bookings={<Bookings tripId={trip.id} bookings={trip.bookings} reload={reload} start={plan.inputs.start} />}
+      <Workspace plan={plan} title={title} onChange={(p) => { const t = title === tripTitle(plan) ? tripTitle(p) : title; setTitle(t); setPlan(p); queue(t, p); }} bookings={<Bookings tripId={trip.id} bookings={trip.bookings} reload={reload} start={plan.inputs.start} />}
         actions={<><span role="status" className="self-center text-[0.95rem]">{state === "saving" ? "Saving" : state === "saved" ? "Saved" : "Not saved"}</span><button type="button" className={ghost} onClick={rename}><Pencil aria-hidden className="size-4" />Rename</button>
           <button type="button" className={ghost} onClick={() => run(async () => setShare((await call<{ shareToken: string | null }>(`/api/trips/${trip.id}/share`, share ? "DELETE" : "POST", {})).shareToken))}>{share ? <Link2Off aria-hidden className="size-4" /> : <Link2 aria-hidden className="size-4" />}{share ? "Stop sharing" : "Share"}</button>
           <button type="button" className={ghost} onClick={() => confirm("Delete this trip with its bookings and reminders? This can't be undone.") && run(async () => { pending.current = null; clearTimeout(timer.current); await call(`/api/trips/${trip.id}`, "DELETE"); router.push("/trips"); router.refresh(); })}><Trash2 aria-hidden className="size-4" />Delete</button></>} />
